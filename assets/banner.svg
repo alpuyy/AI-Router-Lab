@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">AI-Router-Lab — Route smarter. Code better. Spend less.</title>
+  <desc id="desc">Dark technical banner for an independent experimental AI routing and coding-agent benchmarking project.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080e19"/><stop offset="1" stop-color="#101d2e"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#203449" stroke-opacity=".55"/></pattern>
+    <linearGradient id="line"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#67e8f9" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1280" height="420" rx="24" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1278" height="418" rx="23" fill="none" stroke="#293d53"/>
+  <rect x="827" y="20" width="420" height="380" rx="18" fill="url(#grid)"/>
+  <path d="M58 61H178" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="58" y="100" fill="#67e8f9" font-size="17" letter-spacing="3" font-weight="700">INDEPENDENT RESEARCH LAB</text>
+    <text x="54" y="187" fill="#f8fafc" font-size="76" font-weight="700" letter-spacing="-3">AI-Router-Lab</text>
+    <text x="58" y="238" fill="#67e8f9" font-size="29" font-weight="600">Route smarter. Code better. Spend less.</text>
+    <text x="58" y="282" fill="#a7b8cc" font-size="21">Multi-provider routing · Coding agents · Token efficiency</text>
+    <path d="M58 319H750" stroke="url(#line)" stroke-width="1.5"/>
+    <g font-size="14" font-weight="600" letter-spacing="1.4">
+      <rect x="58" y="342" width="162" height="36" rx="8" fill="#122438" stroke="#28465e"/>
+      <text x="139" y="365" text-anchor="middle" fill="#c3d9eb">EXPERIMENTAL</text>
+      <rect x="232" y="342" width="158" height="36" rx="8" fill="#122438" stroke="#28465e"/>
+      <text x="311" y="365" text-anchor="middle" fill="#c3d9eb">WSL 2 / CODEX</text>
+      <rect x="402" y="342" width="165" height="36" rx="8" fill="#122438" stroke="#28465e"/>
+      <text x="484.5" y="365" text-anchor="middle" fill="#c3d9eb">EST. NOV 2026</text>
+    </g>
+    <g transform="translate(839 41)">
+      <g fill="none" stroke="#355a75" stroke-width="3" stroke-linejoin="round">
+        <path d="M62 71H120V135H145"/><path d="M62 267H120V203H145"/>
+        <path d="M336 71H278V135H253"/><path d="M336 267H278V203H253"/>
+      </g>
+      <g fill="#102034" stroke-width="2">
+        <circle cx="62" cy="71" r="26" stroke="#60a5fa"/><circle cx="62" cy="267" r="26" stroke="#a3e635"/>
+        <circle cx="336" cy="71" r="26" stroke="#a78bfa"/><circle cx="336" cy="267" r="26" stroke="#67e8f9"/>
+      </g>
+      <g><circle cx="62" cy="71" r="8" fill="#60a5fa"/><circle cx="62" cy="267" r="8" fill="#a3e635"/><circle cx="336" cy="71" r="8" fill="#a78bfa"/><circle cx="336" cy="267" r="8" fill="#67e8f9"/></g>
+      <rect x="138" y="108" width="122" height="122" rx="28" fill="#10283b" stroke="#38bdf8" stroke-width="2.5"/>
+      <rect x="149" y="119" width="100" height="100" rx="19" fill="#0b1625" stroke="#294b63"/>
+      <path d="M172 149L191 169L172 189M207 189H226" fill="none" stroke="#67e8f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#b0c4d8" font-size="13" letter-spacing="1" text-anchor="middle">
+        <text x="62" y="31">GEMINI</text><text x="62" y="312">NVIDIA</text>
+        <text x="336" y="31">OPENROUTER</text><text x="336" y="312">OPENCODE</text>
+        <text x="199" y="259" font-size="11" fill="#7dd3fc">ROUTING LAB</text>
+      </g>
+    </g>
+  </g>
+</svg>
