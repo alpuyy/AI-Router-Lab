@@ -1,0 +1,57 @@
+"""Build a minimal GitHub Pages artifact from an explicit allowlist."""
+from pathlib import Path
+import shutil
+import hashlib
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "_site"
+FILES = (
+    "index.html", "site/style.css", "site/dashboard.js",
+    "assets/logo.svg", "assets/banner.svg",
+    "datasets/token_benchmarks.csv", "datasets/calculator_benchmarks.csv",
+    "datasets/model_health.csv",
+    "screenshots/evidence/calculator-gemini-flash-lite.png",
+    "screenshots/evidence/calculator-nvidia-nemotron.png",
+    "screenshots/evidence/calculator-openrouter-nemotron.png",
+    "screenshots/evidence/calculator-opencode-nemotron.png",
+    "screenshots/evidence/calculator-opencode-big-pickle.png",
+    "screenshots/evidence/primary-routing.png",
+    "screenshots/evidence/automatic-fallback.png",
+    "screenshots/evidence/model-health.png",
+)
+
+def verify_manifest(relative):
+    for line in (ROOT / relative).read_text(encoding="utf-8").splitlines():
+        digest, name = line.split(maxsplit=1)
+        path = ROOT / name
+        if not path.resolve().is_relative_to(ROOT) or not path.is_file():
+            raise ValueError(f"Invalid manifest path: {name}")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Checksum mismatch: {name}")
+
+def main():
+    verify_manifest("benchmarks/SHA256SUMS.txt")
+    verify_manifest("screenshots/evidence/SHA256SUMS.txt")
+    with tempfile.TemporaryDirectory(prefix="pages-", dir=ROOT) as temp:
+        stage = Path(temp)
+        for name in FILES:
+            source = ROOT / name
+            if not source.is_file() or source.resolve() != source:
+                raise ValueError(f"Missing or linked source: {name}")
+            destination = stage / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, destination)
+        (stage / ".nojekyll").touch()
+        if OUTPUT.is_symlink() or (OUTPUT.exists() and not OUTPUT.is_dir()):
+            raise ValueError("Unsafe output directory")
+        if OUTPUT.exists():
+            shutil.rmtree(OUTPUT)
+        shutil.copytree(stage, OUTPUT)
+    actual = {p.relative_to(OUTPUT).as_posix() for p in OUTPUT.rglob("*") if p.is_file()}
+    assert actual == set(FILES) | {".nojekyll"}
+    print(f"PASS: {len(FILES)} allowlisted assets + .nojekyll; both manifests verified")
+    print("Excluded: benchmark executables, configs, logs, credentials and repository metadata.")
+
+if __name__ == "__main__":
+    main()
