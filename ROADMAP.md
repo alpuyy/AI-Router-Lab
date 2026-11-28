@@ -12,7 +12,8 @@
 - [x] Implement static research analytics dashboard
 - [x] Confirm initial dashboard rendering in browser
 - [x] Add regression test script and allowlisted Pages workflow
-- [ ] Confirm CI execution and deploy GitHub Pages
+- [x] Deploy GitHub Pages (operator-reported access)
+- [ ] Independently confirm CI and deployment logs
 - [ ] Verify published site over HTTPS
 - [ ] Complete Headroom and To-Do List visual evidence
 - [ ] Review demo security and external assets before interactive hosting
@@ -23,4 +24,5 @@
 - [ ] VS Code integration and Vision Adapter tests
 - [ ] CRUD and full-stack benchmarks
 - [ ] Implement live model health checker (historical model-health view already available)
-- [ ] Review license and publish v0.1.0 release
+- [x] Prepare v0.1.0 release notes
+- [ ] Review licensing and publish v0.1.0 release
