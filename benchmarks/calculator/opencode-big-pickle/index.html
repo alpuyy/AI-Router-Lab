@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    :root {
+      --blue-900: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-100: #dbeafe;
+      --blue-50:  #eff6ff;
+      --slate:    #64748b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
+    }
+
+    .calculator {
+      width: min(92vw, 380px);
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(30, 58, 138, 0.18);
+    }
+
+    .brand {
+      margin: 0 0 16px 4px;
+      color: var(--blue-700);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .display {
+      min-height: 104px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      background: #f8fbff;
+      border: 2px solid var(--blue-100);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    #expression {
+      min-height: 1.2em;
+      color: var(--slate);
+      font-size: 0.9rem;
+    }
+
+    #display {
+      max-width: 100%;
+      color: var(--blue-900);
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    .keys {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 18px 0;
+      background: var(--blue-50);
+      color: var(--blue-900);
+      font: inherit;
+      font-size: 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover  { background: var(--blue-100); }
+    button:active { transform: scale(0.96); }
+    button:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+
+    button.function { background: var(--blue-100); color: var(--blue-700); }
+    button.operator {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+      color: #ffffff;
+    }
+    button.operator.selected {
+      box-shadow: inset 0 0 0 3px #ffffff, 0 0 0 3px rgba(37, 99, 235, 0.45);
+    }
+    button.equals {
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-900));
+      color: #ffffff;
+    }
+    button.zero { grid-column: span 2; }
+    button.tall { grid-row: span 2; }
+
+    .hint {
+      margin: 16px 4px 0;
+      color: var(--slate);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="calculator" aria-label="Kalkulator">
+    <p class="brand">Kalkulator</p>
+    <div class="display">
+      <div id="expression" aria-live="polite"></div>
+      <div id="display" role="status" aria-live="polite">0</div>
+    </div>
+
+    <div class="keys">
+      <button type="button" class="function" data-key="AC">AC</button>
+      <button type="button" class="function" data-key="DEL">DEL</button>
+      <button type="button" class="operator" data-key="/" data-op="/" aria-label="Bagi">÷</button>
+      <button type="button" class="operator" data-key="*" data-op="*" aria-label="Kali">×</button>
+
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" class="operator" data-key="-" data-op="-" aria-label="Kurang">−</button>
+
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" class="operator" data-key="+" data-op="+" aria-label="Tambah">+</button>
+
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" class="equals tall" data-key="=" aria-label="Hasil">=</button>
+
+      <button type="button" class="zero" data-key="0">0</button>
+      <button type="button" data-key=".">.</button>
+    </div>
+
+    <p class="hint">Keyboard: angka, + - * /, Enter, Backspace, Esc</p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const displayEl = document.getElementById('display');
+      const expressionEl = document.getElementById('expression');
+      const buttons = Array.from(document.querySelectorAll('.keys button'));
+
+      const SIGNS = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+      const OPERATOR_KEYS = ['+', '-', '*', '/'];
+
+      let current = '0';
+      let previous = null;
+      let operator = null;
+      let resetNext = false;
+      let hasError = false;
+
+      function format(value) {
+        if (!Number.isFinite(value)) return null;
+        const text = String(Number(value.toPrecision(12)));
+        return text.length > 14 ? Number(value.toPrecision(8)).toExponential(4) : text;
+      }
+
+      function render() {
+        displayEl.textContent = current;
+        displayEl.style.fontSize = current.length > 14 ? '1.4rem' : '';
+        expressionEl.textContent = (previous !== null && operator)
+          ? String(previous) + ' ' + SIGNS[operator]
+          : '';
+
+        buttons.forEach(function (button) {
+          if (button.dataset.op) {
+            button.classList.toggle('selected', resetNext && button.dataset.op === operator);
+          }
+        });
+      }
+
+      function resetAll() {
+        current = '0';
+        previous = null;
+        operator = null;
+        resetNext = false;
+        hasError = false;
+        render();
+      }
+
+      function inputDigit(digit) {
+        if (hasError) resetAll();
+        if (resetNext) {
+          current = digit;
+          resetNext = false;
+        } else if (current === '0') {
+          current = digit;
+        } else if (current.length < 14) {
+          current += digit;
+        }
+        render();
+      }
+
+      function inputDecimal() {
+        if (hasError) resetAll();
+        if (resetNext) {
+          current = '0.';
+          resetNext = false;
+        } else if (!current.includes('.')) {
+          current += '.';
+        }
+        render();
+      }
+
+      function deleteLast() {
+        if (hasError) {
+          resetAll();
+          return;
+        }
+        if (resetNext) return;
+        current = current.length > 1 ? current.slice(0, -1) : '0';
+        if (current === '-' || current === '') current = '0';
+        render();
+      }
+
+      function fail(message) {
+        current = message;
+        previous = null;
+        operator = null;
+        resetNext = true;
+        hasError = true;
+        render();
+      }
+
+      function compute() {
+        if (previous === null || operator === null) return;
+
+        const right = Number(current);
+        if (operator === '/' && right === 0) {
+          fail('Tidak bisa bagi 0');
+          return;
+        }
+
+        let result;
+        if (operator === '+') result = previous + right;
+        else if (operator === '-') result = previous - right;
+        else if (operator === '*') result = previous * right;
+        else result = previous / right;
+
+        const formatted = format(result);
+        if (formatted === null) {
+          fail('Error');
+          return;
+        }
+
+        current = formatted;
+        previous = null;
+        operator = null;
+        resetNext = true;
+        hasError = false;
+        render();
+      }
+
+      function inputOperator(op) {
+        if (hasError) resetAll();
+        if (operator !== null && !resetNext) {
+          compute();
+          if (hasError) return;
+        }
+
+        previous = Number(current);
+        operator = op;
+        resetNext = true;
+        render();
+      }
+
+      function equals() {
+        if (hasError) return;
+        compute();
+      }
+
+      function handleKey(key) {
+        if (/^[0-9]$/.test(key)) inputDigit(key);
+        else if (key === '.') inputDecimal();
+        else if (key === 'AC') resetAll();
+        else if (key === 'DEL') deleteLast();
+        else if (key === '=') equals();
+        else if (OPERATOR_KEYS.includes(key)) inputOperator(key);
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          handleKey(button.dataset.key);
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        const map = {
+          '/': '/', '*': '*', '-': '-', '+': '+',
+          'Enter': '=', '=': '=', 'Backspace': 'DEL',
+          'Escape': 'AC', ',': '.'
+        };
+        const key = Object.prototype.hasOwnProperty.call(map, event.key)
+          ? map[event.key]
+          : (/^[0-9]$/.test(event.key) ? event.key : null);
+
+        if (key) {
+          event.preventDefault();
+          handleKey(key);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

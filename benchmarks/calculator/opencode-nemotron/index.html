@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    :root {
+      --bg-color: #e8f4fd;
+      --card-bg: #ffffff;
+      --btn-bg: #ebf5fb;
+      --btn-op: #80deea;
+      --text-color: #003366;
+      --accent: #00bcd4;
+      --error: #ff5252;
+      --font: 'Segoe UI', Tahoma, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: var(--font);
+      background: var(--bg-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .calculator {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      width: 320px;
+      overflow: hidden;
+      font-family: var(--font);
+    }
+    .display {
+      background: #e3f2fd;
+      padding: 20px;
+      text-align: right;
+      font-size: 1.8rem;
+      color: var(--text-color);
+      min-height: 56px;
+      border-bottom: 1px solid #bbdefb;
+      word-wrap: break-word;
+      overflow: hidden;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #f7f7f7;
+    }
+    button {
+      padding: 14px 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover {
+      background: var(--btn-op);
+      color: #fff;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .ac {
+      background: #ffcc80;
+      color: #000;
+    }
+    .ac:hover {
+      background: #ffb74d;
+    }
+    .del {
+      background: #ffcc80;
+      color: #000;
+    }
+    .del:hover {
+      background: #ffb74d;
+    }
+    .operator {
+      background: var(--btn-op);
+      color: #fff;
+    }
+    .operator:hover {
+      background: #009688;
+    }
+    .equal {
+      grid-column: span 2;
+      background: var(--accent);
+      color: #fff;
+    }
+    .equal:hover {
+      background: #009688;
+    }
+    .number {
+      /* default styles */
+    }
+    .zero {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons" id="buttons">
+      <button data-action="ac">AC</button>
+      <button data-action="del">DEL</button>
+      <button data-op="/" data-action="operator">/</button>
+      <button data-op="*" data-action="operator">*</button>
+      <button data-number="7" data-action="number">7</button>
+      <button data-number="8" data-action="number">8</button>
+      <button data-number="9" data-action="number">9</button>
+      <button data-op="-" data-action="operator">-</button>
+      <button data-number="4" data-action="number">4</button>
+      <button data-number="5" data-action="number">5</button>
+      <button data-number="6" data-action="number">6</button>
+      <button data-op="+" data-action="operator">+</button>
+      <button data-number="1" data-action="number">1</button>
+      <button data-number="2" data-action="number">2</button>
+      <button data-number="3" data-action="number">3</button>
+      <button data-op="=" data-action="equals">=</button>
+      <button data-number="0" data-action="number">0</button>
+      <button data-decimal="." data-action="number">.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const buttonsContainer = document.getElementById('buttons');
+
+    let currentOperand = '0';
+    let previousOperand = '';
+    let operation = null;
+    let shouldResetDisplay = false;
+
+    function updateDisplay(value = currentOperand) {
+      // Avoid showing more than 13 characters for readability
+      const displayStr = typeof value === 'number' ? value.toString() : value;
+      display.innerText = displayStr.length > 13 ? displayStr.slice(0, 13) + '…' : displayStr;
+    }
+
+    function appendNumber(number) {
+      if (currentOperand === '0' || shouldResetDisplay) {
+        currentOperand = number;
+        shouldResetDisplay = false;
+      } else {
+        currentOperand = currentOperand + number;
+      }
+      updateDisplay();
+    }
+
+    function chooseOperation(op) {
+      if (currentOperand === '' && op !== 'clear') return;
+      if (previousOperand !== '') {
+        compute();
+      }
+      operation = op;
+      previousOperand = currentOperand;
+      currentOperand = '';
+      shouldResetDisplay = false;
+    }
+
+    function compute() {
+      let result;
+      const prev = parseFloat(previousOperand);
+      const curr = parseFloat(currentOperand);
+      if (isNaN(prev) || isNaN(curr)) return;
+
+      switch (operation) {
+        case '+':
+          result = prev + curr;
+          break;
+        case '-':
+          result = prev - curr;
+          break;
+        case '*':
+          result = prev * curr;
+          break;
+        case '/':
+          if (curr === 0) {
+            displayError();
+            return;
+          }
+          result = prev / curr;
+          break;
+        default:
+          return;
+      }
+
+      currentOperand = result;
+      operation = null;
+      previousOperand = '';
+      updateDisplay(result);
+      // Allow chaining
+      shouldResetDisplay = true;
+    }
+
+    function displayError() {
+      display.innerText = 'Error';
+      display.style.color = '#ff5252';
+      currentOperand = '';
+      previousOperand = '';
+      operation = null;
+      shouldResetDisplay = true;
+    }
+
+    function clearAll() {
+      currentOperand = '0';
+      previousOperand = '';
+      operation = null;
+      shouldResetDisplay = false;
+      updateDisplay('0');
+    }
+
+    function deleteLast() {
+      if (currentOperand.length === 1) {
+        currentOperand = '0';
+      } else {
+        currentOperand = currentOperand.toString().slice(0, -1);
+      }
+      updateDisplay();
+    }
+
+    function handleNumber(event) {
+      const number = event.target.dataset.number;
+      const decimal = event.target.dataset.decimal;
+      if (decimal) {
+        if (!currentOperand.includes('.')) {
+          appendNumber('.');
+        }
+      } else {
+        appendNumber(number);
+      }
+    }
+
+    function handleOperator(event) {
+      const op = event.target.dataset.op;
+      if (op === '=') {
+        if (previousOperand !== '' && currentOperand !== '') {
+          compute();
+        }
+        // After equals, user can continue; reset operation
+        operation = null;
+        previousOperand = currentOperand;
+        currentOperand = display.innerText;
+        shouldResetDisplay = true;
+      } else {
+        chooseOperation(op);
+      }
+    }
+
+    function init() {
+      buttonsContainer.addEventListener('click', event => {
+        const target = event.target;
+        if (!target.matches('button')) return;
+
+        const action = target.dataset.action;
+
+        if (action === 'number') {
+          handleNumber(event);
+        } else if (action === 'operator') {
+          handleOperator(event);
+        } else if (action === 'ac') {
+          clearAll();
+        } else if (action === 'del') {
+          deleteLast();
+        }
+      });
+
+      // Allow keyboard input
+      document.addEventListener('keydown', event => {
+        const key = event.key;
+
+        if (/[0-9]/.test(key)) {
+          appendNumber(key);
+        } else if (key === '.') {
+          if (!currentOperand.includes('.')) {
+            appendNumber('.');
+          }
+        } else if (key === '+' || key === '-') {
+          // Distinguish between subtraction and plus/minus toggle
+          chooseOperation(key);
+        } else if (key === '*') {
+          chooseOperation('*');
+        } else if (key === '/') {
+          chooseOperation('/');
+        } else if (key === 'Enter' || key === '=') {
+          if (previousOperand !== '' && currentOperand !== '') {
+            compute();
+          }
+        } else if (key === 'Escape') {
+          clearAll();
+        } else if (key === 'Backspace') {
+          deleteLast();
+        }
+      });
+    }
+
+    // Initialize calculator
+    updateDisplay('0');
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Modern</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>To-Do List</h1>
+                <p class="subtitle">Kelola tugas harian Anda dengan mudah dan efisien</p>
+            </div>
+            <div class="theme-toggle">
+                <span id="date-display"></span>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <section class="stats-container">
+            <div class="stat-card">
+                <span class="stat-number" id="stat-total">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="stat-active">0</span>
+                <span class="stat-label">Aktif</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="stat-completed">0</span>
+                <span class="stat-label">Selesai</span>
+            </div>
+        </section>
+
+        <!-- Input & Search Section -->
+        <section class="action-section">
+            <form id="todo-form" class="todo-form">
+                <div class="input-group">
+                    <input type="text" id="todo-input" placeholder="Tambahkan tugas baru..." autocomplete="off" required>
+                    <button type="submit" id="add-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Tambah</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="filter-search-bar">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="search-input" placeholder="Cari tugas...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="active">Aktif</button>
+                    <button class="filter-btn" data-filter="completed">Selesai</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task List Section -->
+        <main class="task-section">
+            <div class="task-list-header">
+                <h2>Daftar Tugas</h2>
+                <button id="clear-completed" class="text-btn">Hapus yang Selesai</button>
+            </div>
+            <ul id="todo-list" class="todo-list">
+                <!-- Dynamic Tasks Render Here -->
+            </ul>
+            <div id="empty-state" class="empty-state hidden">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <p>Tidak ada tugas ditemukan</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 To-Do List Modern. Dibuat dengan HTML, CSS, dan JavaScript.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

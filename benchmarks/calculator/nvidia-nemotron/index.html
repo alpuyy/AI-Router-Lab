@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --accent: #3498db;
+      --light: #ecf0f1;
+      --white: #ffffff;
+      --text: #2c3e50;
+      --danger: #e74c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .calculator {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 300px;
+    }
+
+    #display {
+      width: 100%;
+      height: 44px;
+      font-size: 20px;
+      text-align: right;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border: 1px solid #bdc3c7;
+      border-radius: 6px;
+      background: #f8f9fa;
+      color: var(--text);
+      font-family: 'Segoe UI', monospace;
+      background-size: 12px 12px;
+      background-image: linear-gradient(45deg, transparent 50%, #eee 50%);
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .btn {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      background: var(--light);
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn:active:not(:disabled) {
+      background: #2980b9;
+    }
+
+    .btn.op {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn.op:hover {
+      background: #2980b9;
+    }
+
+    .btn.ac {
+      background: #e74c3c;
+      color: var(--white);
+    }
+
+    .btn.ac:hover {
+      background: #c0392b;
+    }
+
+    .btn.del {
+      background: #95a5a6;
+      color: var(--white);
+    }
+
+    .btn.del:hover {
+      background: #7f8c8d;
+    }
+
+    .btn.eq {
+      grid-column: span 2;
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn.eq:hover {
+      background: #2980b9;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .formula {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+      padding: 4px 8px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="formula" id="formula">0</div>
+    <input type="text" id="display" readonly value="0">
+    <div class="buttons">
+      <button class="btn ac" onclick="clearAll()">AC</button>
+      <button class="btn del" onclick="deleteChar()">DEL</button>
+      <button class="btn op" onclick="appendOperator('/')">/</button>
+      <button class="btn op" onclick="appendOperator('*')">×</button>
+      <button class="btn" onclick="appendNumber('7')">7</button>
+      <button class="btn" onclick="appendNumber('8')">8</button>
+      <button class="btn" onclick="appendNumber('9')">9</button>
+      <button class="btn op" onclick="appendOperator('-')">-</button>
+      <button class="btn" onclick="appendNumber('4')">4</button>
+      <button class="btn" onclick="appendNumber('5')">5</button>
+      <button class="btn" onclick="appendNumber('6')">6</button>
+      <button class="btn op" onclick="appendOperator('+')">+</button>
+      <button class="btn" onclick="appendNumber('1')">1</button>
+      <button class="btn" onclick="appendNumber('2')">2</button>
+      <button class="btn" onclick="appendNumber('3')">3</button>
+      <button class="btn eq" onclick="calculate()">=</button>
+      <button class="btn" onclick="appendNumber('.')">.</button>
+      <button class="btn" onclick="appendNumber('0')">0</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const formula = document.getElementById('formula');
+    let currentInput = '0';
+    let operator = null;
+    let previousInput = '';
+    let newNumber = true;
+
+    function updateDisplay() {
+      display.value = currentInput;
+      formula.textContent = previousInput + ' ' + (operator || '') + ' ' + currentInput;
+    }
+
+    function appendNumber(num) {
+      if (newNumber) {
+        currentInput = num;
+        newNumber = false;
+      } else {
+        if (num === '.' && currentInput.includes('.')) return;
+        currentInput += num;
+      }
+      updateDisplay();
+    }
+
+    function appendOperator(op) {
+      if (newNumber && operator === null) {
+        // First operator press, just store the current number
+        operator = op;
+        previousInput = currentInput;
+        newNumber = true;
+        updateDisplay();
+        return;
+      }
+      if (newNumber && operator !== null) {
+        // Changing operator without new calculation
+        operator = op;
+        updateDisplay();
+        return;
+      }
+      // Perform calculation first
+      calculate();
+      operator = op;
+      previousInput = currentInput;
+      newNumber = true;
+      updateDisplay();
+    }
+
+    function calculate() {
+      let result;
+      const prev = parseFloat(previousInput);
+      const current = parseFloat(currentInput);
+      if (isNaN(prev) || isNaN(current)) {
+        currentInput = '0';
+      newNumber = true;
+        updateDisplay();
+        return;
+      }
+
+      switch (operator) {
+        case '+':
+          result = prev + current;
+          break;
+        case '-':
+          result = prev - current;
+          break;
+        case '*':
+        case '×':
+          result = prev * current;
+          break;
+        case '/':
+          if (current === 0) {
+            alert('Error: Pembagian dengan nol!');
+            clearAll();
+            return;
+          }
+          result = prev / current;
+          break;
+        default:
+          result = current;
+      }
+
+      currentInput = String(result).padStart(15, '0').replace(/(\d)(?=(\d{3})+\d$)/g, '$1,');
+      operator = null;
+      previousInput = '';
+      newNumber = true;
+      updateDisplay();
+    }
+
+    function clearAll() {
+      currentInput = '0';
+      operator = null;
+      previousInput = '';
+      newNumber = true;
+      updateDisplay();
+    }
+
+    function deleteChar() {
+      if (currentInput.length === 1) {
+        currentInput = '0';
+      } else {
+        currentInput = currentInput.toString().slice(0, -1);
+        if (currentInput === '') currentInput = '0';
+      }
+      newNumber = false;
+      updateDisplay();
+    }
+  </script>
+</body>
+</html>

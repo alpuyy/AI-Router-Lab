@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts untuk tampilan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Statistik -->
+        <header class="app-header">
+            <div class="header-title">
+                <h1><i class="fa-solid fa-check-double"></i> To-Do List</h1>
+                <p>Kelola tugas harian Anda dengan mudah dan efisien</p>
+            </div>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span id="total-tasks" class="stat-number">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card">
+                    <span id="active-tasks" class="stat-number">0</span>
+                    <span class="stat-label">Aktif</span>
+                </div>
+                <div class="stat-card">
+                    <span id="completed-tasks" class="stat-number">0</span>
+                    <span class="stat-label">Selesai</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Form Input Tugas -->
+            <form id="todo-form" class="todo-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-plus input-icon"></i>
+                    <input type="text" id="todo-input" placeholder="Tambahkan tugas baru..." required autocomplete="off">
+                    <button type="submit" id="add-btn">Tambah</button>
+                </div>
+            </form>
+
+            <!-- Fitur Pencarian & Filter -->
+            <div class="controls-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Cari tugas...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="active">Aktif</button>
+                    <button class="filter-btn" data-filter="completed">Selesai</button>
+                </div>
+            </div>
+
+            <!-- Daftar Tugas -->
+            <div class="list-wrapper">
+                <ul id="todo-list" class="todo-list">
+                    <!-- Tugas akan dimasukkan melalui JavaScript -->
+                </ul>
+                <div id="empty-state" class="empty-state hidden">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <p>Tidak ada tugas yang ditemukan</p>
+                </div>
+            </div>
+
+            <!-- Aksi Tambahan -->
+            <div class="actions-footer">
+                <button id="clear-completed" class="action-btn">Hapus yang Selesai</button>
+                <button id="clear-all" class="action-btn danger">Hapus Semua</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

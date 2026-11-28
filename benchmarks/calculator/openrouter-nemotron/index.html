@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    :root {
+      --bg-color: #f0f8ff;
+      --card-bg: #ffffff;
+      --primary-blue: #2c3e50;
+      --accent-blue: #3498db;
+      --text-dark: #2c3e50;
+      --text-light: #ecf0f1;
+      --op-color: #e74c3c;
+      --eq-color: #27ae60;
+      --border: #bdc3c7;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .calculator {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 30px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      font-size: 1.8rem;
+      text-align: right;
+      margin-bottom: 15px;
+      padding: 5px;
+      border: 2px solid #ddd;
+      border-radius: var(--radius);
+      background: #fafafa;
+      color: var(--text-dark);
+      font-family: monospace;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      background: #ecf0f1;
+      color: var(--text-dark);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background: #d5d8dc;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .op {
+      background: #e8f6ff;
+      color: var(--primary-blue);
+    }
+
+    .op:hover {
+      background: #cce7ff;
+    }
+
+    .eq {
+      grid-column: -1 / span 1;
+      background: var(--eq-color);
+      color: white;
+    }
+
+    .eq:hover {
+      background: #2ecc71;
+    }
+
+    .ac, .del {
+      background: #fdfdfd;
+      color: #7f8c8d;
+      grid-column: span 2;
+    }
+
+    .ac:hover, .del:hover {
+      background: #e8e8e8;
+    }
+
+    .error {
+      color: var(--op-color);
+      background: #fdfdfd;
+    }
+
+    .error:hover {
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kalkulator</h1>
+
+  <div class="calculator">
+    <input type="text" id="display" readonly disabled>
+    <div class="buttons">
+      <button class="ac" onclick="clearAll()">AC</button>
+      <button class="del" onclick="deleteLast()">DEL</button>
+      <button onclick="appendOperator('/')" class="op">/</button>
+      <button onclick="appendOperator('*')" class="op">×</button>
+
+      <button onclick="appendNumber('7')">7</button>
+      <button onclick="appendNumber('8')">8</button>
+      <button onclick="appendNumber('9')">9</button>
+      <button onclick="appendOperator('-')" class="op">-</button>
+
+      <button onclick="appendNumber('4')">4</button>
+      <button onclick="appendNumber('5')">5</button>
+      <button onclick="appendNumber('6')">6</button>
+      <button onclick="appendOperator('+')" class="op">+</button>
+
+      <button onclick="appendNumber('1')">1</button>
+      <button onclick="appendNumber('2')">2</button>
+      <button onclick="appendNumber('3')">3</button>
+      <button onclick="appendOperator('')" class="op">%</button>
+
+      <button onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+      <button class="eq" onclick="calculate('=')">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    let currentInput = '';
+    let operator = '';
+    let previousInput = '';
+
+    function appendNumber(num) {
+      if (num === '0' && currentInput === '') return;
+      currentInput += num;
+      display.value = currentInput;
+    }
+
+    function appendOperator(op) {
+      if (currentInput === '') return;
+      if (previousInput !== '') {
+        calculate();
+      }
+      operator = op;
+      previousInput = currentInput;
+      currentInput = '';
+      // Tampilkan operator pada display
+      if (operator && previousInput) {
+        display.value = previousInput + ' ' + operator + ' ';
+      } else {
+        display.value = previousInput + ' ' + operator;
+      }
+    }
+
+    function clearAll() {
+      currentInput = '';
+      operator = '';
+      previousInput = '';
+      display.value = '';
+    }
+
+    function deleteLast() {
+      currentInput = currentInput.toString().slice(0, -1);
+      display.value = currentInput;
+      if (!currentInput) {
+        display.value = '';
+      }
+    }
+
+    function calculate() {
+      let result;
+      const prev = parseFloat(previousInput) || 0;
+      const curr = parseFloat(currentInput) || 0;
+
+      if (operator === '+') {
+        result = prev + curr;
+      } else if (operator === '-') {
+        result = prev - curr;
+      } else if (operator === '×') {
+        result = prev * curr;
+      } else if (operator === '/') {
+        if (curr === 0) {
+          display.value = 'Error: Pembagian nol';
+          setTimeout(clearAll, 2000);
+          return;
+        }
+        result = prev / curr;
+      } else {
+        display.value = currentInput;
+        return;
+      }
+
+      // Format hasil agar desimal tidak terlalu panjang
+      currentInput = result.toString();
+      operator = '';
+      previousInput = '';
+      display.value = formatNumber(result);
+    }
+
+    function formatNumber(num) {
+      const parsed = parseFloat(num.toString());
+      if (isNaN(parsed)) return 'Error';
+      return parsed === Math.floor(parsed) ? parsed.toString() : parsed.toFixed(10).replace(/0+$/, '').replace(/\.$/, '');
+    }
+
+    // Support keyboard input
+    document.addEventListener('keydown', (e) => {
+      if (e.key >= '0' && e.key <= '9') {
+        appendNumber(e.key);
+      } else if (e.key === '.') {
+        if (!currentInput.includes('.')) {
+          appendNumber('.');
+        }
+      } else if (e.key === '+' || e.key === '-') {
+        appendOperator(e.key);
+      } else if (e.key === '*' || e.key === 'x' || e.key === 'X') {
+        appendOperator('×');
+      } else if (e.key === '/' || e.key === '%') {
+        appendOperator('/');
+      } else if (e.key === 'Enter') {
+        calculate();
+      } else if (e.key === 'Backspace') {
+        deleteLast();
+      } else if (e.key === 'Escape') {
+        clearAll();
+      }
+    });
+  </script>
+
+</body>
+</html>
