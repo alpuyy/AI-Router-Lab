@@ -1,0 +1,6 @@
+provider,model,duration_s,ui_observation,function_observation
+Gemini,Gemini 3.5 Flash-Lite,9,good,working
+OpenCode,Big Pickle,73,very good,working
+OpenRouter,Nemotron 3.5 Lightning Free,79,layout issues,working
+NVIDIA,Nemotron 3.5 Lightning,24,layout issues,operation defects
+OpenCode,Nemotron 3.5 Lightning Free,,good,operation defects

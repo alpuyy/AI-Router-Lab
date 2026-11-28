@@ -1,0 +1,4 @@
+experiment,date,model,rtk,headroom,timeout_ms,requests,input_tokens,cached_tokens,output_tokens,total_tokens,duration_s,reported_acceptance
+A,2026-11-28,gemini-3.5-flash-lite,on,off,,6,27625,10101,6684,34309,32,met
+B,2026-11-28,gemini-3.5-flash-lite,on,on,3000,11,84083,48480,8350,92433,26,met
+C,2026-11-28,gemini-3.5-flash-lite,on,on,10000,8,48189,24241,7178,55367,30,met

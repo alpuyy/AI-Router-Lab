@@ -1,0 +1,7 @@
+provider,model,status,evidence
+NVIDIA,DeepSeek V4 Flash,unavailable,HTTP 410
+NVIDIA,Kimi K2.6,unavailable,HTTP 410
+NVIDIA,GLM 5.2,unavailable,HTTP 410
+NVIDIA,MiniMax M3.1 Flash,unstable,HTTP 422 and 429 and SSE idle timeout
+Gemini,Gemini 3.5 Flash-Lite,verified,successful primary routing
+OpenRouter,Nemotron 3.5 Lightning Free,verified,successful first fallback

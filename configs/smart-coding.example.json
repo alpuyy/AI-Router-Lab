@@ -1,0 +1,10 @@
+{
+  "name": "smart-coding",
+  "strategy": "fallback",
+  "models": [
+    "gemini/gemini-3.5-flash-lite",
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+  ],
+  "notes": "Illustrative configuration, not a verified 9Router import format. Verify model availability and free-tier access."
+}

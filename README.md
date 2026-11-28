@@ -1,0 +1,60 @@
+# AI-Router-Lab
+
+**Route smarter. Code better. Spend less.**
+
+An independent, experimental research lab for multi-provider AI routing, coding-agent benchmarking, context compression, and resource-efficient software development.
+
+![Status](https://img.shields.io/badge/status-experimental-blue) ![Environment](https://img.shields.io/badge/environment-WSL%202-orange) ![Data](https://img.shields.io/badge/data-preliminary-yellow)
+
+## Overview
+
+AI-Router-Lab explores a local 9Router gateway on Windows with Codex CLI in Ubuntu WSL 2, using Gemini, NVIDIA NIM, OpenRouter and OpenCode configurations. The objective is to assess practical coding quality, reliability, latency and token usage under free-tier constraints; zero actual cost is a goal, not a guarantee.
+
+```mermaid
+flowchart TD
+    A[Codex CLI in Ubuntu WSL 2] --> R[9Router on Windows]
+    R --> T[RTK tool output compression]
+    T --> G[Gemini primary]
+    G -. eligible failure .-> O[OpenRouter fallback]
+    O -. eligible failure .-> N[NVIDIA fallback]
+    R <-. experimental compression .-> H[Headroom]
+    C[OpenCode CLI] --> P[Separate model benchmarks]
+```
+
+## Preliminary results
+
+Calculator trials: Gemini Flash-Lite completed in 9 s; Big Pickle in 73 s with strong UI; OpenRouter Nemotron in 79 s with working operations but weaker layout. NVIDIA Nemotron completed in 24 s with functional defects. These are individual trials, not general model rankings.
+
+| To-Do List experiment | Requests | Input + output tokens | Duration |
+|---|---:|---:|---:|
+| A: RTK only | 6 | 34,309 | 32 s |
+| B: Headroom 3 s | 11 | 92,433 | 26 s |
+| C: Headroom 10 s | 8 | 55,367 | 30 s |
+
+All three applications met the operator's reported acceptance standard; individual feature scores were not retained. Headroom reported 36 and 54 saved tokens for B and C respectively, but end-to-end token usage was higher than A. No causal conclusion is justified from one run per condition.
+
+Primary Gemini routing and automatic fallback to OpenRouter were verified. The third NVIDIA fallback remains untested.
+
+## Explore
+
+- [Architecture](docs/architecture.md)
+- [Research methodology](RESEARCH.md)
+- [Benchmark datasets](datasets/)
+- [Experiment prompts](experiments/)
+- [Configuration templates](configs/)
+- [Roadmap](ROADMAP.md)
+- [Security](SECURITY.md)
+
+## Getting started
+
+Clone this repository, review the configuration templates, and use your own authorized free-tier credentials locally. This repository does not distribute 9Router, Codex, or model weights. No credentials are required to inspect the published datasets or run the local dataset summary script.
+
+```bash
+git clone https://github.com/alpuyy/AI-Router-Lab.git
+cd AI-Router-Lab
+python3 scripts/summarize_tokens.py
+```
+
+## Status
+
+Initial research scaffold, November 2026. Experimental data is operator-reported; raw application artifacts and sanitized evidence are pending. No software license has been selected yet.
