@@ -39,6 +39,7 @@ Primary Gemini routing and automatic fallback to OpenRouter were verified. The t
 
 - [Architecture](docs/architecture.md)
 - [Research methodology](RESEARCH.md)
+- [Benchmark application archive and verification](benchmarks/)
 - [Benchmark datasets](datasets/)
 - [Experiment prompts](experiments/)
 - [Configuration templates](configs/)
@@ -57,4 +58,4 @@ python3 scripts/summarize_tokens.py
 
 ## Status
 
-Initial research scaffold, November 2026. Experimental data is operator-reported; raw application artifacts and sanitized evidence are pending. No software license has been selected yet.
+Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. Experimental observations are operator-reported; sanitized screenshots and repeated controlled trials remain pending. No software license has been selected yet.
