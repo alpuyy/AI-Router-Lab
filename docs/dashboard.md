@@ -23,11 +23,11 @@ Open http://localhost:8000 in the browser (WSL localhost forwarding permitting).
 - Confirm original benchmarks with `sha256sum -c benchmarks/SHA256SUMS.txt`.
 - Confirm evidence integrity with `sha256sum -c screenshots/evidence/SHA256SUMS.txt`.
 
-The CSV parser and token aggregation were checked against repository datasets during implementation. Full browser verification is pending.
+The CSV parser and token aggregation were checked against repository datasets during implementation. The operator confirmed initial browser rendering. Repeatable DOM simulation checks are available with `node scripts/test_dashboard.cjs`; they do not replace real browser or HTTP verification.
 
 ## GitHub Pages
 
-Deployment is optional and has not been enabled. For a branch-based static deployment, review the repository contents and use repository Settings > Pages > Deploy from a branch > main > / (root). Note that publishing the root also serves files in the benchmark archive, even though the dashboard links only to source. Complete the demo security review before enabling root deployment, or use a separate reviewed publishing artifact that excludes original executable benchmarks. No release tag has been created.
+Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies both SHA-256 manifests and copies only an explicit allowlist of dashboard files, three CSV datasets, branding and eight cropped screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).\n\n1. In repository Settings > Pages, choose **GitHub Actions** as the source. Do not select main/root.\n2. Open Actions > Research dashboard CI and Pages > Run workflow, select main, and run it.\n3. Verify both jobs succeed and open the deployment URL. Check the CSV downloads, images and filters over HTTPS.\n\nFor a local publication rehearsal, run `node scripts/test_dashboard.cjs` and `python3 scripts/build_pages.py`, then serve `_site` with `python3 -m http.server 8000 --bind 127.0.0.1 --directory _site`. No release tag has been created. Deployment and workflow execution are not yet confirmed.
 
 Expected project URL, only after a successful deployment: https://alpuyy.github.io/AI-Router-Lab/
 
