@@ -26,3 +26,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Generated Pages publication artifact
+/_site/
+/pages-*/
