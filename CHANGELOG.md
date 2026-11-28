@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased — 2026-11-28
+## v0.1.0 — release candidate (2026-11-28)
 
-- Initialize public research repository with documentation, preliminary datasets, security exclusions and a local summary script.
-- Record Headroom trials and first fallback verification.
-- No release tag or license yet.
+- Establish a local multi-provider AI coding research environment using 9Router and Ubuntu WSL 2.
+- Archive five calculator trials and three To-Do List trials, including original defects and a 14-file SHA-256 manifest.
+- Record three context compression experiments, six historical endpoint observations and successful primary/first-fallback routing.
+- Archive eight cropped screenshots with an integrity manifest.
+- Add research methodology, security guidance, configuration examples and SVG branding.
+- Implement a static CSV-driven dashboard, repeatable DOM regression checks and an allowlisted GitHub Pages build workflow.
+- Link the public dashboard; successful access is operator-reported, independent HTTPS verification pending.
+
+### Limitations
+
+Single-run exploratory data; no generalized model rankings, causal claims or billing guarantees. Third fallback, broader browser/HTTP verification, live model health checks and live benchmark demos remain pending. No release tag or license has been applied yet.
