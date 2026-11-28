@@ -1,0 +1,28 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+auth.json
+.codex/
+.9router/
+**/config.local.*
+**/secrets/
+# Raw logs and unreviewed evidence
+*.log
+screenshots/raw/
+datasets/raw/
+# Dependencies and generated files
+node_modules/
+dist/
+build/
+coverage/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
