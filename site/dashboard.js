@@ -26,7 +26,7 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Number(n).toLocaleString("en-US");
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const github="https://github.com/alpuyy/AI-Router-Lab/tree/main/";
-const sourceMap=["gemini-flash-lite","opencode-big-pickle","openrouter-nemotron","nvidia-nemotron","opencode-nemotron"];
+const sourceMap={"Gemini|Gemini 3.5 Flash-Lite":"gemini-flash-lite","OpenCode|Big Pickle":"opencode-big-pickle","OpenRouter|Nemotron 3.5 Lightning Free":"openrouter-nemotron","NVIDIA|Nemotron 3.5 Lightning":"nvidia-nemotron","OpenCode|Nemotron 3.5 Lightning Free":"opencode-nemotron"};
 const tokenNames={A:"A — RTK only",B:"B — Headroom 3 s",C:"C — Headroom 10 s"};
 function table(target,headers,rows){
  const t=el("table"),head=el("thead"),hr=el("tr");
@@ -41,12 +41,12 @@ function renderTokens(rows){
 }
 function renderGallery(calcs,tokens){
  const target=$("gallery-grid"),filter=$("gallery-filter").value;target.replaceChildren();
- const entries=calcs.map((r,i)=>({type:"calculator",title:r.provider+" · "+r.model,description:"Calculator · "+(r.duration_s?r.duration_s+" s":"Duration not recorded")+" · "+r.function_observation+" · "+r.ui_observation,folder:"calculator/"+sourceMap[i],image:"calculator-"+sourceMap[i]+".png"}));
+ const entries=calcs.map(r=>{const slug=sourceMap[r.provider+"|"+r.model];return {type:"calculator",title:r.provider+" · "+r.model,description:"Calculator · "+(r.duration_s?r.duration_s+" s":"Duration not recorded")+" · "+r.function_observation+" · "+r.ui_observation,folder:slug?"calculator/"+slug:null,image:slug?"calculator-"+slug+".png":null};});
  for(const r of tokens)entries.push({type:"todo",title:tokenNames[r.experiment]||r.experiment,description:"To-Do List · "+r.duration_s+" s · "+fmt(r.total)+" tokens · acceptance reported "+r.reported_acceptance,folder:"todo-list/experiment-"+r.experiment.toLowerCase()});
  for(const r of entries.filter(r=>filter==="all"||filter===r.type)){
   const card=el("article",undefined,"panel");
   if(r.image){const img=el("img",undefined,"preview");img.src="screenshots/evidence/"+r.image;img.alt=r.title+" original calculator screenshot";img.loading="lazy";card.append(img);}else card.append(el("div","Original source archived · screenshot pending","placeholder"));
-  const a=el("a","Browse original source ↗","card-link");a.href=github+"benchmarks/"+r.folder;
+  const a=el("a","Browse original source ↗","card-link");a.href=github+"benchmarks/"+(r.folder||"");
   card.append(el("h3",r.title),el("p",r.description),a);target.append(card);
  }
 }
@@ -57,6 +57,6 @@ function renderHealth(rows){const filter=$("health-filter").value;table($("healt
   const metrics=$("metrics");for(const [value,label] of [[calcs.length+tokens.length,"Archived applications"],[tokens.length,"Token experiments"],[health.length,"Endpoint observations"],[fmt(Math.min(...tokens.map(r=>r.total))),"Lowest observed total tokens"]]){const card=el("div",undefined,"metric-card");card.append(el("strong",String(value)),el("span",label));metrics.append(card);}
   renderTokens(tokens);renderGallery(calcs,tokens);renderHealth(health);
   $("metric").addEventListener("change",()=>renderTokens(tokens));$("gallery-filter").addEventListener("change",()=>renderGallery(calcs,tokens));$("health-filter").addEventListener("change",()=>renderHealth(health));
-  $("load-status").textContent="Archived CSV datasets loaded · 3 token trials, 5 calculator trials, 6 model observations.";
+  $("load-status").textContent="Archived CSV datasets loaded · "+tokens.length+" token trials, "+calcs.length+" calculator trials, "+health.length+" model observations.";
  }catch(error){$("load-status").textContent="Dataset load failed. Open using a local HTTP server or GitHub Pages. "+error.message;$("load-status").classList.add("error");}
 })();
