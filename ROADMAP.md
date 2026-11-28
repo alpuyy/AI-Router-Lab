@@ -10,7 +10,10 @@
 - [x] Import selected sanitized screenshots
 - [x] Add logo, banner and visual identity
 - [x] Implement static research analytics dashboard
-- [ ] Verify dashboard in browser and deploy GitHub Pages
+- [x] Confirm initial dashboard rendering in browser
+- [x] Add regression test script and allowlisted Pages workflow
+- [ ] Confirm CI execution and deploy GitHub Pages
+- [ ] Verify published site over HTTPS
 - [ ] Complete Headroom and To-Do List visual evidence
 - [ ] Review demo security and external assets before interactive hosting
 - [x] Run local token summary script successfully
