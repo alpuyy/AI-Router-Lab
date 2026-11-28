@@ -1,3 +1,5 @@
+![AI-Router-Lab — Independent Research Lab](assets/banner.svg)
+
 # AI-Router-Lab
 
 **Route smarter. Code better. Spend less.**
@@ -45,6 +47,7 @@ Primary Gemini routing and automatic fallback to OpenRouter were verified. The t
 - [Configuration templates](configs/)
 - [Roadmap](ROADMAP.md)
 - [Security](SECURITY.md)
+- [Visual identity](docs/branding.md)
 
 ## Getting started
 
