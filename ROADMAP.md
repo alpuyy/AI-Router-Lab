@@ -7,7 +7,11 @@
 - [x] Repository documentation scaffold
 - [ ] Restore/verify primary credentials and test third fallback
 - [x] Import original benchmark application files and checksum manifest
-- [ ] Import sanitized screenshots
+- [x] Import selected sanitized screenshots
+- [x] Add logo, banner and visual identity
+- [x] Implement static research analytics dashboard
+- [ ] Verify dashboard in browser and deploy GitHub Pages
+- [ ] Complete Headroom and To-Do List visual evidence
 - [ ] Review demo security and external assets before interactive hosting
 - [x] Run local token summary script successfully
 - [ ] Repeat controlled benchmarks and reconcile request logs
@@ -15,5 +19,5 @@
 - [ ] Improve Codex model metadata
 - [ ] VS Code integration and Vision Adapter tests
 - [ ] CRUD and full-stack benchmarks
-- [ ] Model health checker and analytics dashboard
+- [ ] Implement live model health checker (historical model-health view already available)
 - [ ] Review license and publish v0.1.0 release
