@@ -8,6 +8,8 @@ An independent, experimental research lab for multi-provider AI routing, coding-
 
 ![Status](https://img.shields.io/badge/status-experimental-blue) ![Environment](https://img.shields.io/badge/environment-WSL%202-orange) ![Data](https://img.shields.io/badge/data-preliminary-yellow)
 
+**[Explore the public research dashboard](https://alpuyy.github.io/AI-Router-Lab/)** · [Source & methodology](RESEARCH.md)
+
 ## Overview
 
 AI-Router-Lab explores a local 9Router gateway on Windows with Codex CLI in Ubuntu WSL 2, using Gemini, NVIDIA NIM, OpenRouter and OpenCode configurations. The objective is to assess practical coding quality, reliability, latency and token usage under free-tier constraints; zero actual cost is a goal, not a guarantee.
@@ -63,4 +65,4 @@ python3 scripts/summarize_tokens.py
 
 ## Status
 
-Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. Eight cropped evidence screenshots are archived. A static research dashboard is implemented; browser verification and GitHub Pages deployment are pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.
+Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. Eight cropped evidence screenshots are archived. A static research dashboard is implemented and the operator reports successful GitHub Pages access. Independent HTTPS and full online interaction checks remain pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.
