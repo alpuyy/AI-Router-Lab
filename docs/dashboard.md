@@ -27,9 +27,15 @@ The CSV parser and token aggregation were checked against repository datasets du
 
 ## GitHub Pages
 
-Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies both SHA-256 manifests and copies only an explicit allowlist of dashboard files, three CSV datasets, branding and eight cropped screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).\n\n1. In repository Settings > Pages, choose **GitHub Actions** as the source. Do not select main/root.\n2. Open Actions > Research dashboard CI and Pages > Run workflow, select main, and run it.\n3. Verify both jobs succeed and open the deployment URL. Check the CSV downloads, images and filters over HTTPS.\n\nFor a local publication rehearsal, run `node scripts/test_dashboard.cjs` and `python3 scripts/build_pages.py`, then serve `_site` with `python3 -m http.server 8000 --bind 127.0.0.1 --directory _site`. No release tag has been created. Deployment and workflow execution are not yet confirmed.
+Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies both SHA-256 manifests and copies only an explicit allowlist of dashboard files, three CSV datasets, branding and eight cropped screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).
 
-Expected project URL, only after a successful deployment: https://alpuyy.github.io/AI-Router-Lab/
+1. In repository Settings > Pages, choose **GitHub Actions** as the source. Do not select main/root.
+2. Open Actions > Research dashboard CI and Pages > Run workflow, select main, and run it.
+3. Verify both jobs succeed and open the deployment URL. Check the CSV downloads, images and filters over HTTPS.
+
+For a local publication rehearsal, run `node scripts/test_dashboard.cjs` and `python3 scripts/build_pages.py`, then serve `_site` with `python3 -m http.server 8000 --bind 127.0.0.1 --directory _site`. No release tag has been created. The operator reports successful access to the deployed site; independent HTTP and workflow-log verification remain pending.
+
+Public project URL (operator-reported working): https://alpuyy.github.io/AI-Router-Lab/
 
 ## Limitations
 
