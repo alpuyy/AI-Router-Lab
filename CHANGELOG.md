@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Phase 2 infrastructure checkpoint (2026-11-28)
+
+- Document operator-reported desktop launcher, custom icon, VS Code WSL terminal task and keyboard shortcut.
+- Record unresolved Codex sidebar renderer timeouts across two extension versions and intermittent remote-host responsiveness; defer root-cause investigation.
+- Add dashboard infrastructure status and follow-up research priorities.
+- Keep stable smart-coding V2 and original benchmark data unchanged. Big Pickle router retest and advanced-coding remain pending.
+
 ## v0.1.0 — release candidate (2026-11-28)
 
 - Establish a local multi-provider AI coding research environment using 9Router and Ubuntu WSL 2.

@@ -21,7 +21,14 @@
 - [ ] Repeat controlled benchmarks and reconcile request logs
 - [ ] Build advanced-coding combo
 - [ ] Improve Codex model metadata
-- [ ] VS Code integration and Vision Adapter tests
+- [x] Windows desktop launcher and custom icon (operator-reported)
+- [x] VS Code WSL workspace, terminal task and Ctrl+Alt+A shortcut (operator-reported)
+- [x] Record Codex sidebar failure and sanitized diagnostics
+- [ ] Deferred research: isolate WSL extension-host and Codex renderer timeout
+- [ ] Verify graphical client routing and fallback; evaluate alternatives if needed
+- [ ] Evaluate live preview workflow
+- [ ] Re-test Big Pickle via 9Router; validate experimental smart-coding V3 before adoption
+- [ ] Vision Adapter tests
 - [ ] CRUD and full-stack benchmarks
 - [ ] Implement live model health checker (historical model-health view already available)
 - [x] Prepare v0.1.0 release notes

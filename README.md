@@ -53,6 +53,15 @@ Primary Gemini routing and automatic fallback to OpenRouter were verified. The t
 - [Security](SECURITY.md)
 - [Visual identity](docs/branding.md)
 
+## Phase 2 checkpoint — coding access (2026-11-28)
+
+The operator reports working Windows desktop launcher, VS Code WSL task and `Ctrl+Alt+A` shortcut for the existing smart-coding CLI. The official Codex sidebar remains unresolved after two extension versions; Webview renderer timeouts and intermittent WSL remote-host responsiveness are recorded as follow-up research. No GUI routing test succeeded. The stable combo is unchanged.
+
+- [Coding infrastructure and troubleshooting record](docs/coding-infrastructure.md)
+- [Infrastructure status on the dashboard](https://alpuyy.github.io/AI-Router-Lab/#infrastructure) (available after the next Pages deployment)
+
+Big Pickle remains a candidate for a separate routing experiment, not a validated fallback. Advanced-coding and vision/full-stack trials remain pending.
+
 ## Getting started
 
 Clone this repository, review the configuration templates, and use your own authorized free-tier credentials locally. This repository does not distribute 9Router, Codex, or model weights. No credentials are required to inspect the published datasets or run the local dataset summary script.
