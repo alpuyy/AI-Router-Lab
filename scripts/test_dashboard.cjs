@@ -1,0 +1,74 @@
+// Dependency-free regression tests; a minimal DOM double, not a real browser.
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const root = path.resolve(__dirname, "..");
+const source = fs.readFileSync(path.join(root, "site/dashboard.js"), "utf8");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+let passed = 0;
+function check(name, actual, expected) {
+  assert.deepEqual(actual, expected, name);
+  console.log("PASS: " + name);
+  passed++;
+}
+class Element {
+  constructor(tag = "div") {
+    this.tag = tag; this.children = []; this.textContent = ""; this.style = {};
+    this.value = ""; this.handlers = {}; this.className = "";
+    this.classList = {add: name => {this.className += " " + name;}};
+  }
+  append(...children) { this.children.push(...children); }
+  replaceChildren(...children) { this.children = children; }
+  setAttribute(name, value) { this[name] = value; }
+  addEventListener(name, fn) { this.handlers[name] = fn; }
+  change(value) { this.value = value; this.handlers.change(); }
+}
+async function boot(fail = false) {
+  const ids = Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m => [m[1], new Element()]));
+  ids.metric.value = "total_tokens";
+  ids["gallery-filter"].value = "all";
+  ids["health-filter"].value = "all";
+  const context = vm.createContext({
+    document: { getElementById: id => ids[id], createElement: tag => new Element(tag) },
+    fetch: async name => ({
+      ok: !fail,
+      text: async () => fs.readFileSync(path.join(root, name), "utf8")
+    })
+  });
+  await vm.runInContext(source, context, {filename: "dashboard.js", timeout: 5000});
+  return ids;
+}
+(async () => {
+  const ids = await boot();
+  check("dataset load status", ids["load-status"].textContent.includes("3 token trials, 5 calculator trials, 6 model observations"), true);
+  check("KPI values", ids.metrics.children.map(x => x.children[0].textContent), ["8", "3", "6", "34,309"]);
+  for (const [metric, values] of Object.entries({
+    total_tokens: ["34,309","92,433","55,367"],
+    duration_s: ["32","26","30"], requests: ["6","11","8"],
+    input_tokens: ["27,625","84,083","48,189"], output_tokens: ["6,684","8,350","7,178"]
+  })) {
+    ids.metric.change(metric);
+    check("chart " + metric, ids["token-chart"].children.map(x => x.children[0].children[1].textContent), values);
+  }
+  const bodyRows = id => ids[id].children[0].children[1].children;
+  check("baseline percentage", bodyRows("token-table").map(r => r.children[6].textContent), ["0.00%","169.41%","61.38%"]);
+  for (const [filter, count] of Object.entries({all:8,calculator:5,todo:3})) {
+    ids["gallery-filter"].change(filter);
+    check("gallery " + filter, ids["gallery-grid"].children.length, count);
+  }
+  for (const [filter, count] of Object.entries({all:6,verified:2,unstable:1,unavailable:3})) {
+    ids["health-filter"].change(filter);
+    check("health " + filter, bodyRows("health-table").length, count);
+  }
+  ids["gallery-filter"].change("calculator");
+  const images = ids["gallery-grid"].children.map(card => card.children[0].src);
+  check("calculator image paths", images.every(name => name && fs.existsSync(path.join(root,name))), true);
+  check("source links", ids["gallery-grid"].children.every(card => card.children.at(-1).href.startsWith("https://github.com/alpuyy/AI-Router-Lab/tree/main/benchmarks/calculator/")), true);
+  check("CSV download targets", [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].map(m => m[1]).every(name => fs.existsSync(path.join(root,name))) && [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].length === 2, true);
+  check("internal navigation targets", [...html.matchAll(/href="#([^"]+)"/g)].every(m => html.includes('id="' + m[1] + '"')), true);
+  const error = await boot(true);
+  check("dataset error handling", error["load-status"].textContent.startsWith("Dataset load failed."), true);
+  console.log(passed + " checks passed (DOM simulation; browser/HTTP verification separate).");
+})().catch(error => { console.error(error); process.exitCode = 1; });
