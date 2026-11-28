@@ -1,35 +1,75 @@
 # Roadmap
 
+Updated 2026-11-28. This is an evolving independent research project, not a promise of completed features. Checkmarks record implemented or operator-reported milestones; validation gaps remain explicit.
+
+## Phase 1 — Research Foundation (baseline established)
+
 - [x] Local multi-provider gateway and WSL environment
-- [x] Initial calculator benchmark
-- [x] Headroom A/B/C exploratory experiments
+- [x] Initial calculator benchmark and Headroom A/B/C exploratory experiments
 - [x] Primary routing and first fallback verification
-- [x] Repository documentation scaffold
-- [ ] Restore/verify primary credentials and test third fallback
-- [x] Import original benchmark application files and checksum manifest
-- [x] Import selected sanitized screenshots
-- [x] Add logo, banner and visual identity
-- [x] Implement static research analytics dashboard
-- [x] Confirm initial dashboard rendering in browser
+- [x] Repository documentation scaffold, logo, banner and visual identity
+- [x] Import original benchmark applications, selected sanitized screenshots and checksum manifests
+- [x] Implement static analytics dashboard and confirm initial browser rendering
 - [x] Add regression test script and allowlisted Pages workflow
 - [x] Deploy GitHub Pages (operator-reported access)
-- [ ] Independently confirm CI and deployment logs
-- [ ] Verify published site over HTTPS
+- [x] Run local token summary script successfully
+- [x] Prepare v0.1.0 release notes
+- [ ] Independently confirm CI, deployment logs and published HTTPS access
 - [ ] Complete Headroom and To-Do List visual evidence
 - [ ] Review demo security and external assets before interactive hosting
-- [x] Run local token summary script successfully
-- [ ] Repeat controlled benchmarks and reconcile request logs
-- [ ] Build advanced-coding combo
-- [ ] Improve Codex model metadata
+- [ ] Review licensing and confirm v0.1.0 release status
+
+## Phase 2 — Coding Infrastructure (active)
+
+- [x] Smart-coding V2 baseline; primary and first fallback verified, third fallback untested
 - [x] Windows desktop launcher and custom icon (operator-reported)
 - [x] VS Code WSL workspace, terminal task and Ctrl+Alt+A shortcut (operator-reported)
 - [x] Record Codex sidebar failure and sanitized diagnostics
-- [ ] Deferred research: isolate WSL extension-host and Codex renderer timeout
+- [ ] **Next:** [Big Pickle router retest](experiments/big-pickle-retest.md) (direct model, isolated from stable combo)
+- [ ] Verify primary credentials and third fallback
+- [ ] Validate experimental smart-coding V3 before adoption; preserve V2 until acceptance
+- [ ] Build advanced-coding combo and improve Codex model metadata
+- [ ] Evaluate live preview workflow and Vision Adapter
+- [ ] CRUD and full-stack benchmarks; repeat controlled benchmarks and reconcile request logs
+- [ ] Capture minimal sanitized structured events during new experiments
+
+### Parallel deferred research (not a phase blocker)
+
+- [ ] Isolate WSL extension-host and Codex renderer timeout
 - [ ] Verify graphical client routing and fallback; evaluate alternatives if needed
-- [ ] Evaluate live preview workflow
-- [ ] Re-test Big Pickle via 9Router; validate experimental smart-coding V3 before adoption
-- [ ] Vision Adapter tests
-- [ ] CRUD and full-stack benchmarks
-- [ ] Implement live model health checker (historical model-health view already available)
-- [x] Prepare v0.1.0 release notes
-- [ ] Review licensing and publish v0.1.0 release
+
+## Phase 3 — Observability & Automation
+
+- [ ] Implement live model health checker (historical view already available)
+- [ ] Automated benchmark runner with reproducible prompts and acceptance criteria
+- [ ] Versioned event schema and local log adapter; validate event ordering and redaction
+- [ ] Monitor request latency, token usage, fallback and rate limits
+- [ ] Export sanitized historical traces for replay; verify against source logs
+
+Gate: reliable trace capture and replay with observed versus simulated events clearly labeled.
+
+## Phase 4 — AI Agent Office
+
+- [ ] Build interactive 2D office with route/provider avatars, status and task timeline
+- [ ] Visualize actual routing and fallback from sanitized trace replay
+- [ ] Show agent/provider detail, metrics and error states; include accessible nonvisual view
+- [ ] Separate historical replay, simulated demos and local live monitoring
+- [ ] Evaluate comprehension of workflow/fallback against conventional dashboard
+
+Gate: accurate state transitions and no implied multi-agent autonomy before orchestration exists.
+
+## Phase 5 — Multi-Agent Collaboration
+
+- [ ] Explicit planner, researcher, developer, reviewer and tester roles
+- [ ] Task delegation, bounded execution, handoff and shared workspace
+- [ ] Human approval for sensitive actions; tool permissions, budgets and audit trail
+- [ ] Compare single-agent and multi-agent workflows using repeated controlled tasks
+
+## Phase 6 — Intelligent Virtual Office
+
+- [ ] Evaluate real-time local visualization and optional interactive 3D office
+- [ ] Meeting room, resource monitoring and gym/cooldown visualization
+- [ ] Scoped memory and knowledge management with access controls
+- [ ] Evaluate usability, reliability, cost and collaboration effectiveness
+
+See [Agent Office concept](docs/agent-office.md) and [coding infrastructure checkpoint](docs/coding-infrastructure.md). No live gateway, API credentials, raw logs or private prompts will be exposed through public GitHub Pages.

@@ -2,6 +2,11 @@
 
 ## Unreleased — Phase 2 infrastructure checkpoint (2026-11-28)
 
+- Adopt a six-phase roadmap with observability, replay-first Agent Office and later multi-agent orchestration.
+- Add the Agent Office concept, draft event contract and evaluation plan; no Office implementation yet.
+- Document the isolated Big Pickle retest protocol; no new model results claimed.
+- Add the research roadmap section to the dashboard.
+
 - Document operator-reported desktop launcher, custom icon, VS Code WSL terminal task and keyboard shortcut.
 - Record unresolved Codex sidebar renderer timeouts across two extension versions and intermittent remote-host responsiveness; defer root-cause investigation.
 - Add dashboard infrastructure status and follow-up research priorities.

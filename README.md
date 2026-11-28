@@ -62,6 +62,12 @@ The operator reports working Windows desktop launcher, VS Code WSL task and `Ctr
 
 Big Pickle remains a candidate for a separate routing experiment, not a validated fallback. Advanced-coding and vision/full-stack trials remain pending.
 
+## Research direction — Agent Office
+
+The roadmap now extends from coding infrastructure to observability, a replay-first 2D Agent Office, explicit multi-agent collaboration, and optional intelligent virtual office features. Provider avatars represent observed routing states, not autonomous agents. The first Office MVP will use sanitized historical events; live monitoring and orchestration are later work.
+
+[Six-phase roadmap](ROADMAP.md) · [Agent Office concept](docs/agent-office.md) · [Next experiment: Big Pickle retest](experiments/big-pickle-retest.md)
+
 ## Getting started
 
 Clone this repository, review the configuration templates, and use your own authorized free-tier credentials locally. This repository does not distribute 9Router, Codex, or model weights. No credentials are required to inspect the published datasets or run the local dataset summary script.
