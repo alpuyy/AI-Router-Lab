@@ -6,7 +6,10 @@
 - [x] Primary routing and first fallback verification
 - [x] Repository documentation scaffold
 - [ ] Restore/verify primary credentials and test third fallback
-- [ ] Import sanitized screenshots and actual benchmark application files
+- [x] Import original benchmark application files and checksum manifest
+- [ ] Import sanitized screenshots
+- [ ] Review demo security and external assets before interactive hosting
+- [x] Run local token summary script successfully
 - [ ] Repeat controlled benchmarks and reconcile request logs
 - [ ] Build advanced-coding combo
 - [ ] Improve Codex model metadata
