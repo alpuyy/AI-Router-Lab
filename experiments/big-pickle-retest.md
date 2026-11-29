@@ -1,6 +1,6 @@
-# Big Pickle router retest — planned
+# Big Pickle router retest — BP-01
 
-Status: protocol drafted; no new requests executed or results recorded.
+Status: executed on 2026-11-28; rate-limited, minimal response not verified.
 
 ## Question
 
@@ -22,4 +22,8 @@ Record unknown metrics as unknown. A successful response alone does not prove co
 
 ## Results
 
-Pending operator execution. Direct OpenCode CLI historical trial: 73 seconds, functional calculator and strong UI (single exploratory trial). Previous 9Router access encountered rate limiting. These are historical observations, not current availability.
+Direct OpenCode CLI historical trial: 73 seconds, functional calculator and strong UI (single exploratory trial).
+
+BP-01: Codex CLI → 9Router 0.5.123 → oc/big-pickle. Operator reported waiting more than 60 seconds without a verified final response. Router screenshot showed HTTP 429 / FreeUsageLimitError, with the message indicating the free usage limit had been reached and free models work in OpenCode. Two 429 entries were visible. One request was logged as completed: 6,074 ms duration, 1,992 ms time to first token, 4,693 input, 807 output, 256 cached tokens. These are request-level observations, not session totals; exact correlation of log entries to the prompt is not independently verified. The later dashboard health check passed.
+
+Decision: do not promote Big Pickle into smart-coding V3 yet. Do not retry the constrained gateway repeatedly. A separate direct OpenCode CLI test (BP-02) will compare the supported client path. See [readiness study](agent-readiness.md).

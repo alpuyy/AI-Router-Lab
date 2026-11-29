@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — agent readiness checkpoint (2026-11-29)
+
+- Record BP-01 and AC-01 rate-limit observations and eight-model health-check snapshot; separate individual request metrics from session outcomes.
+- Add agent-readiness dataset, study and static dashboard section with explicit historical labeling.
+- Define BP-02 direct OpenCode CLI comparison; preserve smart-coding V2 and original benchmark datasets.
+
 ## Unreleased — Phase 2 infrastructure checkpoint (2026-11-28)
 
 - Adopt a six-phase roadmap with observability, replay-first Agent Office and later multi-agent orchestration.

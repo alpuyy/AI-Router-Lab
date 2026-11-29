@@ -66,8 +66,11 @@ async function boot(fail = false) {
   const images = ids["gallery-grid"].children.map(card => card.children[0].src);
   check("calculator image paths", images.every(name => name && fs.existsSync(path.join(root,name))), true);
   check("source links", ids["gallery-grid"].children.every(card => card.children.at(-1).href.startsWith("https://github.com/alpuyy/AI-Router-Lab/tree/main/benchmarks/calculator/")), true);
-  check("CSV download targets", [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].map(m => m[1]).every(name => fs.existsSync(path.join(root,name))) && [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].length === 2, true);
+  check("CSV download targets", [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].map(m => m[1]).every(name => fs.existsSync(path.join(root,name))) && [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].length === 3, true);
   check("internal navigation targets", [...html.matchAll(/href="#([^"]+)"/g)].every(m => html.includes('id="' + m[1] + '"')), true);
+  const readinessRows = fs.readFileSync(path.join(root, "datasets/agent_readiness.csv"), "utf8").trim().split("\n").slice(1).map(line => line.split(","));
+  check("readiness snapshot counts", [readinessRows.length, readinessRows.filter(r => r[2] === "pass").length, readinessRows.filter(r => r[4] === "rate_limited").length], [8,5,2]);
+  check("readiness section", html.includes('id="readiness"') && html.includes('final answer unverified'), true);
   const error = await boot(true);
   check("dataset error handling", error["load-status"].textContent.startsWith("Dataset load failed."), true);
   console.log(passed + " checks passed (DOM simulation; browser/HTTP verification separate).");

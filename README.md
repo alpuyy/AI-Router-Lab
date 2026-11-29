@@ -60,13 +60,13 @@ The operator reports working Windows desktop launcher, VS Code WSL task and `Ctr
 - [Coding infrastructure and troubleshooting record](docs/coding-infrastructure.md)
 - [Infrastructure status on the dashboard](https://alpuyy.github.io/AI-Router-Lab/#infrastructure) (available after the next Pages deployment)
 
-Big Pickle remains a candidate for a separate routing experiment, not a validated fallback. Advanced-coding and vision/full-stack trials remain pending.
+Big Pickle and DeepSeek V4.1 Flash passed dashboard health checks but encountered HTTP 429 during Codex sessions through 9Router (28 November 2026). Final minimal responses were not verified. Endpoint health and coding-agent readiness are distinct observations. Big Pickle is not a validated fallback. [Readiness study](experiments/agent-readiness.md) · [Dataset](datasets/agent_readiness.csv). Advanced-coding and vision/full-stack trials remain pending.
 
 ## Research direction — Agent Office
 
 The roadmap now extends from coding infrastructure to observability, a replay-first 2D Agent Office, explicit multi-agent collaboration, and optional intelligent virtual office features. Provider avatars represent observed routing states, not autonomous agents. The first Office MVP will use sanitized historical events; live monitoring and orchestration are later work.
 
-[Six-phase roadmap](ROADMAP.md) · [Agent Office concept](docs/agent-office.md) · [Next experiment: Big Pickle retest](experiments/big-pickle-retest.md)
+[Six-phase roadmap](ROADMAP.md) · [Agent Office concept](docs/agent-office.md) · [Next experiment: direct OpenCode CLI retest](experiments/agent-readiness.md#next-experiment-bp-02)
 
 ## Getting started
 

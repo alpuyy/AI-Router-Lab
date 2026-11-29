@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-11-28. This is an evolving independent research project, not a promise of completed features. Checkmarks record implemented or operator-reported milestones; validation gaps remain explicit.
+Updated 2026-11-29. This is an evolving independent research project, not a promise of completed features. Checkmarks record implemented or operator-reported milestones; validation gaps remain explicit.
 
 ## Phase 1 — Research Foundation (baseline established)
 
@@ -25,7 +25,10 @@ Updated 2026-11-28. This is an evolving independent research project, not a prom
 - [x] Windows desktop launcher and custom icon (operator-reported)
 - [x] VS Code WSL workspace, terminal task and Ctrl+Alt+A shortcut (operator-reported)
 - [x] Record Codex sidebar failure and sanitized diagnostics
-- [ ] **Next:** [Big Pickle router retest](experiments/big-pickle-retest.md) (direct model, isolated from stable combo)
+- [x] [Big Pickle router retest BP-01](experiments/big-pickle-retest.md): rate limited; not accepted as fallback
+- [x] DeepSeek AC-01 and eight-model dashboard health snapshot; [readiness study](experiments/agent-readiness.md)
+- [ ] **Next:** BP-02 direct OpenCode CLI retest under confirmed free-tier access
+- [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding
 - [ ] Verify primary credentials and third fallback
 - [ ] Validate experimental smart-coding V3 before adoption; preserve V2 until acceptance
 - [ ] Build advanced-coding combo and improve Codex model metadata
