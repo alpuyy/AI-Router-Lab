@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — infrastructure recovery IR-01 (2026-11-30)
+
+- Document missing ROUTER_API_KEY, gateway HTTP 401, direct authenticated probe recovery to HTTP 200, and operator-confirmed smart-coding CLI recovery.
+- Add a sanitized recovery runbook covering protected local credential storage and daemon restart; distinguish observations from unverified causes.
+- Update roadmap and dashboard infrastructure checkpoint; post-recovery launcher and cold-restart verification remain pending.
+- No secrets, private network addresses, routing changes or new benchmark results published.
+
 ## Unreleased — native client benchmark (2026-11-30)
 
 - Record BP-02 native OpenCode minimal response and BP-03 TaskFlow multi-file baseline.

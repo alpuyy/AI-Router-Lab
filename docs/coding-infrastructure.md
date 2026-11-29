@@ -75,3 +75,7 @@ The root cause remains unknown. No GUI-originated smart-coding request or fallba
 ## Decision
 
 Defer GUI troubleshooting to follow-up research. Keep the working CLI/task/shortcut workflow and existing smart-coding V2 configuration unchanged. No new model rankings, cost guarantees, or release claims are made.
+
+## 2026-11-30 recovery checkpoint
+
+IR-01: CLI access restored after a missing environment variable and HTTP 401 gateway authentication failure. A direct authenticated models request changed from 401 to 200 after re-entering the existing gateway key; the operator then confirmed successful smart-coding access after local credential persistence and daemon restart. See [incident record and recovery runbook](infrastructure-recovery.md). Desktop launcher, VS Code shortcut and cold-restart persistence need post-recovery verification. No routing changes or GUI fix claimed.

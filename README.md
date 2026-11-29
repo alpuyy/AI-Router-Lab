@@ -62,6 +62,10 @@ The operator reports working Windows desktop launcher, VS Code WSL task and `Ctr
 
 Big Pickle and DeepSeek V4.1 Flash passed dashboard health checks but encountered HTTP 429 during Codex sessions through 9Router (28 November 2026). Final minimal responses were not verified. Endpoint health and coding-agent readiness are distinct observations. Big Pickle is not a validated fallback. [Readiness study](experiments/agent-readiness.md) · [Dataset](datasets/agent_readiness.csv). Advanced-coding and vision/full-stack trials remain pending.
 
+## Infrastructure recovery (2026-11-30)
+
+IR-01: Smart-coding CLI access recovered after a missing environment variable and gateway HTTP 401. Re-entering the existing gateway credential changed the direct models probe to HTTP 200; the operator confirmed successful CLI access after local credential persistence and daemon restart. The stable combo remains unchanged. Post-recovery launcher and cold-restart checks are pending. [Sanitized incident record and local recovery runbook](docs/infrastructure-recovery.md).
+
 ## Multi-client frontend benchmark (2026-11-30)
 
 BP-02 returned the exact expected response via native OpenCode. BP-03 generated the three-file TaskFlow dashboard in 315.077 s using Big Pickle (96,474 input + output subtotal, 27 tool calls, USD 0 reported by OpenCode). Agent self-tests reported 36/36 plus 6/6 additional checks; browser feedback was positive but not itemized. Original source archival and independent acceptance review are pending. This is a frontend baseline, not a model ranking or a verified billing claim.

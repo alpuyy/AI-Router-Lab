@@ -25,6 +25,9 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [x] Windows desktop launcher and custom icon (operator-reported)
 - [x] VS Code WSL workspace, terminal task and Ctrl+Alt+A shortcut (operator-reported)
 - [x] Record Codex sidebar failure and sanitized diagnostics
+- [x] IR-01: recover smart-coding CLI authentication (operator-reported; direct gateway probe 401 → 200)
+- [x] Document local credential persistence and sanitized recovery runbook
+- [ ] Verify desktop launcher, VS Code shortcut and credential persistence after a fresh terminal / cold restart
 - [x] [Big Pickle router retest BP-01](experiments/big-pickle-retest.md): rate limited; not accepted as fallback
 - [x] DeepSeek AC-01 and eight-model dashboard health snapshot; [readiness study](experiments/agent-readiness.md)
 - [x] BP-02 native OpenCode minimal response passed; billing and duration not measured
