@@ -75,6 +75,8 @@ async function boot(fail = false) {
   check("multi-file token subtotal", Number(multi[10]) + Number(multi[11]), Number(multi[12]));
   check("multi-file tool breakdown", Number(multi[19]) + Number(multi[20]) + Number(multi[21]), Number(multi[17]));
   check("multi-file section", html.includes('id="multifile"') && html.includes("315.077 s"), true);
+  check("multi-file archive status", multi[28], "archived_sha256");
+  check("multi-file evidence", html.includes('src="screenshots/evidence/bp03-taskflow-dark.png"') && fs.existsSync(path.join(root, "screenshots/evidence/bp03-taskflow-dark.png")), true);
   const error = await boot(true);
   check("dataset error handling", error["load-status"].textContent.startsWith("Dataset load failed."), true);
   console.log(passed + " checks passed (DOM simulation; browser/HTTP verification separate).");

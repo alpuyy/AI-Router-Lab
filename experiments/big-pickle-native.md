@@ -35,11 +35,19 @@ Baseline JSON reported zero sessions, steps, tokens, cost and tool calls. Post-r
 
 The agent generated index.html, style.css, script.js; reviewed and edited validation, date handling, search, styling and keyboard focus. Several simulated DOM harness attempts failed; the agent diagnosed and revised the harness. The transcript reports final 36/36 functional checks and six additional persistence/text-rendering checks passing, syntax check success, 39 unique HTML IDs and no external HTTP references detected by its HTML scan. These are self-tests, not an independent browser/security audit. Tool-call success is the client's aggregate metric, not a count of passing tests.
 
-The operator opened TaskFlow in a browser (dashboard, empty state, controls visible) and reported a positive result after being asked to test features. Individual browser pass/fail outcomes, responsive viewport checks, and source review were not supplied. No numerical UX or functionality score is assigned. The three original files and a cropped evidence screenshot still need to be archived.
+The operator opened TaskFlow in a browser (dashboard, empty state, controls visible) and reported a positive result after being asked to test features. Individual browser pass/fail outcomes and responsive viewport checks remain incomplete. No numerical UX or functionality score is assigned.
+
+## Evidence archive and initial code review
+
+Commit [0b883f0](https://github.com/alpuyy/AI-Router-Lab/commit/0b883f0e99971793e3f1a6d4a595e672912dfbe0) adds the three original files and a dark-mode screenshot. The operator compared the copies byte-for-byte with the generated files, passed Node syntax checking, and supplied matching SHA-256 values for all three source files. [Source manifest](../benchmarks/multi-file/SHA256SUMS.txt) · [Screenshot manifest](../screenshots/evidence/BP03-SHA256SUMS.txt) · [Source](../benchmarks/multi-file/big-pickle/) · [Screenshot](../screenshots/evidence/bp03-taskflow-dark.png).
+
+The screenshot shows one medium-priority To Do task, consistent totals (1/1/0/0), a due date and dark theme. It is visual evidence, not proof of every interaction. The initial assistant review reported reproduction of the agent's 36 + 6 DOM harness checks; real-browser automation was blocked in that review. No independent 42-feature acceptance score is inferred.
+
+Static review found local CSS and JS references, three innerHTML assignments limited to constant SVG icon markup, and user-entered task text rendered via textContent. No credential-like strings or external API calls were detected in the initial review. This is not an exhaustive security audit. Potential accessibility issue: at narrow widths the New Task text is hidden without an explicit accessible label on the button. Search keyboard behavior and cross-tab LocalStorage synchronization also merit follow-up. Retain original source, document limitations rather than patching the benchmark.
 
 ## Decision and next steps
 
-Accept BP-03 as an exploratory frontend multi-file baseline, not a full-stack or multi-agent benchmark. Preserve the native OpenCode route and existing smart-coding V2. Repeat the same prompt for authorized free-tier candidates; archive original source files and run a consistent independent acceptance test. Do not claim a model ranking from one trial.
+Accept BP-03 as an exploratory frontend multi-file baseline, not a full-stack or multi-agent benchmark. Preserve the native OpenCode route and existing smart-coding V2. Repeat the same prompt for authorized free-tier candidates and run a consistent independent acceptance test. Do not claim a model ranking from one trial.
 
 ## Agent Office relevance
 

@@ -68,9 +68,9 @@ IR-01: Smart-coding CLI access recovered after a missing environment variable an
 
 ## Multi-client frontend benchmark (2026-11-30)
 
-BP-02 returned the exact expected response via native OpenCode. BP-03 generated the three-file TaskFlow dashboard in 315.077 s using Big Pickle (96,474 input + output subtotal, 27 tool calls, USD 0 reported by OpenCode). Agent self-tests reported 36/36 plus 6/6 additional checks; browser feedback was positive but not itemized. Original source archival and independent acceptance review are pending. This is a frontend baseline, not a model ranking or a verified billing claim.
+BP-02 returned the exact expected response via native OpenCode. BP-03 generated the three-file TaskFlow dashboard in 315.077 s using Big Pickle (96,474 input + output subtotal, 27 tool calls, USD 0 reported by OpenCode). Agent self-tests reported 36/36 plus 6/6 additional checks; browser feedback was positive but not itemized. The three original source files and dark-mode screenshot are archived with SHA-256 manifests. Initial static review and reproduction of the agent's own harness are recorded; itemized independent browser acceptance remains pending. This is a frontend baseline, not a model ranking or a verified billing claim.
 
-[Native-client experiment](experiments/big-pickle-native.md) · [Reusable prompt](experiments/multifile-taskflow-prompt.md) · [Dataset](datasets/multifile_benchmarks.csv)
+[Native-client experiment](experiments/big-pickle-native.md) · [Reusable prompt](experiments/multifile-taskflow-prompt.md) · [Dataset](datasets/multifile_benchmarks.csv) · [Original TaskFlow source](benchmarks/multi-file/big-pickle/) · [Dark-mode evidence](screenshots/evidence/bp03-taskflow-dark.png)
 
 ## Research direction — Agent Office
 
@@ -90,4 +90,4 @@ python3 scripts/summarize_tokens.py
 
 ## Status
 
-Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. Eight cropped evidence screenshots are archived. A static research dashboard is implemented and the operator reports successful GitHub Pages access. Independent HTTPS and full online interaction checks remain pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.
+Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. BP-03 adds a ninth application (three source files) and a ninth evidence screenshot, with separate integrity manifests. A static research dashboard is implemented and the operator reports successful GitHub Pages access. Independent HTTPS and full online interaction checks remain pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.

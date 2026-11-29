@@ -30,3 +30,6 @@ Thumbs.db
 # Generated Pages publication artifact
 /_site/
 /pages-*/
+
+# Windows downloaded-file metadata exposed in WSL
+*:Zone.Identifier

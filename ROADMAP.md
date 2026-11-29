@@ -33,7 +33,8 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [x] BP-02 native OpenCode minimal response passed; billing and duration not measured
 - [x] BP-03 TaskFlow multi-file baseline, self-test log and project-scoped usage analysis
 - [x] Archive sanitized metrics and exact reusable benchmark prompt
-- [ ] **Next:** Archive original TaskFlow source and cropped screenshot; record itemized independent browser checks
+- [x] Archive original TaskFlow source and dark-mode screenshot; record initial static review and checksum cross-check
+- [ ] Record itemized independent browser acceptance checks
 - [ ] Repeat frontend benchmark with other eligible clients/models
 - [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding
 - [ ] Verify primary credentials and third fallback

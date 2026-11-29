@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — BP-03 evidence archive (2026-11-30)
+
+- Archive the three original TaskFlow source files and dark-mode evidence in commit 0b883f0, with separate SHA-256 manifests.
+- Record initial source review, reproduced agent harness results and remaining browser/accessibility limitations.
+- Include screenshot in allowlisted Pages output and verify new manifests in CI; keep executable demos excluded.
+- Ignore Windows Zone.Identifier metadata and preserve historical benchmark counts separately.
+
 ## Unreleased — infrastructure recovery IR-01 (2026-11-30)
 
 - Document missing ROUTER_API_KEY, gateway HTTP 401, direct authenticated probe recovery to HTTP 200, and operator-confirmed smart-coding CLI recovery.
