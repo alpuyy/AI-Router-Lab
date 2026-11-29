@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A modern task management dashboard built with vanilla HTML, CSS, and JavaScript." />
+  <title>TaskFlow — Task Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top navigation bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </span>
+        <span class="brand-name">TaskFlow</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <button type="button" id="addTaskBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>New Task</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Page heading -->
+      <section class="page-intro">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="todayLabel" class="page-subtitle">Stay organized and keep moving forward.</p>
+        </div>
+      </section>
+
+      <!-- Statistics cards -->
+      <section class="stats-grid" id="statsGrid" aria-label="Task statistics">
+        <article class="stat-card" data-stat="total">
+          <div class="stat-icon stat-icon-total" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Total Tasks</span>
+            <strong class="stat-value" id="statTotal">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card" data-stat="todo">
+          <div class="stat-icon stat-icon-todo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">To Do</span>
+            <strong class="stat-value" id="statTodo">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card" data-stat="inprogress">
+          <div class="stat-icon stat-icon-progress" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" /><circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">In Progress</span>
+            <strong class="stat-value" id="statProgress">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card" data-stat="done">
+          <div class="stat-icon stat-icon-done" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" />
+            </svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Done</span>
+            <strong class="stat-value" id="statDone">0</strong>
+          </div>
+        </article>
+      </section>
+
+      <!-- Search and filters -->
+      <section class="toolbar" aria-label="Task search and filters">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search tasks by title or description..." aria-label="Search tasks" autocomplete="off" />
+          <button type="button" id="clearSearch" class="search-clear" aria-label="Clear search" title="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="filter-group">
+          <label class="sr-only" for="statusFilter">Filter by status</label>
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+
+          <label class="sr-only" for="priorityFilter">Filter by priority</label>
+          <select id="priorityFilter" aria-label="Filter by priority">
+            <option value="all">All priorities</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+
+          <button type="button" id="clearFilters" class="btn btn-ghost">Reset</button>
+        </div>
+      </section>
+
+      <!-- Task list -->
+      <section class="tasks-section" aria-label="Tasks">
+        <div class="section-header">
+          <h2>Your Tasks <span class="count-badge" id="visibleCount">0</span></h2>
+          <span class="section-hint" id="filterSummary">Showing all tasks</span>
+        </div>
+
+        <div id="taskList" class="task-grid"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M9 13h6M9 17h4" />
+            </svg>
+          </div>
+          <h3 id="emptyTitle">No tasks yet</h3>
+          <p id="emptyMessage">Create your first task to get started.</p>
+          <button type="button" id="emptyActionBtn" class="btn btn-primary">Create a task</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / Edit task modal -->
+  <div id="taskModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <form id="taskForm" novalidate>
+        <div class="modal-header">
+          <div>
+            <h2 id="taskModalTitle">Create New Task</h2>
+            <p class="modal-subtitle" id="taskModalSubtitle">Fill in the details below.</p>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close dialog" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-field">
+            <label for="taskTitle">Task title <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="taskTitle" name="title" maxlength="120" placeholder="e.g. Prepare quarterly report" aria-describedby="titleError" />
+            <p class="field-error" id="titleError" role="alert"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="taskDescription">Description <span class="optional">(optional)</span></label>
+            <textarea id="taskDescription" name="description" rows="4" maxlength="600" placeholder="Add more details about this task..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="taskPriority">Priority <span class="required" aria-hidden="true">*</span></label>
+              <select id="taskPriority" name="priority">
+                <option value="">Select priority</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+              <p class="field-error" id="priorityError" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="taskStatus">Status <span class="required" aria-hidden="true">*</span></label>
+              <select id="taskStatus" name="status">
+                <option value="">Select status</option>
+                <option value="todo">To Do</option>
+                <option value="inprogress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+              <p class="field-error" id="statusError" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="taskDueDate">Due date <span class="optional">(optional)</span></label>
+            <input type="date" id="taskDueDate" name="dueDate" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+          <button type="submit" id="saveTaskBtn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" /><path d="M17 21v-8H7v8M7 3v5h8" />
+            </svg>
+            <span id="saveTaskLabel">Save Task</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirmation modal -->
+  <div id="confirmModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-confirm></div>
+    <div class="modal-dialog modal-dialog-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <div class="modal-header">
+        <div>
+          <h2 id="confirmTitle">Delete task?</h2>
+          <p class="modal-subtitle" id="confirmMessage">This action cannot be undone.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-confirm>Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toastContainer" class="toast-container" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
