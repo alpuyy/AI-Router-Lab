@@ -35,6 +35,10 @@ The health check and agent request used different request shapes in the observed
 
 Use the supported direct OpenCode CLI path, in a fresh directory, after confirming the exact native model ID and that it is currently offered for free. First list the available models locally, then submit the same minimal prompt as BP-01 once. Use a 120-second stopping rule and record response, elapsed time, model ID, any error and available usage data. Stop on rate limit; no paid fallback. If the response succeeds, a later controlled coding task may evaluate functional quality. A cross-client comparison is exploratory, because the clients differ in context and tooling.
 
+## Follow-up outcome (2026-11-30)
+
+BP-02 returned BIG_PICKLE_OK through native OpenCode. BP-03 also generated a three-file frontend application; see [native-client results](big-pickle-native.md). This does not validate the 9Router path or establish quota causality.
+
 ## Implications for Agent Office
 
 Represent endpoint health and agent readiness separately. Capture a rate-limit observation without inventing a fallback or completed task. A provider avatar represents observed state, not autonomous agency. The public dashboard remains historical and does not make gateway requests.

@@ -10,7 +10,7 @@ FILES = (
     "index.html", "site/style.css", "site/dashboard.js",
     "assets/logo.svg", "assets/banner.svg",
     "datasets/token_benchmarks.csv", "datasets/calculator_benchmarks.csv",
-    "datasets/model_health.csv", "datasets/agent_readiness.csv",
+    "datasets/model_health.csv", "datasets/agent_readiness.csv", "datasets/multifile_benchmarks.csv",
     "screenshots/evidence/calculator-gemini-flash-lite.png",
     "screenshots/evidence/calculator-nvidia-nemotron.png",
     "screenshots/evidence/calculator-openrouter-nemotron.png",

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — native client benchmark (2026-11-30)
+
+- Record BP-02 native OpenCode minimal response and BP-03 TaskFlow multi-file baseline.
+- Add sanitized usage dataset, reusable prompt and evidence limitations; no source archive or independent test score claimed yet.
+- Add a historical multi-file benchmark dashboard section and validation checks.
+- Preserve original benchmarks and stable smart-coding V2; distinguish client-reported cost from billing.
+
 ## Unreleased — agent readiness checkpoint (2026-11-29)
 
 - Record BP-01 and AC-01 rate-limit observations and eight-model health-check snapshot; separate individual request metrics from session outcomes.

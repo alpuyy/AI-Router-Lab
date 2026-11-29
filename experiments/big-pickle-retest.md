@@ -27,3 +27,5 @@ Direct OpenCode CLI historical trial: 73 seconds, functional calculator and stro
 BP-01: Codex CLI → 9Router 0.5.123 → oc/big-pickle. Operator reported waiting more than 60 seconds without a verified final response. Router screenshot showed HTTP 429 / FreeUsageLimitError, with the message indicating the free usage limit had been reached and free models work in OpenCode. Two 429 entries were visible. One request was logged as completed: 6,074 ms duration, 1,992 ms time to first token, 4,693 input, 807 output, 256 cached tokens. These are request-level observations, not session totals; exact correlation of log entries to the prompt is not independently verified. The later dashboard health check passed.
 
 Decision: do not promote Big Pickle into smart-coding V3 yet. Do not retry the constrained gateway repeatedly. A separate direct OpenCode CLI test (BP-02) will compare the supported client path. See [readiness study](agent-readiness.md).
+
+Follow-up: BP-02 succeeded through the native client and BP-03 produced TaskFlow. See [native-client results](big-pickle-native.md). The router outcome remains unchanged.

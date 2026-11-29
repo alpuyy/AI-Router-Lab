@@ -62,11 +62,17 @@ The operator reports working Windows desktop launcher, VS Code WSL task and `Ctr
 
 Big Pickle and DeepSeek V4.1 Flash passed dashboard health checks but encountered HTTP 429 during Codex sessions through 9Router (28 November 2026). Final minimal responses were not verified. Endpoint health and coding-agent readiness are distinct observations. Big Pickle is not a validated fallback. [Readiness study](experiments/agent-readiness.md) · [Dataset](datasets/agent_readiness.csv). Advanced-coding and vision/full-stack trials remain pending.
 
+## Multi-client frontend benchmark (2026-11-30)
+
+BP-02 returned the exact expected response via native OpenCode. BP-03 generated the three-file TaskFlow dashboard in 315.077 s using Big Pickle (96,474 input + output subtotal, 27 tool calls, USD 0 reported by OpenCode). Agent self-tests reported 36/36 plus 6/6 additional checks; browser feedback was positive but not itemized. Original source archival and independent acceptance review are pending. This is a frontend baseline, not a model ranking or a verified billing claim.
+
+[Native-client experiment](experiments/big-pickle-native.md) · [Reusable prompt](experiments/multifile-taskflow-prompt.md) · [Dataset](datasets/multifile_benchmarks.csv)
+
 ## Research direction — Agent Office
 
 The roadmap now extends from coding infrastructure to observability, a replay-first 2D Agent Office, explicit multi-agent collaboration, and optional intelligent virtual office features. Provider avatars represent observed routing states, not autonomous agents. The first Office MVP will use sanitized historical events; live monitoring and orchestration are later work.
 
-[Six-phase roadmap](ROADMAP.md) · [Agent Office concept](docs/agent-office.md) · [Next experiment: direct OpenCode CLI retest](experiments/agent-readiness.md#next-experiment-bp-02)
+[Six-phase roadmap](ROADMAP.md) · [Agent Office concept](docs/agent-office.md) · [Native OpenCode results](experiments/big-pickle-native.md)
 
 ## Getting started
 

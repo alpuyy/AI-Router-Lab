@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-11-29. This is an evolving independent research project, not a promise of completed features. Checkmarks record implemented or operator-reported milestones; validation gaps remain explicit.
+Updated 2026-11-30. This is an evolving independent research project, not a promise of completed features. Checkmarks record implemented or operator-reported milestones; validation gaps remain explicit.
 
 ## Phase 1 — Research Foundation (baseline established)
 
@@ -27,7 +27,11 @@ Updated 2026-11-29. This is an evolving independent research project, not a prom
 - [x] Record Codex sidebar failure and sanitized diagnostics
 - [x] [Big Pickle router retest BP-01](experiments/big-pickle-retest.md): rate limited; not accepted as fallback
 - [x] DeepSeek AC-01 and eight-model dashboard health snapshot; [readiness study](experiments/agent-readiness.md)
-- [ ] **Next:** BP-02 direct OpenCode CLI retest under confirmed free-tier access
+- [x] BP-02 native OpenCode minimal response passed; billing and duration not measured
+- [x] BP-03 TaskFlow multi-file baseline, self-test log and project-scoped usage analysis
+- [x] Archive sanitized metrics and exact reusable benchmark prompt
+- [ ] **Next:** Archive original TaskFlow source and cropped screenshot; record itemized independent browser checks
+- [ ] Repeat frontend benchmark with other eligible clients/models
 - [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding
 - [ ] Verify primary credentials and third fallback
 - [ ] Validate experimental smart-coding V3 before adoption; preserve V2 until acceptance
