@@ -52,6 +52,8 @@ function counts(state){return {total:state.tasks.length,...Object.fromEntries(ST
 function list(state,filter="all"){return state.tasks.filter(t=>filter==="all"||t.status===filter).sort((a,b)=>PRIORITIES.indexOf(a.priority)-PRIORITIES.indexOf(b.priority)||b.created.localeCompare(a.created));}
 const api={KEY,AGENTS,empty,clean,validate,add,change,counts,list};
 if(typeof module==="object"&&module.exports){module.exports=api;return;}
+root.DirectorData=api;
+if(!document.getElementById("task-form"))return;
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 let state=empty(),blocked=false;

@@ -95,7 +95,8 @@ Gate: accurate state transitions and no implied multi-agent autonomy before orch
 
 ## Phase 5 — Multi-Agent Collaboration
 
-- [ ] Explicit planner, researcher, developer, reviewer and tester roles
+- [x] V0.6 local workflow coordination preview: Planner, Developer, Reviewer, Tester and Director stages; synthetic replay and operator-recorded handoffs
+- [ ] Actual model-bound roles, researcher role and isolated execution
 - [x] V0.4 browser-local task plans, candidate assignments, priority, proposed budgets, explicit approval/cancellation history
 - [x] V0.4 director page rendered in operator browser (interaction coverage incomplete)
 - [ ] Task delegation, bounded execution, handoff and shared workspace

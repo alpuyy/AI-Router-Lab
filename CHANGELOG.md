@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office v0.6 Meeting Room
+
+- Add illustrative five-role meeting and synthetic replay, separate from approved-plan workflow records.
+- Enforce ordered handoffs, current approval, blocking and human review; preserve local history. No model calls or task-specific test claims.
+- Add state and DOM-double tests and local HTTP checks. Browser verification and actual agent execution remain pending.
+
 ## Unreleased — Agent Office v0.5 Quality Lab
 
 - Add fixed archived NV-01/NV-02 diagnostic evaluation with pinned source and harness integrity, syntax checks, timeout and individual regression comparison.

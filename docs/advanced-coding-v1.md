@@ -34,6 +34,10 @@ V0.4 records a human-reviewed task plan and proposed limits locally. Approval do
 
 V0.5 compares the original pinned NV-01/NV-02 archive pair using independent offline diagnostic checks and fail-closed decisions. See [Quality Lab](quality-gate.md). The gate rejects NV-02 despite partial recovery. No arbitrary code runner or automatic rollback is provided.
 
+## Collaboration checkpoint
+
+V0.6 adds [Meeting Room](meeting-room.md), a synthetic role replay and browser-local ordered handoff records for approved plans. No model execution, agent-to-agent messages or automatic quality acceptance. Human review remains required.
+
 ## Roadmap gates
 
 First: verify the static replay and basic automated checks. Next: local trace adapter and reusable acceptance runner. Then: a bounded local orchestrator with route selection, separate tester/reviewer steps, safe checkpoint recovery and approval. No live workflow claims until verified.

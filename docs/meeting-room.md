@@ -1,0 +1,9 @@
+# Meeting Room v0.6
+
+Local workflow coordination preview. Run `python3 scripts/office_live.py --quality` from the repository and open http://127.0.0.1:8765/meeting. Demo mode starts with a synthetic five-role meeting: Planner, Developer, Reviewer, Tester, Director. Play demo or step/reset the illustrative handoffs. No agents, provider calls or actual tests run. Demo records are not persisted.
+
+Approved plans mode reads the Director Board on the same browser origin. Prepare a workflow for an approved plan, then optionally record human-supplied handoff notes in order: Planner, Developer, Reviewer, Tester. Developer candidate comes from the approved plan; other roles are not assigned models. A blocked record halts the workflow; no automatic retry. All four handoffs lead to human review required, not acceptance. If a director plan is cancelled, further handoffs are prevented, with existing records preserved. Recheck approval and expected stage on each write. Notes are operator-reported, never independent test results. No task-specific gate evidence is inferred from the historical Quality Lab.
+
+Separate bounded localStorage store, at most one workflow per plan and four records per workflow. Same browser origin and profile required. No encryption, backups, cross-tab transaction locking, or deletion UI; use one workflow tab. Corrupt stores fail closed. No secrets should be entered. No API write endpoints, shell commands, gateway access, or task execution. Public Pages allowlist remains unchanged.
+
+Automated state and DOM-double checks: `node scripts/test_meeting.cjs`; local HTTP resource checks are in existing Python tests. Browser interaction verification pending. Actual multi-agent execution, secure isolation, task-specific independent checks, budgets and authorization remain future work.

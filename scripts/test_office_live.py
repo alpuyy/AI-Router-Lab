@@ -116,7 +116,7 @@ class TestObserver(unittest.TestCase):
             with urllib.request.urlopen(base+"/api/events",timeout=3) as r:
                 self.assertEqual(json.load(r)["mode"],"sample")
                 self.assertEqual(r.headers["Cache-Control"],"no-store")
-            for path in ["/","/local.js","/office.css","/logo.svg","/director","/director.js","/quality","/quality.js"]:
+            for path in ["/","/local.js","/office.css","/logo.svg","/director","/director.js","/quality","/quality.js","/meeting","/meeting.js"]:
                 with urllib.request.urlopen(base+path,timeout=3) as r:self.assertEqual(r.status,200)
             with urllib.request.urlopen(base+"/api/quality",timeout=3) as r:
                 self.assertEqual(json.load(r)["status"],"unavailable")
