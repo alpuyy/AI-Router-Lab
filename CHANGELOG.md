@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — OR-01 Particle-1 archive and comparison (2026-11-30)
+
+- Verify source/evidence archive commit 8c077a5; operator confirmed five SHA-256 checks and 21 isolated logic checks.
+- Add OR-01 dataset row with unknown session token and cost fields blank and distinguish timing and test methods.
+- Add two-workflow comparison and Particle-1 dark-mode / daily usage evidence to the static dashboard; verify six manifests.
+- Ignore the local OR-01 transfer ZIP; keep original application files and Smart-coding V2 unchanged.
+
 ## Unreleased — BP-03 evidence archive (2026-11-30)
 
 - Archive the three original TaskFlow source files and dark-mode evidence in commit 0b883f0, with separate SHA-256 manifests.

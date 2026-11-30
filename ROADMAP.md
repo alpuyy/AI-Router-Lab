@@ -35,6 +35,10 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [x] Archive sanitized metrics and exact reusable benchmark prompt
 - [x] Archive original TaskFlow source and dark-mode screenshot; record initial static review and checksum cross-check
 - [ ] Record itemized independent browser acceptance checks
+- [x] OR-01 Particle-1 communication, tool calling and frontend trial; source and evidence archived, five checksum checks and 21 isolated logic checks operator-confirmed
+- [x] Record cross-client comparison with timing/test limitations and missing metrics
+- [ ] Isolate OR-01 benchmark token/cost metrics if matching request records are available
+- [ ] **Next candidate:** OR-02 Flint communication and tool screening; benchmark only if eligible and successful
 - [ ] Repeat frontend benchmark with other eligible clients/models
 - [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding
 - [ ] Verify primary credentials and third fallback

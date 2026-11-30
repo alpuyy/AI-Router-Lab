@@ -77,6 +77,10 @@ async function boot(fail = false) {
   check("multi-file section", html.includes('id="multifile"') && html.includes("315.077 s"), true);
   check("multi-file archive status", multi[28], "archived_sha256");
   check("multi-file evidence", html.includes('src="screenshots/evidence/bp03-taskflow-dark.png"') && fs.existsSync(path.join(root, "screenshots/evidence/bp03-taskflow-dark.png")), true);
+  const or01 = fs.readFileSync(path.join(root, "datasets/multifile_benchmarks.csv"), "utf8").trim().split("\n")[2].split(",");
+  check("OR-01 archived", [or01[0],or01[6],or01[28],or01[29],or01[30],or01[31]], ["OR-01","309","archived_sha256","codex_worked_for","21","21"]);
+  check("OR-01 unknown metrics preserved", [or01[10],or01[11],or01[12],or01[16]], ["","","",""]);
+  check("OR-01 evidence", ["or01-taskflow-dark.png","or01-usage-today.png"].every(name => html.includes('src="screenshots/evidence/'+name+'"') && fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
   const error = await boot(true);
   check("dataset error handling", error["load-status"].textContent.startsWith("Dataset load failed."), true);
   console.log(passed + " checks passed (DOM simulation; browser/HTTP verification separate).");

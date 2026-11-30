@@ -20,6 +20,8 @@ FILES = (
     "screenshots/evidence/automatic-fallback.png",
     "screenshots/evidence/model-health.png",
     "screenshots/evidence/bp03-taskflow-dark.png",
+    "screenshots/evidence/or01-taskflow-dark.png",
+    "screenshots/evidence/or01-usage-today.png",
 )
 
 def verify_manifest(relative):
@@ -36,6 +38,8 @@ def main():
     verify_manifest("screenshots/evidence/SHA256SUMS.txt")
     verify_manifest("benchmarks/multi-file/SHA256SUMS.txt")
     verify_manifest("screenshots/evidence/BP03-SHA256SUMS.txt")
+    verify_manifest("benchmarks/multi-file/OR01-SHA256SUMS.txt")
+    verify_manifest("screenshots/evidence/OR01-SHA256SUMS.txt")
     with tempfile.TemporaryDirectory(prefix="pages-", dir=ROOT) as temp:
         stage = Path(temp)
         for name in FILES:
@@ -53,7 +57,7 @@ def main():
         shutil.copytree(stage, OUTPUT)
     actual = {p.relative_to(OUTPUT).as_posix() for p in OUTPUT.rglob("*") if p.is_file()}
     assert actual == set(FILES) | {".nojekyll"}
-    print(f"PASS: {len(FILES)} allowlisted assets + .nojekyll; four manifests verified")
+    print(f"PASS: {len(FILES)} allowlisted assets + .nojekyll; six manifests verified")
     print("Excluded: benchmark executables, configs, logs, credentials and repository metadata.")
 
 if __name__ == "__main__":

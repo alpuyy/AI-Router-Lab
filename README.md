@@ -72,6 +72,10 @@ BP-02 returned the exact expected response via native OpenCode. BP-03 generated 
 
 [Native-client experiment](experiments/big-pickle-native.md) · [Reusable prompt](experiments/multifile-taskflow-prompt.md) · [Dataset](datasets/multifile_benchmarks.csv) · [Original TaskFlow source](benchmarks/multi-file/big-pickle/) · [Dark-mode evidence](screenshots/evidence/bp03-taskflow-dark.png)
 
+OR-01: Particle-1 passed the minimal response and tool screening through Codex/9Router, then generated TaskFlow (Codex Worked for 309 s). Three source files and two evidence screenshots are archived, with five matching SHA-256 checks and 21/21 isolated logic checks reported by the operator. The daily gateway snapshot is not a session total; OR-01 session tokens and cost remain unknown. Different client timing and test methodologies prevent direct ranking.
+
+[Particle-1 review](experiments/particle-1-review.md) · [Original source](benchmarks/multi-file/particle-1/) · [Browser evidence](screenshots/evidence/or01-taskflow-dark.png) · [Model comparison dashboard](https://alpuyy.github.io/AI-Router-Lab/#multifile) (after next Pages deployment).
+
 ## Research direction — Agent Office
 
 The roadmap now extends from coding infrastructure to observability, a replay-first 2D Agent Office, explicit multi-agent collaboration, and optional intelligent virtual office features. Provider avatars represent observed routing states, not autonomous agents. The first Office MVP will use sanitized historical events; live monitoring and orchestration are later work.
@@ -90,4 +94,4 @@ python3 scripts/summarize_tokens.py
 
 ## Status
 
-Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. BP-03 adds a ninth application (three source files) and a ninth evidence screenshot, with separate integrity manifests. A static research dashboard is implemented and the operator reports successful GitHub Pages access. Independent HTTPS and full online interaction checks remain pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.
+Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. BP-03 and OR-01 add two applications (six source files) and three evidence screenshots with separate manifests: 10 archived applications, 20 source files, and 11 evidence screenshots in total. A static research dashboard is implemented and the operator reports successful GitHub Pages access. Independent HTTPS and full online interaction checks remain pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.
