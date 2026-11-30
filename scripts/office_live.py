@@ -34,6 +34,8 @@ FILES = {
     "/local.js": ("office/local.js", "text/javascript; charset=utf-8"),
     "/director": ("office/director.html", "text/html; charset=utf-8"),
     "/director.js": ("office/director.js", "text/javascript; charset=utf-8"),
+    "/quality": ("office/quality.html", "text/html; charset=utf-8"),
+    "/quality.js": ("office/quality.js", "text/javascript; charset=utf-8"),
     "/logo.svg": ("assets/logo.svg", "image/svg+xml"),
 }
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
@@ -196,7 +198,8 @@ class FileFollower:
         except OSError:
             self.observer.status("Log file unavailable · check selected path or permissions")
 
-def make_handler(observer):
+def make_handler(observer,quality_report=None):
+    report=quality_report or {"status":"unavailable","message":"Start the local observer with --quality to evaluate the pinned archive pair."}
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):
             pass
@@ -209,6 +212,9 @@ def make_handler(observer):
             path=urlsplit(self.path).path
             if path=="/api/events":
                 body=json.dumps(observer.snapshot(),ensure_ascii=False).encode()
+                mime="application/json; charset=utf-8"
+            elif path=="/api/quality":
+                body=json.dumps(report,ensure_ascii=False).encode()
                 mime="application/json; charset=utf-8"
             elif path in FILES:
                 name,mime=FILES[path]
@@ -366,6 +372,7 @@ def main():
     parser.add_argument("--root",type=Path,action="append",help="Override discovery directories (repeatable)")
     parser.add_argument("--from-start",action="store_true",help="Read existing complete lines before following new ones")
     parser.add_argument("--port",type=int,default=8765)
+    parser.add_argument("--quality",action="store_true",help="Evaluate pinned archived source pair once at startup, offline")
     args=parser.parse_args()
     if args.root and not args.discover:
         parser.error("--root requires --discover")
@@ -402,7 +409,12 @@ def main():
         threading.Thread(target=follow,daemon=True).start()
     else:
         observer.status("No log selected · restart with --discover, --paste, --log PATH or --sample")
-    server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(observer))
+    quality_report=None
+    if args.quality:
+        from quality_gate import archive_report
+        quality_report=archive_report()
+        print("Quality gate: "+quality_report.get("decision","UNAVAILABLE"),flush=True)
+    server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(observer,quality_report))
     print(f"Agent Office local monitor: http://127.0.0.1:{server.server_port}/",flush=True)
     print("Read-only observer. Ctrl+C to stop. No API keys or provider calls.",flush=True)
     try:

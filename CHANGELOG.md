@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office v0.5 Quality Lab
+
+- Add fixed archived NV-01/NV-02 diagnostic evaluation with pinned source and harness integrity, syntax checks, timeout and individual regression comparison.
+- Fail closed on incomplete results; reject partial recovery if required checks still fail. Browser acceptance remains unknown.
+- Expose read-only local report via explicit --quality startup; no arbitrary code runner, model calls, task dispatch, merge or automatic rollback. Extend CI with gate policy and actual archived diagnostics.
+
 ## Unreleased — Agent Office v0.4 Director Command Center
 
 - Add local task board, candidate assignment, priority, proposed request/time limits, explicit plan approval and cancellation, persistent browser history.

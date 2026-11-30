@@ -59,3 +59,6 @@ require("node:child_process").execFileSync("python3",[path.join(__dirname,"test_
 require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/local.js")],{stdio:"inherit"});
 
 require("./test_director.cjs");
+
+require("node:child_process").execFileSync("python3",[path.join(__dirname,"test_quality_gate.py")],{stdio:"inherit"});
+require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/quality.js")],{stdio:"inherit"});

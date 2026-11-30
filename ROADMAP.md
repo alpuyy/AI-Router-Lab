@@ -69,7 +69,8 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 ## Phase 3 — Observability & Automation
 
 - [ ] Implement live model health checker (historical view already available)
-- [ ] Automated benchmark runner with reproducible prompts and acceptance criteria
+- [x] V0.5 offline archive quality gate: pinned integrity, syntax, diagnostic comparison, regression/unknown policy and local report
+- [ ] General isolated benchmark runner with reproducible prompts, browser acceptance and protected checkpoints
 - [x] V0.3 local console-file observer, minimal versioned events, bounded memory, known-route allowlist, synthetic preview and automated parser/HTTP tests
 - [x] Add restricted 9Router log candidate discovery and explicit in-memory console import fallback
 - [ ] Confirm actual 9Router log-file source and format; validate lossless ingestion, stronger correlation and complete event schema
@@ -96,6 +97,7 @@ Gate: accurate state transitions and no implied multi-agent autonomy before orch
 
 - [ ] Explicit planner, researcher, developer, reviewer and tester roles
 - [x] V0.4 browser-local task plans, candidate assignments, priority, proposed budgets, explicit approval/cancellation history
+- [x] V0.4 director page rendered in operator browser (interaction coverage incomplete)
 - [ ] Task delegation, bounded execution, handoff and shared workspace
 - [ ] Human approval for sensitive actions; tool permissions, budgets and audit trail
 - [ ] Compare single-agent and multi-agent workflows using repeated controlled tasks

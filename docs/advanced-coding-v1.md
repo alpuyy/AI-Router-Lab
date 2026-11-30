@@ -30,6 +30,10 @@ The prototype uses a small, curated sequence of archived research checkpoints, n
 
 V0.4 records a human-reviewed task plan and proposed limits locally. Approval does not dispatch an agent and cannot enforce budgets. No route availability or model selection has been automated. See [Director Command Center](director-command-center.md).
 
+## Quality gate checkpoint
+
+V0.5 compares the original pinned NV-01/NV-02 archive pair using independent offline diagnostic checks and fail-closed decisions. See [Quality Lab](quality-gate.md). The gate rejects NV-02 despite partial recovery. No arbitrary code runner or automatic rollback is provided.
+
 ## Roadmap gates
 
 First: verify the static replay and basic automated checks. Next: local trace adapter and reusable acceptance runner. Then: a bounded local orchestrator with route selection, separate tester/reviewer steps, safe checkpoint recovery and approval. No live workflow claims until verified.
