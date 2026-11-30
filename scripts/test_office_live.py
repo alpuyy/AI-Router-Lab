@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import io
 import tempfile
 import threading
 import unittest
@@ -7,7 +8,7 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 from http.server import ThreadingHTTPServer
-from office_live import Observer, FileFollower, SAMPLE, make_handler
+from office_live import Observer, FileFollower, SAMPLE, make_handler, discover, import_console, MAX_LINE
 
 class TestObserver(unittest.TestCase):
     def test_sample(self):
@@ -75,6 +76,34 @@ class TestObserver(unittest.TestCase):
         for i in range(320):o.ingest(SAMPLE[1])
         self.assertEqual(len(o.events),300)
         self.assertEqual(o.counts["request_succeeded"],321)
+
+    def test_discovery(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/"9router"
+            root.mkdir()
+            logs=root/"logs"
+            logs.mkdir()
+            good=logs/"console.log"
+            good.write_text("\n".join(SAMPLE)+"\n",encoding="utf-8")
+            (logs/"irrelevant.log").write_text("not console data")
+            (logs/"auth.log").write_text(SAMPLE[0])
+            (logs/"secrets.json").write_text(SAMPLE[0])
+            (root/"db").mkdir()
+            (root/"db"/"console.log").write_text(SAMPLE[0])
+            outside=Path(d)/"outside.log"
+            outside.write_text(SAMPLE[0])
+            (logs/"linked.log").symlink_to(outside)
+            self.assertEqual([(p,n) for p,n,_ in discover([root,root])],[(good,7)])
+            self.assertEqual(discover([root/"absent"]),[])
+
+    def test_paste_snapshot(self):
+        o=Observer("imported")
+        count=import_console(io.StringIO(SAMPLE[0]+"\n"+SAMPLE[1]+"\nEND_LOG\n"+SAMPLE[2]),o)
+        self.assertEqual(count,2)
+        self.assertEqual(o.snapshot()["mode"],"imported")
+        self.assertTrue(all(e["evidence_kind"]=="operator_reported" for e in o.events))
+        self.assertIn("not a live file",o.source_status)
+        self.assertRaises(ValueError,import_console,io.StringIO("x"*(MAX_LINE+1)),Observer("imported"))
 
     def test_http_boundary(self):
         o=Observer("sample")

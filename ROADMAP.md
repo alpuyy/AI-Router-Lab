@@ -71,6 +71,7 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [ ] Implement live model health checker (historical view already available)
 - [ ] Automated benchmark runner with reproducible prompts and acceptance criteria
 - [x] V0.3 local console-file observer, minimal versioned events, bounded memory, known-route allowlist, synthetic preview and automated parser/HTTP tests
+- [x] Add restricted 9Router log candidate discovery and explicit in-memory console import fallback
 - [ ] Confirm actual 9Router log-file source and format; validate lossless ingestion, stronger correlation and complete event schema
 - [ ] Monitor request latency, token usage, fallback and rate limits
 - [ ] Export sanitized historical traces for replay; verify against source logs

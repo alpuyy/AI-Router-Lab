@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office v0.3.1 source connection assistant
+
+- Add bounded, opt-in current-user application log discovery and interactive source selection.
+- Add in-memory console paste import, explicitly labeled operator-reported snapshot; no raw log persistence or automatic clipboard access.
+- Add discovery and import tests to CI. Actual installed gateway file availability and continuous observation remain unverified.
+
 ## Unreleased — Agent Office v0.3 local observability
 
 - Add read-only console-file follower, bounded sanitized event stream, strict known-route mapping and local HTTP monitor.

@@ -34,7 +34,7 @@ Six furnished rooms: Development Studio, QA Lab, Meeting Room, Gym/Cooldown, Ser
 
 ## Local observability v0.3
 
-A separate loopback-only service reads explicitly selected console text files and presents bounded sanitized events on the same floor plan. A synthetic preview is labeled separately. Actual gateway log file availability is not yet verified; color-marker associations are tentative, and no trace IDs or fallback destinations are inferred. Public Pages continues to expose historical replay only. See [setup and limitations](local-observability.md).
+A separate loopback-only service reads explicitly selected console text files and presents bounded sanitized events on the same floor plan. A synthetic preview is labeled separately. V0.3.1 adds bounded source discovery and explicit in-memory paste import, labeled as a static snapshot. Actual gateway log file availability is not yet verified; color-marker associations are tentative, and no trace IDs or fallback destinations are inferred. Public Pages continues to expose historical replay only. See [setup and limitations](local-observability.md).
 
 ## Full MVP target
 

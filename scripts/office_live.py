@@ -3,6 +3,10 @@
 import argparse
 import collections
 import json
+import os
+import stat
+import subprocess
+import sys
 import re
 import threading
 import time
@@ -75,7 +79,7 @@ class Observer:
         self.seq += 1
         event = {"schema_version":"0.1", "event_id":f"local-{self.seq}", "sequence":self.seq,
                  "clock":clock, "timestamp_utc":None, "trace_id":None,
-                 "source":"9router_console_file", "evidence_kind":"observed" if self.mode=="file" else "simulated",
+                 "source":"9router_console_import" if self.mode=="imported" else "9router_console_file", "evidence_kind":{"file":"observed","imported":"operator_reported","sample":"simulated"}.get(self.mode,"unknown"),
                  "event_type":kind, "station":station, "route":label, **extra}
         self.events.append(event)
         self.counts[kind] += 1
@@ -230,22 +234,163 @@ SAMPLE=[
     "[10:00:09] 🟠 ▶ POST nvidia/nvidia/nemotron-3.5-lightning-30b-a3b → nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
     "[10:00:11] 🟠 📊 DONE 2100ms · IN 1500 · OUT 100",
 ]
+
+# Discovery is intentionally restricted to explicit 9Router application directories.
+# Candidate probing reads a bounded tail; it never opens database or credential files.
+LOG_NAME = re.compile(r".+\.log(?:\.\d+)?$", re.IGNORECASE)
+SKIP_DIRS = {"db","database","cache","caches","node_modules","secrets","credentials","auth","sessions","backups","backup","tmp","temp","config"}
+SENSITIVE_NAME = re.compile(r"secret|credential|token|auth|private|config|request.body|prompt", re.IGNORECASE)
+MAX_SCAN_ENTRIES = 4000
+MAX_SCAN_FILES = 80
+MAX_IMPORT_CHARS = 524288
+
+def default_roots():
+    roots = [Path.home()/".9router", Path.home()/".config"/"9router"]
+    appdata = os.environ.get("APPDATA")
+    if os.name=="nt" and appdata:
+        roots.append(Path(appdata)/"9router")
+    elif os.name!="nt" and Path("/mnt/c/Users").is_dir():
+        # Query the current Windows user only; never enumerate other profiles.
+        try:
+            result=subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",
+                "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; [Environment]::GetFolderPath('ApplicationData')"],
+                capture_output=True,encoding="utf-8",errors="replace",timeout=5,check=True)
+            win=result.stdout.strip()
+            if win:
+                converted=subprocess.run(["wslpath","-u",win],capture_output=True,
+                    encoding="utf-8",errors="replace",timeout=3,check=True).stdout.strip()
+                if converted:
+                    roots.append(Path(converted)/"9router")
+        except (OSError,subprocess.SubprocessError):
+            pass
+    return roots
+
+def discover(roots):
+    results=[]
+    seen=set()
+    entries=probed=0
+    for root in roots:
+        if entries>=MAX_SCAN_ENTRIES or probed>=MAX_SCAN_FILES:
+            break
+        root=Path(root)
+        try:
+            if root.is_symlink() or not root.is_dir():
+                continue
+            resolved=root.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            for folder,dirs,files in os.walk(root,followlinks=False):
+                entries+=len(dirs)+len(files)
+                folder=Path(folder)
+                if entries>MAX_SCAN_ENTRIES or probed>=MAX_SCAN_FILES:
+                    break
+                dirs[:]=[d for d in sorted(dirs) if d.lower() not in SKIP_DIRS
+                    and not d.startswith(".") and not SENSITIVE_NAME.search(d) and not (folder/d).is_symlink()]
+                if len(folder.relative_to(root).parts)>=3:
+                    dirs[:]=[]
+                for name in sorted(files):
+                    if probed>=MAX_SCAN_FILES:
+                        break
+                    if not LOG_NAME.fullmatch(name) or SENSITIVE_NAME.search(name):
+                        continue
+                    p=folder/name
+                    try:
+                        if p.is_symlink() or not p.resolve().is_relative_to(resolved):
+                            continue
+                        st=p.stat()
+                        if not stat.S_ISREG(st.st_mode):
+                            continue
+                        probed+=1
+                        with p.open("rb") as stream:
+                            stream.seek(max(0,st.st_size-65536))
+                            chunk=stream.read(65536)
+                        if b"\x00" in chunk:
+                            continue
+                        probe=Observer()
+                        for line in chunk.decode("utf-8",errors="replace").splitlines():
+                            probe.ingest(line)
+                        if probe.seq:
+                            results.append((p,probe.seq,st.st_mtime))
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    return sorted(results,key=lambda r:(r[2],r[1]),reverse=True)
+
+def choose_source(roots):
+    candidates=discover(roots)
+    print("Compatible console-log candidates (bounded tail probe; not proof of live logging):")
+    for i,(p,n,_) in enumerate(candidates,1):
+        # repr prevents path control characters from being rendered in the terminal.
+        print(f"  {i}. {str(p)!r} — {n} recognized lines in sampled tail")
+    if not candidates:
+        print("  No compatible file found in the checked directories.")
+    print("  P. Paste copied console text (static snapshot, no raw log saved)")
+    print("  Q. Exit")
+    while True:
+        try:
+            choice=input("Select source: ").strip().lower()
+        except (EOFError,KeyboardInterrupt):
+            return None,False
+        if choice=="p":
+            return None,True
+        if choice in {"q",""}:
+            return None,False
+        if choice.isdecimal() and len(choice)<4 and 1<=int(choice)<=len(candidates):
+            return candidates[int(choice)-1][0],False
+        print("Choose a listed number, P or Q.")
+
+def import_console(stream,observer):
+    total=0
+    while True:
+        line=stream.readline(MAX_LINE+1)
+        if not line or line.strip()=="END_LOG":
+            break
+        total+=len(line)
+        if len(line)>MAX_LINE or total>MAX_IMPORT_CHARS:
+            raise ValueError("Import exceeds the bounded console-text limit")
+        observer.ingest(line)
+    observer.status("Imported console snapshot · not a live file · "+str(observer.seq)+" recognized lines")
+    return observer.seq
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     group=parser.add_mutually_exclusive_group()
     group.add_argument("--log",type=Path,help="Existing UTF-8 console log to follow, read-only")
     group.add_argument("--sample",action="store_true",help="Clearly labeled synthetic demonstration")
+    group.add_argument("--discover",action="store_true",help="Find compatible console logs and choose a source interactively")
+    group.add_argument("--paste",action="store_true",help="Import copied console text into memory only")
+    parser.add_argument("--root",type=Path,action="append",help="Override discovery directories (repeatable)")
     parser.add_argument("--from-start",action="store_true",help="Read existing complete lines before following new ones")
     parser.add_argument("--port",type=int,default=8765)
     args=parser.parse_args()
-    if args.from_start and not args.log:
-        parser.error("--from-start requires --log")
-    observer=Observer("sample" if args.sample else "file" if args.log else "disconnected")
+    if args.root and not args.discover:
+        parser.error("--root requires --discover")
+    if args.from_start and not (args.log or args.discover):
+        parser.error("--from-start requires --log or --discover")
+    if args.discover:
+        args.log,args.paste=choose_source(args.root or default_roots())
+        if not (args.log or args.paste):
+            return
+        # User explicitly chose this log; include existing lines by default.
+        if args.log:
+            args.from_start=True
+    observer=Observer("sample" if args.sample else "file" if args.log else "imported" if args.paste else "disconnected")
     stop=threading.Event()
     if args.sample:
         observer.status("Synthetic demonstration · no provider requests")
         for line in SAMPLE:
             observer.ingest(line)
+    elif args.paste:
+        print("Paste the copied console text below. On a new line type END_LOG and press Enter.",flush=True)
+        try:
+            count=import_console(sys.stdin,observer)
+        except (ValueError,KeyboardInterrupt) as exc:
+            print("Import cancelled or exceeded limits.",file=sys.stderr)
+            return
+        if not count:
+            print("No recognized events. Copy timestamped POST / DONE / ERROR lines from the console.",file=sys.stderr)
     elif args.log:
         follower=FileFollower(args.log,observer,args.from_start)
         def follow():
@@ -254,7 +399,7 @@ def main():
                 stop.wait(.5)
         threading.Thread(target=follow,daemon=True).start()
     else:
-        observer.status("No log selected · restart with --log PATH or --sample")
+        observer.status("No log selected · restart with --discover, --paste, --log PATH or --sample")
     server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(observer))
     print(f"Agent Office local monitor: http://127.0.0.1:{server.server_port}/",flush=True)
     print("Read-only observer. Ctrl+C to stop. No API keys or provider calls.",flush=True)
