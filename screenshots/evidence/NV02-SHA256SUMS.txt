@@ -1,0 +1,3 @@
+992983982fe08d1c34ac465ca5aae1c9f6f6ba72c8495f426fd51f6bdc91ead5  screenshots/evidence/nv02-remediation-duration.png
+7c3a1bc1a47b12b7818d1b4b8043b310308b89430432b4d3a12e5d1364aab91d  screenshots/evidence/nv02-taskflow-dark.png
+4daf1355e3b8cd8b339e009818034888ab1b3da012724b3261d3c61ba84a7abf  screenshots/evidence/nv02-usage-today.png

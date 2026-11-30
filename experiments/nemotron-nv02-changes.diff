@@ -1,0 +1,11 @@
+--- a/benchmarks/multi-file/nemotron-lightning-nvidia/script.js
++++ b/benchmarks/remediation/nemotron-nv02/script.js
+@@ -166,7 +166,7 @@
+ }
+ 
+ // Create new task
+-function createTask(task) {
++function createTask({ title, priority, status }) {
+   const newTask = {
+     id: Date.now().toString(),
+     title,

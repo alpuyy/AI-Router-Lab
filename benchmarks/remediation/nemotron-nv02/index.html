@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span class="icon">📋</span> Task Management Dashboard</h1>
+      <div class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls">
+        <form class="task-form" id="taskForm" aria-label="Add new task">
+          <h2 class="form-title">Add New Task</h2>
+          <div class="form-group">
+            <label for="taskTitle" class="form-label">Task Title <span class="required">*</span></label>
+            <input type="text" id="taskTitle" class="form-input" placeholder="Enter task title" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="taskPriority" class="form-label">Priority</label>
+            <select id="taskPriority" class="form-select" aria-label="Task priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskStatus" class="form-label">Status</label>
+            <select id="taskStatus" class="form-select" aria-label="Task status">
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <input type="hidden" id="taskId">
+          <button type="submit" class="btn btn-submit" aria-label="Add task">
+            <span class="btn-text">Add Task</span>
+            <span class="btn-icon">✓</span>
+          </button>
+        </form>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="todo">To Do</button>
+          <button class="filter-btn" data-filter="in-progress">In Progress</button>
+          <button class="filter-btn" data-filter="done">Done</button>
+          <div class="filter-separator"></div>
+          <button class="filter-btn" data-priority="all">All Priorities</button>
+          <button class="filter-btn" data-priority="low">Low</button>
+          <button class="filter-btn" data-priority="medium">Medium</button>
+          <button class="filter-btn" data-priority="high">High</button>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Task statistics">
+        <div class="stat-item">
+          <span class="stat-number" id="totalTasks">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="todoCount">0</span>
+          <span class="stat-label">To Do</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="inProgressCount">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="doneCount">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+      </section>
+
+      <section class="tasks-list" id="tasksList" aria-label="Tasks list">
+        <!-- Tasks will be rendered here -->
+      </section>
+
+      <section class="empty-state" id="emptyState" aria-label="Empty state">
+        <svg class="empty-icon" width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6 2C3 2 1 4.01 1 8c0 3.99 3.01 7.99 7 8.99 3.99-1 7-5 7-8.99 15-1 15-5 8.99-7 8.99-7-8.99C15 4.01 12 2 6 2zM19 15l-4 4-5-5 1.41-1.41L18 10l-5 5 1.41 1.41z"></path>
+        </svg>
+        <h3>No tasks yet</h3>
+        <p>Add your first task using the form above to get started.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
