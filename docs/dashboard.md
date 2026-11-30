@@ -27,6 +27,10 @@ The CSV parser and token aggregation were checked against repository datasets du
 
 The multi-file comparison section shows BP-03, OR-01, OR-02 and NV-01 separately from the original eight-app gallery. It provides source links and eleven additional screenshots. OR-01 session token/cost fields remain blank; OR-02 duration is approximate and gateway before/after delta is conditional on isolation. Timing and test methods differ. The OR-01 daily usage snapshot is not a session total; the OR-02 gateway cost display is not actual billing. NV-01 records core functional failure and 5/11 diagnostic checks; session usage unknown. The separate remediation section records NV-02 partial recovery (5/11 to 7/11), interval-only usage and three additional evidence screenshots. NV-03 is planned; no full browser acceptance or model-learning claim.
 
+## Agent Office prototype
+
+Open `/office/` from the local preview or Pages after deployment. This is a static checkpoint replay, separate from the historical tables. It uses six curated records through NV-02, not live gateway traffic. The existing CI calls `scripts/test_office.cjs` for automated state and static-reference checks; full browser testing remains pending. No API calls or credentials. The Pages allowlist includes four Office assets.
+
 ## GitHub Pages
 
 Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies twelve SHA-256 manifests and copies only an explicit allowlist of dashboard files, six CSV datasets, branding and twenty-two evidence screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
 FILES = (
     "index.html", "site/style.css", "site/dashboard.js",
+    "office/index.html", "office/office.css", "office/checkpoints.js", "office/replay.js",
     "assets/logo.svg", "assets/banner.svg",
     "datasets/token_benchmarks.csv", "datasets/calculator_benchmarks.csv",
     "datasets/model_health.csv", "datasets/agent_readiness.csv", "datasets/multifile_benchmarks.csv", "datasets/remediation_benchmarks.csv",

@@ -1,5 +1,6 @@
 // Dependency-free regression tests; a minimal DOM double, not a real browser.
 "use strict";
+require("./test_office.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");

@@ -48,13 +48,15 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [x] NV-02 blind remediation: 102 s, 5/11 to 7/11 on unchanged diagnostic harness; operator-confirmed six checksums, partial creation recovery
 - [x] Compare original and repaired artifacts without modifying NV-01
 - [x] Archive NV-02 separately and define feedback-guided NV-03 protocol
-- [ ] **Next experiment:** NV-03 feedback-guided remediation on a fresh NV-02 copy; same harness plus browser feature acceptance
+- [x] NV-03 feedback-guided attempt performed; operator reports Add Task regression, archive integration pending
+- [ ] Archive NV-03 separately when convenient; defer additional manual screening
 - [ ] Confirm full browser acceptance and session-specific usage where available
 - [ ] Repeat frontend benchmark with other eligible clients/models
 - [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding
 - [ ] Verify primary credentials and third fallback
 - [ ] Validate experimental smart-coding V3 before adoption; preserve V2 until acceptance
-- [ ] Build advanced-coding combo and improve Codex model metadata
+- [x] Draft Advanced-coding V1 architecture, eligibility rules, quality gate and approval boundaries
+- [ ] Implement and validate advanced-coding combo and model metadata (stable V2 unchanged)
 - [ ] Evaluate live preview workflow and Vision Adapter
 - [ ] CRUD and full-stack benchmarks; repeat controlled benchmarks and reconcile request logs
 - [ ] Capture minimal sanitized structured events during new experiments
@@ -76,7 +78,8 @@ Gate: reliable trace capture and replay with observed versus simulated events cl
 
 ## Phase 4 — AI Agent Office
 
-- [ ] Build interactive 2D office with route/provider avatars, status and task timeline
+- [x] Implement first static Office checkpoint replay with five selectable model/route stations, six checkpoints and evidence links
+- [ ] Extend to request-level trace replay once event adapter is available; browser verification pending
 - [ ] Visualize actual routing and fallback from sanitized trace replay
 - [ ] Show agent/provider detail, metrics and error states; include accessible nonvisual view
 - [ ] Separate historical replay, simulated demos and local live monitoring

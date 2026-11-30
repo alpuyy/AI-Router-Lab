@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office checkpoint prototype and Advanced-coding V1 design (2026-11-30)
+
+- Add dependency-free historical checkpoint replay with five stations, six archived checkpoints, timeline, playback and evidence inspector.
+- Add automated replay/state and static-reference checks to existing dashboard CI; allowlist reviewed Office assets for Pages.
+- Draft Advanced-coding V1 candidate policy and quality gate. No live routing, multi-agent orchestration or gateway changes; defer manual screening. NV-03 archive pending.
+
 ## Unreleased — NV-02 partial remediation and NV-03 protocol (2026-11-30)
 
 - Record archive commit 229812b, six matching checksums and operator-reproduced 7/11 diagnostic checks (two recoveries, zero new failures observed).

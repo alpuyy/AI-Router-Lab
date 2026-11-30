@@ -1,0 +1,31 @@
+# Advanced-coding V1 — design checkpoint
+
+Status: architecture proposal, not a configured 9Router combo or autonomous coding agent. Stable Smart-coding V2 is unchanged. The initial product is a static historical Agent Office, not a live gateway controller.
+
+## Candidate policy
+
+- Particle-1: exploratory frontend candidate, OR-01. Free OpenRouter route may be unavailable due to daily quota.
+- Big Pickle: exploratory development candidate via native OpenCode (BP-03), not an accepted Codex fallback; BP-01 rate limited.
+- Flint: compact implementation candidate, OR-02. No overall model ranking.
+- Nemotron Lightning: experimental route; NV-01 creation failed and NV-02 recovered only two diagnostic checks. NV-03 operator reported creation regression; archive pending. Do not accept as production implementation route based on these observations.
+
+Use authorized free access only. Never assume zero billing from dashboard estimates. Provider route, client, availability and permission must be verified before a future execution. No paid fallback. No automatic changes to gateway configuration.
+
+## Proposed execution stages
+
+1. Receive a human-approved task and explicit workspace boundaries.
+2. Choose an eligible client/route under a request/time budget.
+3. Capture baseline source hash and tests before changes.
+4. Run one bounded development attempt in a disposable branch or copy.
+5. Run independent syntax and behavior checks. A syntax pass alone cannot accept a change.
+6. Reject if any previously passing required check fails, a required feature is missing, or a check cannot be verified. Record unknown separately. Keep baseline available; do not auto-delete user work.
+7. If repair is authorized, send concise failing assertions to a developer with an explicit retry limit. Otherwise stop and preserve results.
+8. Require human approval before merging, deploying, installing packages or spending money.
+
+## Observability and Office
+
+The prototype uses a small, curated sequence of archived research checkpoints, not individual request events. It has no API or provider access, no credentials and no model execution. The future local event adapter will validate/redact request records, distinguish observation from simulation, and record unknown metrics without inventing them. Public replay receives sanitized data only. Agent roles and automation remain planned.
+
+## Roadmap gates
+
+First: verify the static replay and basic automated checks. Next: local trace adapter and reusable acceptance runner. Then: a bounded local orchestrator with route selection, separate tester/reviewer steps, safe checkpoint recovery and approval. No live workflow claims until verified.

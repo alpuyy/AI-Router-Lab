@@ -1,6 +1,6 @@
 # Agent Office — research concept
 
-Status: planned, not implemented. Adopted into roadmap 2026-11-28.
+Status: initial static checkpoint replay prototype implemented in `office/`; live trace ingestion and orchestration remain planned. Adopted into roadmap 2026-11-28.
 
 ## Research objective
 
@@ -24,7 +24,11 @@ flowchart LR
 
 A provider avatar is a representation of a model endpoint, not an independent autonomous agent. Multi-agent roles require an explicit orchestrator, a later phase. The gym is a visual metaphor for observed idle/cooldown state, not model training or literal resource recovery.
 
-## MVP
+## Prototype checkpoint (2026-11-30)
+
+Five selectable stations and six curated research checkpoints (BP-03, OR-01, OR-02, OR-03, NV-01, NV-02), step/slider/play controls, historical station state and links to archived evidence. Checkpoints are not raw per-request traces or live status. NV-03 is excluded pending archive. No live gateway calls. See [Advanced-coding V1 design](advanced-coding-v1.md). Automated checks cover replay state and static references; browser verification remains pending.
+
+## Full MVP target
 
 A 2D office with reception/router desk, provider workstations, server room, research lab and archive. A replay timeline displays request start, completion, errors and verified fallback transitions. Show missing metrics as unknown rather than zero. Clearly label historical, simulated and live data. A static public dashboard may replay sanitized archived events; live monitoring stays local.
 
