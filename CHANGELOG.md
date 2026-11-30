@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office v0.3 local observability
+
+- Add read-only console-file follower, bounded sanitized event stream, strict known-route mapping and local HTTP monitor.
+- Separate simulated preview from observed file data. Color correlation is tentative; ambiguous completions remain unattributed. No raw logs or API keys served.
+- Extend CI with parser, privacy, file-following and loopback HTTP checks. No model calls, public live endpoints, or gateway changes. Installed log source and browser integration pending.
+
 ## Unreleased — Agent Office v0.2 pixel campus
 
 - Replace station card grid with a furnished six-room pixel-art floor plan and five interactive avatars.

@@ -31,6 +31,10 @@ The multi-file comparison section shows BP-03, OR-01, OR-02 and NV-01 separately
 
 Open `/office/` from the local preview or Pages after deployment. This is a static checkpoint replay, separate from the historical tables. V0.2 includes a pixel-art floor plan, illustrative character transitions, director panel, activity feed and playback speed. Meeting/server rooms are visual placeholders. It uses six curated records through NV-02, not live gateway traffic. The existing CI calls `scripts/test_office.cjs` for automated state, static-reference and DOM-double interaction checks; full browser testing remains pending. No API calls or credentials. The Pages allowlist includes four Office assets.
 
+## Local-only monitor (v0.3)
+
+The local console observer is launched separately with `python3 scripts/office_live.py --sample` or `--log PATH --from-start`. It is not part of the Pages allowlist. See [setup](local-observability.md). No raw log publication or direct gateway calls.
+
 ## GitHub Pages
 
 Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies twelve SHA-256 manifests and copies only an explicit allowlist of dashboard files, six CSV datasets, branding and twenty-two evidence screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).

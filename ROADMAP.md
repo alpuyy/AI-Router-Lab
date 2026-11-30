@@ -70,7 +70,8 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 
 - [ ] Implement live model health checker (historical view already available)
 - [ ] Automated benchmark runner with reproducible prompts and acceptance criteria
-- [ ] Versioned event schema and local log adapter; validate event ordering and redaction
+- [x] V0.3 local console-file observer, minimal versioned events, bounded memory, known-route allowlist, synthetic preview and automated parser/HTTP tests
+- [ ] Confirm actual 9Router log-file source and format; validate lossless ingestion, stronger correlation and complete event schema
 - [ ] Monitor request latency, token usage, fallback and rate limits
 - [ ] Export sanitized historical traces for replay; verify against source logs
 
@@ -83,7 +84,8 @@ Gate: reliable trace capture and replay with observed versus simulated events cl
 - [ ] Extend to request-level trace replay once event adapter is available; v0.2 browser verification pending
 - [ ] Visualize actual routing and fallback from sanitized trace replay
 - [ ] Show agent/provider detail, metrics and error states; include accessible nonvisual view
-- [ ] Separate historical replay, simulated demos and local live monitoring
+- [x] Separate public historical replay, labeled synthetic preview and local console-file monitor
+- [ ] Verify installed log integration and real browser behavior
 - [ ] Evaluate comprehension of workflow/fallback against conventional dashboard
 
 Gate: accurate state transitions and no implied multi-agent autonomy before orchestration exists.

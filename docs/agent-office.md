@@ -32,6 +32,10 @@ Five selectable stations and six curated research checkpoints (BP-03, OR-01, OR-
 
 Six furnished rooms: Development Studio, QA Lab, Meeting Room, Gym/Cooldown, Server Room and Reception/Archive. Five selectable avatars move between illustrative positions as replay progresses. The director panel displays recorded checkpoint state and counts; the feed only includes reached checkpoints. Reset and speed controls work on replay only. Meeting and server rooms are visual placeholders, not working services. Motion is illustrative, not evidence of task handoffs; reduced-motion users receive static transitions. Small displays can scroll the floor plan. No model calls or live monitoring. V0.1 operator reported successful opening; V0.2 browser acceptance remains pending.
 
+## Local observability v0.3
+
+A separate loopback-only service reads explicitly selected console text files and presents bounded sanitized events on the same floor plan. A synthetic preview is labeled separately. Actual gateway log file availability is not yet verified; color-marker associations are tentative, and no trace IDs or fallback destinations are inferred. Public Pages continues to expose historical replay only. See [setup and limitations](local-observability.md).
+
 ## Full MVP target
 
 A 2D office with reception/router desk, provider workstations, server room, research lab and archive. A replay timeline displays request start, completion, errors and verified fallback transitions. Show missing metrics as unknown rather than zero. Clearly label historical, simulated and live data. A static public dashboard may replay sanitized archived events; live monitoring stays local.

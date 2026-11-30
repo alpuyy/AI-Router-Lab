@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+import json
+import tempfile
+import threading
+import unittest
+import urllib.request
+import urllib.error
+from pathlib import Path
+from http.server import ThreadingHTTPServer
+from office_live import Observer, FileFollower, SAMPLE, make_handler
+
+class TestObserver(unittest.TestCase):
+    def test_sample(self):
+        o=Observer("sample")
+        for line in SAMPLE:o.ingest(line)
+        s=o.snapshot()
+        self.assertEqual(s["counts"],{"request_started":3,"request_succeeded":2,"rate_limited":1,"fallback_notice":1})
+        self.assertEqual(s["latest"]["particle"]["cached_tokens"],256)
+        self.assertEqual(s["latest"]["nemotron"]["correlation"],"tentative_marker")
+        self.assertTrue(all(e["evidence_kind"]=="simulated" for e in s["events"]))
+
+    def test_ambiguous_and_privacy(self):
+        o=Observer()
+        o.ingest(SAMPLE[0])
+        o.ingest(SAMPLE[0])
+        e=o.ingest(SAMPLE[1])
+        self.assertEqual(e["station"],"unknown")
+        self.assertEqual(e["correlation"],"unattributed")
+        e=o.ingest("[10:00:02] 🟢 X ERROR 400 · nvidia/private-account-id · token=SECRET_TEST")
+        self.assertEqual(e["route"],"Unmapped route")
+        text=json.dumps(o.snapshot())
+        self.assertNotIn("SECRET_TEST",text)
+        self.assertNotIn("private-account-id",text)
+        self.assertIsNone(e["trace_id"])
+        self.assertIsNone(e["timestamp_utc"])
+
+    def test_file_follow_partial(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"console.log"
+            p.write_text(SAMPLE[0]+"\n")
+            o=Observer()
+            follower=FileFollower(p,o,True)
+            follower.poll()
+            with p.open("a") as f:f.write(SAMPLE[1])
+            follower.poll()
+            self.assertEqual(o.seq,1)
+            with p.open("a") as f:f.write("\n")
+            follower.poll()
+            self.assertEqual(o.seq,2)
+            follower.poll()
+            self.assertEqual(o.seq,2)
+            p.write_text("[10:00:00] ignored\n")
+            follower.poll()
+            self.assertEqual(o.seq,2)
+
+    def test_tail_skips_old(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"console.log"
+            p.write_text(SAMPLE[0]+"\n")
+            o=Observer()
+            follower=FileFollower(p,o)
+            follower.poll()
+            self.assertEqual(o.seq,0)
+            with p.open("a") as f:f.write(SAMPLE[1]+"\n")
+            follower.poll()
+            self.assertEqual(o.seq,1)
+            self.assertEqual(o.events[-1]["correlation"],"unattributed")
+
+    def test_missing_metrics_and_bounded_history(self):
+        o=Observer()
+        e=o.ingest("[10:01:01] 🟠 📊 DONE 123ms · IN 42 · OUT")
+        self.assertIsNone(e["output_tokens"])
+        for i in range(320):o.ingest(SAMPLE[1])
+        self.assertEqual(len(o.events),300)
+        self.assertEqual(o.counts["request_succeeded"],321)
+
+    def test_http_boundary(self):
+        o=Observer("sample")
+        o.ingest(SAMPLE[0])
+        server=ThreadingHTTPServer(("127.0.0.1",0),make_handler(o))
+        thread=threading.Thread(target=server.serve_forever,daemon=True)
+        thread.start()
+        base=f"http://127.0.0.1:{server.server_port}"
+        try:
+            with urllib.request.urlopen(base+"/api/events",timeout=3) as r:
+                self.assertEqual(json.load(r)["mode"],"sample")
+                self.assertEqual(r.headers["Cache-Control"],"no-store")
+            for path in ["/","/local.js","/office.css","/logo.svg"]:
+                with urllib.request.urlopen(base+path,timeout=3) as r:self.assertEqual(r.status,200)
+            for path in ["/README.md","/../README.md","/api/raw"]:
+                with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(base+path,timeout=3)
+                self.assertEqual(e.exception.code,404)
+            request=urllib.request.Request(base+"/api/events",headers={"Host":"untrusted.example"})
+            with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(request,timeout=3)
+            self.assertEqual(e.exception.code,403)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=3)
+
+if __name__=="__main__":
+    unittest.main()

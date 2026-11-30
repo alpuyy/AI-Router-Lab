@@ -92,7 +92,9 @@ NV-02: blind remediation recovered task creation in 102 s (Codex Worked for). On
 
 ## Research direction — Agent Office
 
-The roadmap now extends from coding infrastructure to observability, a replay-first 2D Agent Office, explicit multi-agent collaboration, and optional intelligent virtual office features. Provider avatars represent observed routing states, not autonomous agents. Agent Office v0.2 replays six curated archived checkpoints through NV-02 in a six-room pixel-art campus, with five selectable avatars, illustrative movement, director panel, activity feed, replay speed and evidence links. It is not raw request telemetry. Live monitoring and orchestration are later work.
+The roadmap now extends from coding infrastructure to observability, a replay-first 2D Agent Office, explicit multi-agent collaboration, and optional intelligent virtual office features. Provider avatars represent observed routing states, not autonomous agents. Agent Office v0.2 replays six curated archived checkpoints through NV-02 in a six-room pixel-art campus, with five selectable avatars, illustrative movement, director panel, activity feed, replay speed and evidence links. It is not raw request telemetry. V0.3 adds a separate loopback-only console-file observer and local monitor. It supports a labeled synthetic preview and explicit file following; actual installed 9Router log integration remains unverified. Orchestration is later work.
+
+[Local monitor setup](docs/local-observability.md) · Start the synthetic preview with `python3 scripts/office_live.py --sample`.
 
 [Agent Office prototype](office/index.html) · [Advanced-coding V1 design](docs/advanced-coding-v1.md) · [Published Office (after Pages deployment)](https://alpuyy.github.io/AI-Router-Lab/office/). NV-03 operator-reported regression is not yet included in the public archive; further manual screening is deferred.
 
