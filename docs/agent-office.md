@@ -26,7 +26,7 @@ A provider avatar is a representation of a model endpoint, not an independent au
 
 ## Prototype checkpoint (2026-11-30)
 
-Five selectable stations and six curated research checkpoints (BP-03, OR-01, OR-02, OR-03, NV-01, NV-02), step/slider/play controls, historical station state and links to archived evidence. Checkpoints are not raw per-request traces or live status. NV-03 is excluded pending archive. No live gateway calls. See [Advanced-coding V1 design](advanced-coding-v1.md). Automated checks cover replay state and static references; browser verification remains pending.
+Five selectable stations and seven curated research checkpoints (BP-03, OR-01, OR-02, OR-03, NV-01, NV-02, NV-03), step/slider/play controls, historical station state and links to archived evidence. Checkpoints are not raw per-request traces or live status. NV-03 is included as an operator-reported regression checkpoint; no new diagnostic score is claimed. No live gateway calls. See [Advanced-coding V1 design](advanced-coding-v1.md). Automated checks cover replay state and static references; browser verification remains pending.
 
 ## Pixel campus v0.2
 

@@ -99,6 +99,10 @@ async function boot(fail = false) {
   check("NV-02 interval arithmetic", Number(remediation[24])+Number(remediation[26]),Number(remediation[27]));
   check("NV-02 evidence", ["nv02-remediation-duration.png","nv02-taskflow-dark.png","nv02-usage-today.png"].every(name => html.includes('src="screenshots/evidence/'+name+'"') && fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
   check("NV-03 protocol", html.includes("experiments/nv03-remediation-protocol.md") && fs.existsSync(path.join(root,"experiments/nv03-remediation-protocol.md")), true);
+  const nv03 = fs.readFileSync(path.join(root,"datasets/remediation_benchmarks.csv"),"utf8").trim().split("\n")[2].split(",");
+  check("NV-03 archived rejection", [nv03[0],nv03[1],nv03[7],nv03[10],nv03[18],nv03[29]], ["NV-03","NV-02","163","","regression_rejected","archived_sha256"]);
+  check("NV-03 conditional interval", [nv03[23],nv03[24],nv03[25],nv03[26],nv03[27]], ["10","308566","0","11111","319677"]);
+  check("NV-03 evidence", ["nv03-remediation-duration.png","nv03-usage-before.png","nv03-usage-after.png"].every(name=>html.includes('src="screenshots/evidence/'+name+'"')&&fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
   const error = await boot(true);
   check("dataset error handling", error["load-status"].textContent.startsWith("Dataset load failed."), true);
   console.log(passed + " checks passed (DOM simulation; browser/HTTP verification separate).");

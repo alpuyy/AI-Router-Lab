@@ -7,7 +7,7 @@ Status: architecture proposal, not a configured 9Router combo or autonomous codi
 - Particle-1: exploratory frontend candidate, OR-01. Free OpenRouter route may be unavailable due to daily quota.
 - Big Pickle: exploratory development candidate via native OpenCode (BP-03), not an accepted Codex fallback; BP-01 rate limited.
 - Flint: compact implementation candidate, OR-02. No overall model ranking.
-- Nemotron Lightning: experimental route; NV-01 creation failed and NV-02 recovered only two diagnostic checks. NV-03 operator reported creation regression; archive pending. Do not accept as production implementation route based on these observations.
+- Nemotron Lightning: experimental route; NV-01 creation failed and NV-02 recovered only two diagnostic checks. NV-03 operator-reported creation regression is archived; diagnostic score unknown. Do not accept as production implementation route based on these observations.
 
 Use authorized free access only. Never assume zero billing from dashboard estimates. Provider route, client, availability and permission must be verified before a future execution. No paid fallback. No automatic changes to gateway configuration.
 

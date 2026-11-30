@@ -48,8 +48,8 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [x] NV-02 blind remediation: 102 s, 5/11 to 7/11 on unchanged diagnostic harness; operator-confirmed six checksums, partial creation recovery
 - [x] Compare original and repaired artifacts without modifying NV-01
 - [x] Archive NV-02 separately and define feedback-guided NV-03 protocol
-- [x] NV-03 feedback-guided attempt performed; operator reports Add Task regression, archive integration pending
-- [ ] Archive NV-03 separately when convenient; defer additional manual screening
+- [x] NV-03 feedback-guided attempt archived: 163 s, creation regression and edit failure operator-reported; 12 browser checks pending; no comparable diagnostic score
+- [x] Close manual Nemotron remediation series; preserve NV-01, NV-02 and rejected NV-03
 - [ ] Confirm full browser acceptance and session-specific usage where available
 - [ ] Repeat frontend benchmark with other eligible clients/models
 - [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding

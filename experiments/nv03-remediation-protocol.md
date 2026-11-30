@@ -1,6 +1,6 @@
 # NV-03 — Feedback-guided remediation
 
-Prepared 30 November 2026; planned, no result yet. Parent NV-02 source commit 229812ba5d1ab270a8a93f19f04cd4e131de8ede. Same requested route `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b`, Codex 0.172.0 via 9Router. This is a sequential exploratory repair trial with explicit QA feedback; it is not a controlled causal comparison or evidence of model learning.
+Prepared 30 November 2026; executed, rejected candidate. See [NV-03 review](nemotron-nv03-review.md) for observed results and incomplete acceptance. Parent NV-02 source commit 229812ba5d1ab270a8a93f19f04cd4e131de8ede. Same requested route `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b`, Codex 0.172.0 via 9Router. This is a sequential exploratory repair trial with explicit QA feedback; it is not a controlled causal comparison or evidence of model learning.
 
 ## Isolation and measurement
 

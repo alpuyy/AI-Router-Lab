@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — NV-03 archive closure
+
+- Preserve rejected NV-03 source, diff, review, three evidence screenshots and two checksum manifests.
+- Record guided remediation regression and conditional usage deltas in the separate dataset, dashboard and historical Office replay. No new diagnostic score or full acceptance claim.
+- Preserve NV-01/NV-02 and Smart-coding V2; close manual remediation screening.
+
 ## Unreleased — Agent Office v0.7 Execution Desk
 
 - Add approved-plan export and explicit terminal authorization for offline package preparation; synthetic demo creates real local artifacts.

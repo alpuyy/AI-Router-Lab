@@ -1,0 +1,445 @@
+--- a/benchmarks/remediation/nemotron-nv02/index.html
++++ b/benchmarks/remediation/nemotron-nv03/index.html
+@@ -70,6 +70,14 @@
+           <button class="filter-btn" data-priority="medium">Medium</button>
+           <button class="filter-btn" data-priority="high">High</button>
+         </div>
++
++        <!-- Search input -->
++        <div class="search-wrapper">
++          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
++            <path d="M15.5 14h2.75a2.25 2.25 0 0 1 0 4.5H14.5a2.25 2.25 0 0 1-2.25-2.25v-2.75l-1.25 1.25a1.5 1.5 0 1 0 1.75 2.25H18v2.125a.375.375 0 0 1-.375.375h-0.125a.375.375 0 0 1-.375-.375V16.5h-2.5l1.58-1.58a.375.375 0 0 0 0-.53H19.5a.375.375 0 0 0 .375-.375V11.25a2.25 2.25 0 0 1 0-4.5H15.5v2.75a1.5 1.5 0 1 0 2.25 1.25h2.75a2.25 2.25 0 0 1 0 4.5H15.5zM13 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM8.5 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
++          </svg>
++          <input type="text" id="taskSearch" class="search-input" placeholder="Search tasks..." autocomplete="off" aria-label="Search tasks">
++        </div>
+       </section>
+ 
+       <section class="stats" aria-label="Task statistics">
+--- a/benchmarks/remediation/nemotron-nv02/script.js
++++ b/benchmarks/remediation/nemotron-nv03/script.js
+@@ -51,101 +51,107 @@
+ const inProgressCountEl = document.getElementById('inProgressCount');
+ const doneCountEl = document.getElementById('doneCount');
+ 
++// ===== Filter State =====
++let currentStatusFilter = 'all';
++let currentPriorityFilter = 'all';
++
+ // ===== Initialize =====
+ function init() {
+   applyTheme(state.theme);
+   renderTasks(state.tasks);
+   updateStats(state.tasks);
+   setupEventListeners();
+-  updateFilterButtons(['all', 'all']);
++  updateFilters('all', 'all');
+ }
+ 
+ // ===== Theme Management =====
+ function applyTheme(theme) {
+   document.body.setAttribute('data-theme', theme);
+   state.theme = theme;
+-  
++
+   const isDark = theme === 'dark';
+   themeToggle.querySelector('.sun').style.display = isDark ? 'none' : 'block';
+   themeToggle.querySelector('.moon').style.display = isDark ? 'block' : 'none';
+-  
+-  // Update CSS variables
+-  if (isDark) {
+-    Object.keys(defaultState).forEach(key => {
+-      document.documentElement.style.setProperty(`--${key}-dark`, getComputedStyle(document.documentElement).getPropertyValue(`--${key}`).replace(/var\(--[^)]+\)/g, ''));
+-    });
+-  }
+-}
+-
+-function toggleTheme() {
+-  const newTheme = state.theme === 'light' ? 'dark' : 'light';
+-  applyTheme(newTheme);
+-  saveState({ ...state, theme: newTheme });
++}
++
++// ===== Filter Management =====
++function updateFilters(filter, priority) {
++  // Update button states
++  filterBtns.forEach(btn => {
++    const isStatusBtn = btn.hasAttribute('data-filter');
++    const isPriorityBtn = btn.hasAttribute('data-priority');
++
++    if (isStatusBtn) {
++      btn.classList.toggle('active', btn.dataset.filter === filter);
++    }
++    if (isPriorityBtn) {
++      btn.classList.toggle('active', btn.dataset.priority === priority);
++    }
++  });
++
++  // Update filter state
++  if (filter !== undefined) currentStatusFilter = filter;
++  if (priority !== undefined) currentPriorityFilter = priority;
++
++  // Filter tasks using current filter state
++  const filteredTasks = state.tasks.filter(createTaskFilter());
++  renderTasks(filteredTasks);
++  // Always use all tasks for statistics (independent of filters)
++  updateStats(state.tasks);
++}
++
++// Create task filter function using current filter state
++function createTaskFilter() {
++  return task => {
++    const matchesStatus = currentStatusFilter === 'all' || task.status === currentStatusFilter;
++    const matchesPriority = currentPriorityFilter === 'all' || task.priority === currentPriorityFilter;
++    return matchesStatus && matchesPriority;
++  };
+ }
+ 
+ // ===== Event Listeners =====
+ function setupEventListeners() {
+   // Theme toggle
+   themeToggle.addEventListener('click', toggleTheme);
+-  
++
+   // Form submit
+   taskForm.addEventListener('submit', handleTaskSubmit);
+-  
+-  // Filter buttons
++
++  // Filter buttons - handle status and priority separately
+   filterBtns.forEach(btn => {
+-    btn.addEventListener('click', () => updateFilters(btn.dataset.filter, btn.dataset.priority));
++    btn.addEventListener('click', () => {
++      if (btn.hasAttribute('data-filter')) {
++        updateFilters(btn.dataset.filter, currentPriorityFilter);
++      } else if (btn.hasAttribute('data-priority')) {
++        updateFilters(currentStatusFilter, btn.dataset.priority);
++      }
++    });
+   });
+-  
+-  // Close click outside form
+-  document.addEventListener('click', (e) => {
+-    if (!taskForm.contains(e.target) && e.target !== taskTitle) {
+-      // No action needed - form stays open for new task
+-    }
++
++  // Form input click - hide validation error
++  taskTitle.addEventListener('click', (e) => {
++    e.stopPropagation();
+   });
+-}
+-
+-// ===== Filter Management =====
+-function updateFilters(filter, priority) {
+-  // Update active states
+-  filterBtns.forEach(btn => {
+-    const showFilter = btn.dataset.filter === filter || btn.dataset.priority === priority;
+-    btn.classList.toggle('active', showFilter);
+-  });
+-  
+-  // Filter tasks
+-  const filterFn = createTaskFilter(filter, priority);
+-  const filteredTasks = state.tasks.filter(filterFn);
+-  renderTasks(filteredTasks);
+-  updateStats(filteredTasks);
+-}
+-
+-// Create filter function
+-function createTaskFilter(filter, priority) {
+-  return task => {
+-    const matchesFilter = filter === 'all' || task.status === filter;
+-    const matchesPriority = priority === 'all' || task.priority === priority;
+-    return matchesFilter && matchesPriority;
+-  };
+ }
+ 
+ // ===== CRUD Operations =====
+ function handleTaskSubmit(e) {
+   e.preventDefault();
+-  
++
+   const title = taskTitle.value.trim();
+   const priority = taskPriority.value;
+   const status = taskStatus.value;
+   const id = taskId.value;
+-  
++
+   // Validation
+   if (!title) {
+     showValidationError(taskTitle, 'Task title is required');
+     return;
+   }
+-  
++
+   // Hide error if it was shown
+   hideValidationError(taskTitle);
+-  
++
+   if (id) {
+     // Update existing task
+     updateTask(id, { title, priority, status });
+@@ -155,12 +161,12 @@
+     createTask({ title, priority, status });
+     showFeedback('Task added successfully', 'success');
+   }
+-  
++
+   // Reset form
+   taskForm.reset();
+   taskId.value = '';
+   taskTitle.focus();
+-  
++
+   renderTasks(state.tasks);
+   updateStats(state.tasks);
+ }
+@@ -174,67 +180,100 @@
+     status,
+     createdAt: new Date().toISOString(),
+   };
+-  
++
+   state.tasks.push(newTask);
+   saveState(state);
++  renderTasks(state.tasks);
++  updateStats(state.tasks);
+ }
+ 
+ // Update existing task
+-function updateTask(id, updates) {
++function updateTask(id, updatedData) {
+   const task = state.tasks.find(t => t.id === id);
+-  if (task) {
+-    Object.assign(task, updates);
+-    saveState(state);
+-  }
+-}
+-
+-// Delete task
++  if (!task) return;
++
++  Object.assign(task, updatedData);
++  saveState(state);
++  renderTasks(state.tasks);
++  updateStats(state.tasks);
++}
++
++// Delete task with confirmation
+ function deleteTask(id) {
+   if (confirm('Are you sure you want to delete this task?')) {
+     state.tasks = state.tasks.filter(t => t.id !== id);
+     saveState(state);
+     renderTasks(state.tasks);
+     updateStats(state.tasks);
+-    showFeedback('Task deleted successfully', 'success');
+-  }
++  }
++}
++
++// Toggle task status
++function toggleTaskStatus(id) {
++  const task = state.tasks.find(t => t.id === id);
++  if (task) {
++    const statusOrder = { todo: 'in-progress', 'in-progress': 'done', done: 'todo' };
++    task.status = statusOrder[task.status] || 'todo';
++    saveState(state);
++    renderTasks(state.tasks);
++    updateStats(state.tasks);
++  }
++}
++
++// Edit task
++function editTask(id) {
++  const task = state.tasks.find(t => t.id === id);
++  if (!task) return;
++
++  taskTitle.value = task.title;
++  taskPriority.value = task.priority;
++  taskStatus.value = task.status;
++  taskId.value = task.id;
++
++  // Scroll to form
++  taskForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
++}
++
++// ===== Statistics =====
++function updateStats(tasks) {
++  const total = tasks.length;
++  const todo = tasks.filter(t => t.status === 'todo').length;
++  const inProgress = tasks.filter(t => t.status === 'in-progress').length;
++  const done = tasks.filter(t => t.status === 'done').length;
++
++  totalTasksEl.textContent = total;
++  todoCountEl.textContent = todo;
++  inProgressCountEl.textContent = inProgress;
++  doneCountEl.textContent = done;
+ }
+ 
+ // ===== Render Tasks =====
+ function renderTasks(tasks) {
+-  // Clear current tasks
++  // Clear existing tasks
+   tasksList.innerHTML = '';
+-  
++
+   if (tasks.length === 0) {
+     emptyState.style.display = 'block';
++    tasksList.style.display = 'none';
+     return;
+   }
+-  
++
+   emptyState.style.display = 'none';
+-  
+-  tasks.sort((a, b) => {
+-    // Sort by status (todo first, in-progress second, done third) then by priority
+-    const statusOrder = { todo: 0, 'in-progress': 1, done: 2 };
+-    const priorityOrder = { low: 1, medium: 2, high: 3 };
+-    
+-    if (statusOrder[a.status] !== statusOrder[b.status]) {
+-      return statusOrder[a.status] - statusOrder[b.status];
+-    }
+-    return priorityOrder[a.priority] - priorityOrder[b.priority];
+-  });
+-  
++  tasksList.style.display = 'grid';
++
+   tasks.forEach(task => {
+     const taskEl = document.createElement('div');
+     taskEl.className = 'task-card';
+     taskEl.setAttribute('data-status', task.status);
+     taskEl.setAttribute('data-priority', task.priority);
+     taskEl.setAttribute('data-id', task.id);
+-    
++
+     const priorityClass = `priority-${task.priority}`;
+     const statusClass = `status-${task.status}`;
+-    
++
+     taskEl.innerHTML = `
+       <span class="priority-badge ${priorityClass}" aria-hidden="true">${task.priority.charAt(0).toUpperCase() + task.priority.slice(1)}</span>
+-      <h3 class="task-title" style="text-decoration: ${task.status === 'done' ? 'line-through' : 'none'}; color: var(--text);">
++      <h3 class="task-title" style="text-decoration: ${task.status === 'done' ? 'line-through' : 'none'};">
+         ${escapeHtml(task.title)}
+       </h3>
+       <span class="status-badge ${statusClass}" aria-hidden="true">${task.status.charAt(0).toUpperCase() + task.status.slice(1)}</span>
+@@ -247,68 +286,43 @@
+         </button>
+       </div>
+     `;
+-    
++
+     // Edit button
+     taskEl.querySelector('.task-edit-btn').addEventListener('click', (e) => {
+       e.stopPropagation();
+       editTask(task.id);
+     });
+-    
++
+     // Delete button
+     taskEl.querySelector('.task-delete-btn').addEventListener('click', (e) => {
+       e.stopPropagation();
+       deleteTask(task.id);
+     });
+-    
+-    // Click on task to toggle status
++
++    // Click on task to toggle status (but not on actions/badges)
+     taskEl.addEventListener('click', (e) => {
+       if (e.target.closest('.task-actions') || e.target.closest('.priority-badge') || e.target.closest('.status-badge')) {
+         return;
+       }
+       toggleTaskStatus(task.id);
+     });
+-    
++
+     tasksList.appendChild(taskEl);
+   });
+ }
+ 
+-// Toggle task status
+-function toggleTaskStatus(id) {
+-  const task = state.tasks.find(t => t.id === id);
+-  if (task) {
+-    const statusOrder = { todo: 'in-progress', 'in-progress': 'done', done: 'todo' };
+-    task.status = statusOrder[task.status] || 'todo';
+-    saveState(state);
+-    renderTasks(state.tasks);
+-    updateStats(state.tasks);
+-  }
+-}
+-
+-// Edit task
+-function editTask(id) {
+-  const task = state.tasks.find(t => t.id === id);
+-  if (!task) return;
+-  
+-  taskTitle.value = task.title;
+-  taskPriority.value = task.priority;
+-  taskStatus.value = task.status;
+-  taskId.value = task.id;
+-  
+-  // Scroll to form
+-  taskForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+-}
+-
+-// ===== Statistics =====
+-function updateStats(tasks) {
+-  const total = tasks.length;
+-  const todo = tasks.filter(t => t.status === 'todo').length;
+-  const inProgress = tasks.filter(t => t.status === 'in-progress').length;
+-  const done = tasks.filter(t => t.status === 'done').length;
+-  
+-  totalTasksEl.textContent = total;
+-  todoCountEl.textContent = todo;
+-  inProgressCountEl.textContent = inProgress;
+-  doneCountEl.textContent = done;
++// ===== Helper =====
++function escapeHtml(text) {
++  const div = document.createElement('div');
++  div.textContent = text;
++  return div.innerHTML;
++}
++
++// ===== Theme Toggle =====
++function toggleTheme() {
++  const newTheme = state.theme === 'light' ? 'dark' : 'light';
++  applyTheme(newTheme);
++  saveState({ ...state, theme: newTheme });
+ }
+ 
+ // ===== Validation Feedback =====
+@@ -339,7 +353,7 @@
+   // Remove any existing feedback
+   const existing = document.querySelector('.feedback-message');
+   if (existing) existing.remove();
+-  
++
+   const feedback = document.createElement('div');
+   feedback.className = `feedback-message ${type}`;
+   feedback.textContent = message;
+@@ -353,22 +367,12 @@
+   feedback.style.borderRadius = '8px';
+   feedback.style.zIndex = '1000';
+   feedback.style.boxShadow = '0 2px 10px rgba(0,0,0,0.15)';
+-  
++
+   document.body.appendChild(feedback);
+-  
++
+   setTimeout(() => {
+     feedback.style.transition = 'opacity 0.3s ease';
+     feedback.style.opacity = '0';
+     setTimeout(() => feedback.remove(), 300);
+   }, 3000);
+ }
+-
+-// ===== Helper =====
+-function escapeHtml(text) {
+-  const div = document.createElement('div');
+-  div.textContent = text;
+-  return div.innerHTML;
+-}
+-
+-// ===== Start =====
+-init();

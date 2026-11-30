@@ -19,7 +19,7 @@ const homes={pickle:[100,204],particle:[270,204],flint:[440,204],router:[490,520
 function position(station,record){
  const home=homes[station];if(!home)throw Error("Unknown station");
  if(station==="router"&&record?.id==="OR-03")return [420,393];
- if(station==="nemotron"&&record?.id==="NV-01")return [803,196];
+ if(station==="nemotron"&&["NV-01","NV-03"].includes(record?.id))return [803,196];
  if(station==="nemotron"&&record?.id==="NV-02")return [653,204];
  if(!record&&["pickle","particle","flint","nemotron"].includes(station))return {pickle:[330,565],particle:[385,565],flint:[440,565],nemotron:[495,565]}[station];
  return home;
