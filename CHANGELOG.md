@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — NV-02 partial remediation and NV-03 protocol (2026-11-30)
+
+- Record archive commit 229812b, six matching checksums and operator-reproduced 7/11 diagnostic checks (two recoveries, zero new failures observed).
+- Separate remediation dataset from initial-generation benchmarks; preserve interval-only usage and unknown session metrics.
+- Add before/after remediation section and three reviewed screenshots to dashboard; verify twelve manifests.
+- Define feedback-guided NV-03 protocol. Preserve both source baselines and Smart-coding V2; no full acceptance or autonomous healing claim.
+
 ## Unreleased — NV-01 failure baseline and NV-02 protocol (2026-11-30)
 
 - Record complete original source/evidence archive (49ecbaf and 7ea7001), 95 s Codex duration, and 5/11 diagnostic checks; core creation failed.

@@ -66,7 +66,7 @@ async function boot(fail = false) {
   const images = ids["gallery-grid"].children.map(card => card.children[0].src);
   check("calculator image paths", images.every(name => name && fs.existsSync(path.join(root,name))), true);
   check("source links", ids["gallery-grid"].children.every(card => card.children.at(-1).href.startsWith("https://github.com/alpuyy/AI-Router-Lab/tree/main/benchmarks/calculator/")), true);
-  check("CSV download targets", [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].map(m => m[1]).every(name => fs.existsSync(path.join(root,name))) && [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].length === 4, true);
+  check("CSV download targets", [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].map(m => m[1]).every(name => fs.existsSync(path.join(root,name))) && [...html.matchAll(/href="(datasets\/[^"]+)" download/g)].length === 5, true);
   check("internal navigation targets", [...html.matchAll(/href="#([^"]+)"/g)].every(m => html.includes('id="' + m[1] + '"')), true);
   const readinessRows = fs.readFileSync(path.join(root, "datasets/agent_readiness.csv"), "utf8").trim().split("\n").slice(1).map(line => line.split(","));
   check("readiness snapshot counts", [readinessRows.length, readinessRows.filter(r => r[2] === "pass").length, readinessRows.filter(r => r[4] === "rate_limited").length], [8,5,2]);
@@ -92,6 +92,12 @@ async function boot(fail = false) {
   check("NV-01 unknown session metrics", [nv01[10],nv01[11],nv01[12],nv01[16],nv01[32],nv01[33],nv01[34]], ["","","","","session_unknown_daily_snapshot_only","",""]);
   check("NV-01 evidence", ["nv01-build-duration.png","nv01-taskflow-dark.png","nv01-taskflow-light.png","nv01-usage-today.png"].every(name => html.includes('src="screenshots/evidence/'+name+'"') && fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
   check("NV-02 protocol link", html.includes("experiments/nv02-remediation-protocol.md") && fs.existsSync(path.join(root,"experiments/nv02-remediation-protocol.md")), true);
+  const remediation = fs.readFileSync(path.join(root, "datasets/remediation_benchmarks.csv"), "utf8").trim().split("\n")[1].split(",");
+  check("NV-02 separate remediation baseline", [remediation[0],remediation[1],remediation[7],remediation[9],remediation[10],remediation[11],remediation[12],remediation[13],remediation[18]], ["NV-02","NV-01","102","5","7","11","2","0","partial_remediation"]);
+  check("NV-02 interval not session", [remediation[19],remediation[20],remediation[21],remediation[22],remediation[23],remediation[24],remediation[25],remediation[26],remediation[27]], ["unconfirmed_interval_not_session","","","","22","668744","0","6696","675440"]);
+  check("NV-02 interval arithmetic", Number(remediation[24])+Number(remediation[26]),Number(remediation[27]));
+  check("NV-02 evidence", ["nv02-remediation-duration.png","nv02-taskflow-dark.png","nv02-usage-today.png"].every(name => html.includes('src="screenshots/evidence/'+name+'"') && fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
+  check("NV-03 protocol", html.includes("experiments/nv03-remediation-protocol.md") && fs.existsSync(path.join(root,"experiments/nv03-remediation-protocol.md")), true);
   const error = await boot(true);
   check("dataset error handling", error["load-status"].textContent.startsWith("Dataset load failed."), true);
   console.log(passed + " checks passed (DOM simulation; browser/HTTP verification separate).");

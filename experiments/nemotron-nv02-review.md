@@ -72,4 +72,4 @@ PASS theme toggles and persists
 
 ## Evidence
 
-Timing screenshot cropped to the Worked for line to avoid local paths. Usage and full application screenshots retained as supplied; no visible account IDs or credentials. SHA-256 manifests cover the three source files and three screenshots. No source repair by reviewer. Commit/push and dashboard integration pending.
+Timing screenshot cropped to the Worked for line to avoid local paths. Usage and full application screenshots retained as supplied; no visible account IDs or credentials. SHA-256 manifests cover the three source files and three screenshots. No source repair by reviewer. Archive commit [229812b](https://github.com/alpuyy/AI-Router-Lab/commit/229812ba5d1ab270a8a93f19f04cd4e131de8ede) contains all ten files. Operator independently confirmed all six checksums and reproduced the same seven passes and four failures on Ubuntu. Repository clean after transfer ZIP removal. Dashboard integration records a partial remediation; NV-03 remains planned.

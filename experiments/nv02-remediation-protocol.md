@@ -1,6 +1,6 @@
 # NV-02 — Blind remediation protocol
 
-Prepared 30 November 2026; planned, no result yet. Parent NV-01, archived source commit 7ea7001064668a6b7082e6f2bb668a039987d7ee. Same requested NVIDIA NIM route, Codex 0.172.0 and 9Router configuration where available. This is an exploratory same-route debugging trial, not evidence of model learning or autonomous multi-agent collaboration.
+Prepared 30 November 2026; executed, partial remediation archived. See [NV-02 review](nemotron-nv02-review.md) for results and [NV-03 protocol](nv03-remediation-protocol.md) for the next trial. Parent NV-01, archived source commit 7ea7001064668a6b7082e6f2bb668a039987d7ee. Same requested NVIDIA NIM route, Codex 0.172.0 and 9Router configuration where available. This is an exploratory same-route debugging trial, not evidence of model learning or autonomous multi-agent collaboration.
 
 ## Isolation and measurement
 

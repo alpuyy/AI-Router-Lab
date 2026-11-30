@@ -45,8 +45,11 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [ ] Resume OR-03 after authorized quota availability; screen OR-04 separately
 - [x] NV-01 NVIDIA NIM communication/tool screening and frontend trial; record secondary HTTP 400 and core functional failure, archive source/evidence
 - [x] Define separate NV-02 blind remediation protocol
-- [ ] **Next experiment:** NV-02 same-route debugging on a fresh copy; regression and independent behavioral acceptance, separate usage and timing
-- [ ] Compare original and repaired artifacts without modifying NV-01
+- [x] NV-02 blind remediation: 102 s, 5/11 to 7/11 on unchanged diagnostic harness; operator-confirmed six checksums, partial creation recovery
+- [x] Compare original and repaired artifacts without modifying NV-01
+- [x] Archive NV-02 separately and define feedback-guided NV-03 protocol
+- [ ] **Next experiment:** NV-03 feedback-guided remediation on a fresh NV-02 copy; same harness plus browser feature acceptance
+- [ ] Confirm full browser acceptance and session-specific usage where available
 - [ ] Repeat frontend benchmark with other eligible clients/models
 - [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding
 - [ ] Verify primary credentials and third fallback

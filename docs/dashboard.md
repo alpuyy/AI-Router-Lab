@@ -1,6 +1,6 @@
 # Research & Analytics dashboard
 
-The dashboard is a static site at the repository root. It uses local HTML, CSS, JavaScript, SVG assets and five CSV datasets. It makes no AI provider API calls. The only data requests are for repository-hosted CSV files. Model health is a historical observation, not a real-time service.
+The dashboard is a static site at the repository root. It uses local HTML, CSS, JavaScript, SVG assets and six CSV datasets. It makes no AI provider API calls. The only data requests are for repository-hosted CSV files. Model health is a historical observation, not a real-time service.
 
 ## Local preview (Ubuntu)
 
@@ -25,11 +25,11 @@ Open http://localhost:8000 in the browser (WSL localhost forwarding permitting).
 
 The CSV parser and token aggregation were checked against repository datasets during implementation. The operator confirmed initial browser rendering. Repeatable DOM simulation checks are available with `node scripts/test_dashboard.cjs`; they do not replace real browser or HTTP verification.
 
-The multi-file comparison section shows BP-03, OR-01, OR-02 and NV-01 separately from the original eight-app gallery. It provides source links and eleven additional screenshots. OR-01 session token/cost fields remain blank; OR-02 duration is approximate and gateway before/after delta is conditional on isolation. Timing and test methods differ. The OR-01 daily usage snapshot is not a session total; the OR-02 gateway cost display is not actual billing. NV-01 records core functional failure and 5/11 diagnostic checks; session usage unknown. NV-02 is planned, not a completed repair.
+The multi-file comparison section shows BP-03, OR-01, OR-02 and NV-01 separately from the original eight-app gallery. It provides source links and eleven additional screenshots. OR-01 session token/cost fields remain blank; OR-02 duration is approximate and gateway before/after delta is conditional on isolation. Timing and test methods differ. The OR-01 daily usage snapshot is not a session total; the OR-02 gateway cost display is not actual billing. NV-01 records core functional failure and 5/11 diagnostic checks; session usage unknown. The separate remediation section records NV-02 partial recovery (5/11 to 7/11), interval-only usage and three additional evidence screenshots. NV-03 is planned; no full browser acceptance or model-learning claim.
 
 ## GitHub Pages
 
-Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies ten SHA-256 manifests and copies only an explicit allowlist of dashboard files, five CSV datasets, branding and nineteen evidence screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).
+Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies twelve SHA-256 manifests and copies only an explicit allowlist of dashboard files, six CSV datasets, branding and twenty-two evidence screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).
 
 1. In repository Settings > Pages, choose **GitHub Actions** as the source. Do not select main/root.
 2. Open Actions > Research dashboard CI and Pages > Run workflow, select main, and run it.

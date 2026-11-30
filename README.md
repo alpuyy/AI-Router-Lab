@@ -80,9 +80,15 @@ OR-02: Flint passed communication (3 s) and tool screening (28 s), and generated
 
 [Flint review](experiments/flint-review.md) · [Original source](benchmarks/multi-file/flint/) · [Light-mode evidence](screenshots/evidence/or02-taskflow-light.png).
 
-NV-01: NVIDIA NIM Nemotron Lightning passed communication (2 s) and tool screening (18 s), with a secondary communication request rejected for unsupported parameter `text`. TaskFlow files were generated in 95 s (Codex Worked for), but Add Task fails at runtime, initialization and filters have defects, and search is absent. Diagnostic VM checks: 5/11 passed, six failed. Original source and four evidence screenshots are archived; daily usage is not session usage. OR-03 OpenRouter screening was blocked by daily quota after a successful minimal response, not a demonstrated coding failure. NV-02 will test blind remediation on a separate copy with the same model route.
+NV-01: NVIDIA NIM Nemotron Lightning passed communication (2 s) and tool screening (18 s), with a secondary communication request rejected for unsupported parameter `text`. TaskFlow files were generated in 95 s (Codex Worked for), but Add Task fails at runtime, initialization and filters have defects, and search is absent. Diagnostic VM checks: 5/11 passed, six failed. Original source and four evidence screenshots are archived; daily usage is not session usage. OR-03 OpenRouter screening was blocked by daily quota after a successful minimal response, not a demonstrated coding failure. NV-02 tested blind remediation on a separate copy with the same requested model route.
 
 [NV-01 review](experiments/nemotron-nv01-review.md) · [Original source](benchmarks/multi-file/nemotron-lightning-nvidia/) · [NV-02 protocol](experiments/nv02-remediation-protocol.md).
+
+## Remediation research — separate from generation
+
+NV-02: blind remediation recovered task creation in 102 s (Codex Worked for). One JS line changed, HTML and CSS remained byte-identical. The unchanged diagnostic harness improved from 5/11 to 7/11, with two recovered checks and zero observed new regressions; the operator reproduced the result and verified all six source/evidence checksums. Initialization, single filters, global statistics and missing search remain unresolved. Browser evidence supports successful creation, not full acceptance. Session token/cost attribution is unavailable; daily interval deltas are recorded separately. NV-03 is a planned feedback-guided follow-up, not a controlled comparison of model learning.
+
+[Remediation dataset](datasets/remediation_benchmarks.csv) · [NV-02 review](experiments/nemotron-nv02-review.md) · [Repaired source](benchmarks/remediation/nemotron-nv02/) · [NV-03 protocol](experiments/nv03-remediation-protocol.md).
 
 ## Research direction — Agent Office
 
@@ -102,4 +108,4 @@ python3 scripts/summarize_tokens.py
 
 ## Status
 
-Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. BP-03, OR-01, OR-02 and NV-01 add four applications (twelve source files) and eleven evidence screenshots with separate manifests: 12 archived applications, 26 source files, and 19 evidence screenshots in total. A static research dashboard is implemented and the operator reports successful GitHub Pages access. Independent HTTPS and full online interaction checks remain pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.
+Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. BP-03, OR-01, OR-02 and NV-01 add four applications (twelve source files) and eleven evidence screenshots with separate manifests: 12 archived applications, 26 source files, and 19 generation-related evidence screenshots. NV-02 adds one separate remediation version (three source files, three screenshots): 12 generation applications, one remediation version, 29 source files and 22 evidence screenshots overall. A static research dashboard is implemented and the operator reports successful GitHub Pages access. Independent HTTPS and full online interaction checks remain pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.
