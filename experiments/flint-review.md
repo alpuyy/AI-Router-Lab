@@ -5,7 +5,7 @@
 ## Screening
 
 - Minimal response MODEL_OK; Codex Worked for 3 s. Tool screening TOOL_TEST_OK; 28 s. Editing tool created interview.js; Node console returned 42 (no explicit assertion). Five gateway DONE requests; 36,750 input, 1,333 output, 21,760 explicitly displayed cached tokens. One cache field not displayed. No visible fallback. These are screening metrics, separate from development.
-- Build duration and final agent report not supplied; pending. Three original source files received. Operator prefers Particle-1 visual design. Two screenshots show light mode, edited In Progress medium-priority task, matching statistics, combined filter empty state and feedback. Dark-mode browser evidence pending.
+- Build duration approximately 11 minutes (660 s), operator-reported estimate; final agent report and timing screenshot not supplied. Three original source files received. Operator prefers Particle-1 visual design. Two screenshots show light mode, edited In Progress medium-priority task, matching statistics, combined filter empty state and feedback. Dark-mode browser evidence pending.
 
 ## Usage snapshots (Today)
 
@@ -27,4 +27,8 @@ Original source preserved byte-for-byte. Physical newline counts: HTML 111, CSS 
 
 Design limitations: 4-column stats layout with 3 generated cards; no due dates, sorting, quick status action or contextual greeting (not required by benchmark). Potential code limitations: storage writes and theme reads lack error handling; stored arrays are not normalized; custom modal no evident focus trap/Escape handling; invalid title styling/aria state may persist on reopen; deletion lacks explicit success feedback. These are static findings, not all reproduced browser bugs. Source unchanged. Flint uses distinct storage keys from Particle-1.
 
-Pending: build duration, final agent report, dark-mode screenshot, independent itemized browser acceptance, confirmation of isolated usage interval, commit/push, dashboard update. No score or model winner assigned.
+Pending: final agent report/timing screenshot (not retained), dark-mode screenshot, independent itemized browser acceptance and confirmation of isolated usage interval. Do not rerun simply to reconstruct the original timing. No score or model winner assigned.
+
+## Archive checkpoint
+
+Commit [41fccbd](https://github.com/alpuyy/AI-Router-Lab/commit/41fccbd9d31fbd766caf339f9e11474a861b8204) contains the eleven source/evidence/review files. The operator reports a clean synchronized local working tree. The source and screenshot manifests cover seven files; local checksum/harness rerun output was not supplied in this checkpoint. The comparison dataset uses an approximate duration and conditional gateway daily deltas, with no claim of measured session billing. No source changes made.

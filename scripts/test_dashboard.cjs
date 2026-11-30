@@ -81,6 +81,12 @@ async function boot(fail = false) {
   check("OR-01 archived", [or01[0],or01[6],or01[28],or01[29],or01[30],or01[31]], ["OR-01","309","archived_sha256","codex_worked_for","21","21"]);
   check("OR-01 unknown metrics preserved", [or01[10],or01[11],or01[12],or01[16]], ["","","",""]);
   check("OR-01 evidence", ["or01-taskflow-dark.png","or01-usage-today.png"].every(name => html.includes('src="screenshots/evidence/'+name+'"') && fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
+  const or02 = fs.readFileSync(path.join(root, "datasets/multifile_benchmarks.csv"), "utf8").trim().split("\n")[3].split(",");
+  check("OR-02 archived and estimated duration", [or02[0],or02[6],or02[28],or02[29],or02[30],or02[31]], ["OR-02","660","archived_sha256","operator_estimate_approximate","22","22"]);
+  check("OR-02 gateway deltas", [or02[10],or02[11],or02[12],or02[32],or02[33],or02[34]], ["1555410","32941","1588351","gateway_daily_delta_conditional","43","1515136"]);
+  check("OR-02 subtotal arithmetic", Number(or02[10])+Number(or02[11]),Number(or02[12]));
+  check("OR-02 cost distinction", [or02[16],or02[35]], ["","~0.00"]);
+  check("OR-02 evidence", ["or02-taskflow-filter-empty.png","or02-taskflow-light.png","or02-usage-before.png","or02-usage-after.png"].every(name => html.includes('src="screenshots/evidence/'+name+'"') && fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
   const error = await boot(true);
   check("dataset error handling", error["load-status"].textContent.startsWith("Dataset load failed."), true);
   console.log(passed + " checks passed (DOM simulation; browser/HTTP verification separate).");

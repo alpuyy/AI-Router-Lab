@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — OR-02 Flint archive and comparison (2026-11-30)
+
+- Record source/evidence archive commit 41fccbd and 22/22 simulated DOM/storage checks.
+- Add OR-02 approximate operator-reported duration and conditional gateway before/after deltas to the dataset; keep client-reported cost and gateway estimate separate.
+- Extend comparison dashboard to three workflows and allowlist four reviewed OR-02 screenshots; verify eight manifests.
+- Preserve original source, historical metrics and Smart-coding V2. No full browser acceptance, verified billing or overall ranking claimed.
+
 ## Unreleased — OR-01 Particle-1 archive and comparison (2026-11-30)
 
 - Verify source/evidence archive commit 8c077a5; operator confirmed five SHA-256 checks and 21 isolated logic checks.

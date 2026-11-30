@@ -1,6 +1,6 @@
 # Research & Analytics dashboard
 
-The dashboard is a static site at the repository root. It uses local HTML, CSS, JavaScript, SVG assets and four CSV datasets. It makes no AI provider API calls. The only data requests are for repository-hosted CSV files. Model health is a historical observation, not a real-time service.
+The dashboard is a static site at the repository root. It uses local HTML, CSS, JavaScript, SVG assets and five CSV datasets. It makes no AI provider API calls. The only data requests are for repository-hosted CSV files. Model health is a historical observation, not a real-time service.
 
 ## Local preview (Ubuntu)
 
@@ -25,11 +25,11 @@ Open http://localhost:8000 in the browser (WSL localhost forwarding permitting).
 
 The CSV parser and token aggregation were checked against repository datasets during implementation. The operator confirmed initial browser rendering. Repeatable DOM simulation checks are available with `node scripts/test_dashboard.cjs`; they do not replace real browser or HTTP verification.
 
-The multi-file comparison section shows BP-03 and OR-01 separately from the original eight-app gallery. It provides source links and three additional screenshots; OR-01 session token and cost fields remain blank. Timing and test methods differ. The separate daily usage snapshot is not an OR-01 session total.
+The multi-file comparison section shows BP-03, OR-01 and OR-02 separately from the original eight-app gallery. It provides source links and seven additional screenshots. OR-01 session token/cost fields remain blank; OR-02 duration is approximate and gateway before/after delta is conditional on isolation. Timing and test methods differ. The OR-01 daily usage snapshot is not a session total; the OR-02 gateway cost display is not actual billing.
 
 ## GitHub Pages
 
-Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies six SHA-256 manifests and copies only an explicit allowlist of dashboard files, three CSV datasets, branding and eleven evidence screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).
+Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies eight SHA-256 manifests and copies only an explicit allowlist of dashboard files, five CSV datasets, branding and fifteen evidence screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).
 
 1. In repository Settings > Pages, choose **GitHub Actions** as the source. Do not select main/root.
 2. Open Actions > Research dashboard CI and Pages > Run workflow, select main, and run it.

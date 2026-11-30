@@ -38,7 +38,10 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [x] OR-01 Particle-1 communication, tool calling and frontend trial; source and evidence archived, five checksum checks and 21 isolated logic checks operator-confirmed
 - [x] Record cross-client comparison with timing/test limitations and missing metrics
 - [ ] Isolate OR-01 benchmark token/cost metrics if matching request records are available
-- [ ] **Next candidate:** OR-02 Flint communication and tool screening; benchmark only if eligible and successful
+- [x] OR-02 Flint communication, tool screening and frontend trial; archive source, four screenshots and 22 simulated DOM/storage checks
+- [x] Record OR-02 before/after gateway delta and approximate operator-reported duration
+- [ ] Confirm OR-02 usage interval isolation and complete browser acceptance (including dark mode)
+- [ ] **Next candidate:** OR-03 Nemotron Lightning communication and tool screening; benchmark only if eligible and successful
 - [ ] Repeat frontend benchmark with other eligible clients/models
 - [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding
 - [ ] Verify primary credentials and third fallback
