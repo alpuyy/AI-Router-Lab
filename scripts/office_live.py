@@ -109,7 +109,7 @@ class Observer:
                         self.pending[key]=resolved
                 return self.emit(clock,"request_started",*resolved,requested_route=requested[1],correlation="explicit_route")
             match=ERROR.search(msg)
-            if match and re.match(r"^[^\w]*ERROR\b",msg):
+            if match and re.match(r"^[^\w]*(?:X\s+)?ERROR\b",msg):
                 code=int(match.group(1))
                 resolved=route(match.group(2))
                 if key:

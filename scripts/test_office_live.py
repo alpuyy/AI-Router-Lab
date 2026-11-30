@@ -28,6 +28,8 @@ class TestObserver(unittest.TestCase):
         self.assertEqual(e["correlation"],"unattributed")
         e=o.ingest("[10:00:02] 🟢 X ERROR 400 · nvidia/private-account-id · token=SECRET_TEST")
         self.assertEqual(e["route"],"Unmapped route")
+        e2=o.ingest("[10:00:03] 🟢 ❌ ERROR 400 · nvidia/private-account-id")
+        self.assertEqual(e2["event_type"],"request_failed")
         text=json.dumps(o.snapshot())
         self.assertNotIn("SECRET_TEST",text)
         self.assertNotIn("private-account-id",text)
