@@ -64,3 +64,9 @@ require("node:child_process").execFileSync("python3",[path.join(__dirname,"test_
 require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/quality.js")],{stdio:"inherit"});
 
 require("./test_meeting.cjs");
+
+require("node:child_process").execFileSync("python3",[path.join(__dirname,"test_office_runner.py")],{stdio:"inherit"});
+const runner=require("../office/runner.js");
+assert.throws(()=>runner.envelope({status:"queued"}));
+assert.equal(runner.envelope({status:"approved",id:"a",title:"x",description:"y",agent:"auto",priority:"normal",requests:5,minutes:5}).recipe,"offline_job_package");
+require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/runner.js")],{stdio:"inherit"});

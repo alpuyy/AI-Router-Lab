@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office v0.7 Execution Desk
+
+- Add approved-plan export and explicit terminal authorization for offline package preparation; synthetic demo creates real local artifacts.
+- Add unique private run directories, hash manifest, independent read-back checks and read-only receipt. Task acceptance remains unknown. No provider requests, arbitrary command execution or repository modifications.
+- Extend automated tests; actual browser export and WSL execution remain unverified.
+
 ## Unreleased — Agent Office v0.6 Meeting Room
 
 - Add illustrative five-role meeting and synthetic replay, separate from approved-plan workflow records.

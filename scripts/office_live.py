@@ -38,6 +38,8 @@ FILES = {
     "/quality.js": ("office/quality.js", "text/javascript; charset=utf-8"),
     "/meeting": ("office/meeting.html", "text/html; charset=utf-8"),
     "/meeting.js": ("office/meeting.js", "text/javascript; charset=utf-8"),
+    "/runner": ("office/runner.html", "text/html; charset=utf-8"),
+    "/runner.js": ("office/runner.js", "text/javascript; charset=utf-8"),
     "/logo.svg": ("assets/logo.svg", "image/svg+xml"),
 }
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
@@ -200,7 +202,8 @@ class FileFollower:
         except OSError:
             self.observer.status("Log file unavailable · check selected path or permissions")
 
-def make_handler(observer,quality_report=None):
+def make_handler(observer,quality_report=None,runner_report=None):
+    receipt=runner_report or {"status":"unavailable","message":"Start with --runner-demo or --run-plan to prepare a local package."}
     report=quality_report or {"status":"unavailable","message":"Start the local observer with --quality to evaluate the pinned archive pair."}
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):
@@ -217,6 +220,9 @@ def make_handler(observer,quality_report=None):
                 mime="application/json; charset=utf-8"
             elif path=="/api/quality":
                 body=json.dumps(report,ensure_ascii=False).encode()
+                mime="application/json; charset=utf-8"
+            elif path=="/api/runner":
+                body=json.dumps(receipt,ensure_ascii=False).encode()
                 mime="application/json; charset=utf-8"
             elif path in FILES:
                 name,mime=FILES[path]
@@ -375,6 +381,9 @@ def main():
     parser.add_argument("--from-start",action="store_true",help="Read existing complete lines before following new ones")
     parser.add_argument("--port",type=int,default=8765)
     parser.add_argument("--quality",action="store_true",help="Evaluate pinned archived source pair once at startup, offline")
+    runner=parser.add_mutually_exclusive_group()
+    runner.add_argument("--runner-demo",action="store_true",help="Create and verify an offline package using a synthetic brief")
+    runner.add_argument("--run-plan",type=Path,help="Prepare an exported approved plan offline after terminal confirmation")
     args=parser.parse_args()
     if args.root and not args.discover:
         parser.error("--root requires --discover")
@@ -416,7 +425,24 @@ def main():
         from quality_gate import archive_report
         quality_report=archive_report()
         print("Quality gate: "+quality_report.get("decision","UNAVAILABLE"),flush=True)
-    server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(observer,quality_report))
+    runner_report=None
+    if args.runner_demo or args.run_plan:
+        from office_runner import load_job, sample_job, run
+        try:
+            job=sample_job() if args.runner_demo else load_job(args.run_plan)
+            if args.run_plan:
+                print("Offline preparation only. Exported approval is a snapshot, not current authorization.")
+                print("Task: "+repr(job["task"]["title"]))
+                if input("Confirm this plan is still approved. Type PREPARE: ").strip()!="PREPARE":
+                    print("Cancelled; no run created.")
+                    return
+            runner_report,folder=run(job)
+            print("Local package: "+str(folder),flush=True)
+            print("Runner: "+runner_report.get("decision","UNAVAILABLE"),flush=True)
+        except (OSError,ValueError,TypeError,EOFError,KeyboardInterrupt):
+            print("Run cancelled or invalid job/storage. No provider calls.",file=sys.stderr)
+            return
+    server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(observer,quality_report,runner_report))
     print(f"Agent Office local monitor: http://127.0.0.1:{server.server_port}/",flush=True)
     print("Read-only observer. Ctrl+C to stop. No API keys or provider calls.",flush=True)
     try:

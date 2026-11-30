@@ -38,6 +38,10 @@ V0.5 compares the original pinned NV-01/NV-02 archive pair using independent off
 
 V0.6 adds [Meeting Room](meeting-room.md), a synthetic role replay and browser-local ordered handoff records for approved plans. No model execution, agent-to-agent messages or automatic quality acceptance. Human review remains required.
 
+## Execution foundation
+
+V0.7 [Execution Desk](execution-desk.md) prepares an offline artifact package from an exported approved brief, with explicit terminal confirmation and independent integrity checks. It does not call providers, execute arbitrary code or approve software. Actual isolated coding-agent runner remains planned.
+
 ## Roadmap gates
 
 First: verify the static replay and basic automated checks. Next: local trace adapter and reusable acceptance runner. Then: a bounded local orchestrator with route selection, separate tester/reviewer steps, safe checkpoint recovery and approval. No live workflow claims until verified.
