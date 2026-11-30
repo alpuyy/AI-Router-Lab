@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — NV-01 failure baseline and NV-02 protocol (2026-11-30)
+
+- Record complete original source/evidence archive (49ecbaf and 7ea7001), 95 s Codex duration, and 5/11 diagnostic checks; core creation failed.
+- Record OR-03 quota interruption and NVIDIA secondary request incompatibility without treating either as a proven model-wide failure.
+- Extend dashboard to four exploratory generation trials and allowlist four NV-01 screenshots; verify ten manifests. Session usage remains unknown.
+- Define blind remediation as a separate experiment; preserve NV-01 and Smart-coding V2.
+
 ## Unreleased — OR-02 Flint archive and comparison (2026-11-30)
 
 - Record source/evidence archive commit 41fccbd and 22/22 simulated DOM/storage checks.

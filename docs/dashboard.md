@@ -25,11 +25,11 @@ Open http://localhost:8000 in the browser (WSL localhost forwarding permitting).
 
 The CSV parser and token aggregation were checked against repository datasets during implementation. The operator confirmed initial browser rendering. Repeatable DOM simulation checks are available with `node scripts/test_dashboard.cjs`; they do not replace real browser or HTTP verification.
 
-The multi-file comparison section shows BP-03, OR-01 and OR-02 separately from the original eight-app gallery. It provides source links and seven additional screenshots. OR-01 session token/cost fields remain blank; OR-02 duration is approximate and gateway before/after delta is conditional on isolation. Timing and test methods differ. The OR-01 daily usage snapshot is not a session total; the OR-02 gateway cost display is not actual billing.
+The multi-file comparison section shows BP-03, OR-01, OR-02 and NV-01 separately from the original eight-app gallery. It provides source links and eleven additional screenshots. OR-01 session token/cost fields remain blank; OR-02 duration is approximate and gateway before/after delta is conditional on isolation. Timing and test methods differ. The OR-01 daily usage snapshot is not a session total; the OR-02 gateway cost display is not actual billing. NV-01 records core functional failure and 5/11 diagnostic checks; session usage unknown. NV-02 is planned, not a completed repair.
 
 ## GitHub Pages
 
-Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies eight SHA-256 manifests and copies only an explicit allowlist of dashboard files, five CSV datasets, branding and fifteen evidence screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).
+Deployment uses the custom workflow `.github/workflows/pages.yml`. Pushes and pull requests to main run checks only; deployment requires a manual workflow dispatch from main. The build script verifies ten SHA-256 manifests and copies only an explicit allowlist of dashboard files, five CSV datasets, branding and nineteen evidence screenshots into `_site/`. Original benchmark executables, configs, and repository metadata are excluded from the Pages artifact (they remain in the public source repository).
 
 1. In repository Settings > Pages, choose **GitHub Actions** as the source. Do not select main/root.
 2. Open Actions > Research dashboard CI and Pages > Run workflow, select main, and run it.

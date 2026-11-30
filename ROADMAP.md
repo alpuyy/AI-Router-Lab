@@ -41,7 +41,12 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [x] OR-02 Flint communication, tool screening and frontend trial; archive source, four screenshots and 22 simulated DOM/storage checks
 - [x] Record OR-02 before/after gateway delta and approximate operator-reported duration
 - [ ] Confirm OR-02 usage interval isolation and complete browser acceptance (including dark mode)
-- [ ] **Next candidate:** OR-03 Nemotron Lightning communication and tool screening; benchmark only if eligible and successful
+- [x] OR-03 Nemotron Lightning minimal response passed; technical screening blocked by OpenRouter daily quota (429)
+- [ ] Resume OR-03 after authorized quota availability; screen OR-04 separately
+- [x] NV-01 NVIDIA NIM communication/tool screening and frontend trial; record secondary HTTP 400 and core functional failure, archive source/evidence
+- [x] Define separate NV-02 blind remediation protocol
+- [ ] **Next experiment:** NV-02 same-route debugging on a fresh copy; regression and independent behavioral acceptance, separate usage and timing
+- [ ] Compare original and repaired artifacts without modifying NV-01
 - [ ] Repeat frontend benchmark with other eligible clients/models
 - [ ] Screen authorized free-tier OpenRouter and NVIDIA candidates for advanced-coding
 - [ ] Verify primary credentials and third fallback

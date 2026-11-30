@@ -87,6 +87,11 @@ async function boot(fail = false) {
   check("OR-02 subtotal arithmetic", Number(or02[10])+Number(or02[11]),Number(or02[12]));
   check("OR-02 cost distinction", [or02[16],or02[35]], ["","~0.00"]);
   check("OR-02 evidence", ["or02-taskflow-filter-empty.png","or02-taskflow-light.png","or02-usage-before.png","or02-usage-after.png"].every(name => html.includes('src="screenshots/evidence/'+name+'"') && fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
+  const nv01 = fs.readFileSync(path.join(root, "datasets/multifile_benchmarks.csv"), "utf8").trim().split("\n")[4].split(",");
+  check("NV-01 failure baseline", [nv01[0],nv01[6],nv01[26],nv01[27],nv01[28],nv01[29],nv01[30],nv01[31]], ["NV-01","95","pass","operator_core_create_failed","archived_sha256","codex_worked_for","5","11"]);
+  check("NV-01 unknown session metrics", [nv01[10],nv01[11],nv01[12],nv01[16],nv01[32],nv01[33],nv01[34]], ["","","","","session_unknown_daily_snapshot_only","",""]);
+  check("NV-01 evidence", ["nv01-build-duration.png","nv01-taskflow-dark.png","nv01-taskflow-light.png","nv01-usage-today.png"].every(name => html.includes('src="screenshots/evidence/'+name+'"') && fs.existsSync(path.join(root,"screenshots/evidence",name))), true);
+  check("NV-02 protocol link", html.includes("experiments/nv02-remediation-protocol.md") && fs.existsSync(path.join(root,"experiments/nv02-remediation-protocol.md")), true);
   const error = await boot(true);
   check("dataset error handling", error["load-status"].textContent.startsWith("Dataset load failed."), true);
   console.log(passed + " checks passed (DOM simulation; browser/HTTP verification separate).");

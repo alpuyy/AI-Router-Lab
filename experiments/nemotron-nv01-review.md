@@ -21,3 +21,7 @@ Codex Worked for 95 s; three source files created. Agent ran Node syntax check a
 ## Archive
 
 Original three source files are unchanged. Browser screenshots cropped to remove address bar/bookmarks and terminal timing line cropped to avoid local path. Four screenshots and three source files covered by separate SHA-256 manifests. No raw gateway screenshot with account identifier included. Source archive is a failed first-pass benchmark, not a repaired application. If remediation is tested, use a separate workspace and experiment ID with separate measurements. Smart-coding V2 unchanged.
+
+## Archive checkpoint
+
+Evidence, manifests and diagnostic harness were added in [49ecbaf](https://github.com/alpuyy/AI-Router-Lab/commit/49ecbafe5137cb6b97056551ab4e2ce828515240); the three original source files were added in [7ea7001](https://github.com/alpuyy/AI-Router-Lab/commit/7ea7001064668a6b7082e6f2bb668a039987d7ee). Operator confirms clean synchronized working tree. Local diagnostic rerun output is not supplied in this checkpoint. NV-02 uses a separate copy; the original failed build is never overwritten. See [protocol](nv02-remediation-protocol.md).
