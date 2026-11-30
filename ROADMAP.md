@@ -79,7 +79,8 @@ Gate: reliable trace capture and replay with observed versus simulated events cl
 ## Phase 4 — AI Agent Office
 
 - [x] Implement first static Office checkpoint replay with five selectable model/route stations, six checkpoints and evidence links
-- [ ] Extend to request-level trace replay once event adapter is available; browser verification pending
+- [x] Add v0.2 pixel campus, six furnished rooms, illustrative avatar movement, replay speed and historical director feed
+- [ ] Extend to request-level trace replay once event adapter is available; v0.2 browser verification pending
 - [ ] Visualize actual routing and fallback from sanitized trace replay
 - [ ] Show agent/provider detail, metrics and error states; include accessible nonvisual view
 - [ ] Separate historical replay, simulated demos and local live monitoring

@@ -29,7 +29,7 @@ The multi-file comparison section shows BP-03, OR-01, OR-02 and NV-01 separately
 
 ## Agent Office prototype
 
-Open `/office/` from the local preview or Pages after deployment. This is a static checkpoint replay, separate from the historical tables. It uses six curated records through NV-02, not live gateway traffic. The existing CI calls `scripts/test_office.cjs` for automated state and static-reference checks; full browser testing remains pending. No API calls or credentials. The Pages allowlist includes four Office assets.
+Open `/office/` from the local preview or Pages after deployment. This is a static checkpoint replay, separate from the historical tables. V0.2 includes a pixel-art floor plan, illustrative character transitions, director panel, activity feed and playback speed. Meeting/server rooms are visual placeholders. It uses six curated records through NV-02, not live gateway traffic. The existing CI calls `scripts/test_office.cjs` for automated state, static-reference and DOM-double interaction checks; full browser testing remains pending. No API calls or credentials. The Pages allowlist includes four Office assets.
 
 ## GitHub Pages
 

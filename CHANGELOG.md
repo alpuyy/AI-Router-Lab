@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office v0.2 pixel campus
+
+- Replace station card grid with a furnished six-room pixel-art floor plan and five interactive avatars.
+- Add illustrative avatar transitions, director checkpoint counts, historical activity feed, reset and replay speed.
+- Extend offline checks for replay controls and UI state using a DOM double; no live provider connection or autonomous task execution. Smart-coding V2 and benchmark archives unchanged.
+
 ## Unreleased — Agent Office checkpoint prototype and Advanced-coding V1 design (2026-11-30)
 
 - Add dependency-free historical checkpoint replay with five stations, six archived checkpoints, timeline, playback and evidence inspector.

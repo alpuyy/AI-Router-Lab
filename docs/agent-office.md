@@ -28,6 +28,10 @@ A provider avatar is a representation of a model endpoint, not an independent au
 
 Five selectable stations and six curated research checkpoints (BP-03, OR-01, OR-02, OR-03, NV-01, NV-02), step/slider/play controls, historical station state and links to archived evidence. Checkpoints are not raw per-request traces or live status. NV-03 is excluded pending archive. No live gateway calls. See [Advanced-coding V1 design](advanced-coding-v1.md). Automated checks cover replay state and static references; browser verification remains pending.
 
+## Pixel campus v0.2
+
+Six furnished rooms: Development Studio, QA Lab, Meeting Room, Gym/Cooldown, Server Room and Reception/Archive. Five selectable avatars move between illustrative positions as replay progresses. The director panel displays recorded checkpoint state and counts; the feed only includes reached checkpoints. Reset and speed controls work on replay only. Meeting and server rooms are visual placeholders, not working services. Motion is illustrative, not evidence of task handoffs; reduced-motion users receive static transitions. Small displays can scroll the floor plan. No model calls or live monitoring. V0.1 operator reported successful opening; V0.2 browser acceptance remains pending.
+
 ## Full MVP target
 
 A 2D office with reception/router desk, provider workstations, server room, research lab and archive. A replay timeline displays request start, completion, errors and verified fallback transitions. Show missing metrics as unknown rather than zero. Clearly label historical, simulated and live data. A static public dashboard may replay sanitized archived events; live monitoring stays local.

@@ -22,3 +22,35 @@ for(const match of js.matchAll(/\$\("([^"]+)"\)/g))assert.ok(html.includes('id="
 assert.ok(!/\bfetch\s*\(|WebSocket|XMLHttpRequest/.test(js));
 assert.ok(html.includes("Not live"));
 console.log("PASS: Office checkpoint validation, replay boundaries, historical state, evidence references and static DOM IDs (not browser E2E).");
+
+assert.deepEqual(replay.position("router",data.records[3]),[420,393]);
+assert.deepEqual(replay.position("nemotron",data.records[4]),[803,196]);
+assert.deepEqual(replay.position("nemotron",data.records[5]),[653,204]);
+assert.notDeepEqual(replay.position("particle",null),replay.position("particle",data.records[1]));
+const vm=require("node:vm");
+class Node {
+ constructor(){this.children=[];this.handlers={};this.attrs={};this.style={setProperty:(k,v)=>{this.style[k]=v;}};this.value="1";}
+ append(...nodes){this.children.push(...nodes);}
+ replaceChildren(...nodes){this.children=nodes;}
+ setAttribute(k,v){this.attrs[k]=v;}
+ addEventListener(k,v){this.handlers[k]=v;}
+}
+const nodes=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+let tick=null,delay=null;
+vm.runInNewContext(js,{OfficeData:data,document:{getElementById:id=>nodes[id],createElement:()=>new Node()},setInterval:(fn,ms)=>{tick=fn;delay=ms;return 1;},clearInterval:()=>{tick=null;}});
+assert.equal(nodes.stations.children.length,5);
+assert.equal(nodes["detail-name"].textContent,"Nemotron");
+assert.equal(nodes.feed.children.length,6);
+assert.equal(nodes.reached.textContent,"5");assert.equal(nodes.attention.textContent,"2");
+const actor=nodes.stations.children[3];
+nodes.reset.handlers.click();assert.equal(nodes.feed.children.length,1);
+assert.equal(nodes.reached.textContent,"1");assert.equal(nodes.attention.textContent,"0");
+assert.equal(nodes.stations.children[3],actor);
+nodes.timeline.children[3].handlers.click();assert.equal(nodes["detail-name"].textContent,"OpenRouter");
+assert.equal(nodes.attention.textContent,"1");
+actor.handlers.click();assert.equal(actor.attrs["aria-pressed"],"true");
+nodes.speed.value="2";nodes.play.handlers.click();assert.equal(delay,900);
+tick();assert.equal(nodes["detail-name"].textContent,"Nemotron");
+tick();assert.equal(nodes.position.textContent,"6 / 6");assert.equal(tick,null);
+assert.equal(nodes.play.textContent,"Play replay");
+console.log("PASS: Pixel campus coordinates, persistent avatar nodes, director counts, reset, inspector selection, replay speed and stop (DOM double).");
