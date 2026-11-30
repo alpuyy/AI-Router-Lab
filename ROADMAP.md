@@ -86,7 +86,8 @@ Gate: reliable trace capture and replay with observed versus simulated events cl
 - [ ] Visualize actual routing and fallback from sanitized trace replay
 - [ ] Show agent/provider detail, metrics and error states; include accessible nonvisual view
 - [x] Separate public historical replay, labeled synthetic preview and local console-file monitor
-- [ ] Verify installed log integration and real browser behavior
+- [x] Operator verified actual console snapshot import in browser: 20 recognized lines, 9 starts, 10 completions, 1 error, 0 fallback notices
+- [ ] Verify continuous installed log integration and remaining browser behavior
 - [ ] Evaluate comprehension of workflow/fallback against conventional dashboard
 
 Gate: accurate state transitions and no implied multi-agent autonomy before orchestration exists.
@@ -94,6 +95,7 @@ Gate: accurate state transitions and no implied multi-agent autonomy before orch
 ## Phase 5 — Multi-Agent Collaboration
 
 - [ ] Explicit planner, researcher, developer, reviewer and tester roles
+- [x] V0.4 browser-local task plans, candidate assignments, priority, proposed budgets, explicit approval/cancellation history
 - [ ] Task delegation, bounded execution, handoff and shared workspace
 - [ ] Human approval for sensitive actions; tool permissions, budgets and audit trail
 - [ ] Compare single-agent and multi-agent workflows using repeated controlled tasks

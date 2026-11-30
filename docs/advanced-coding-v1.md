@@ -1,6 +1,6 @@
 # Advanced-coding V1 — design checkpoint
 
-Status: architecture proposal, not a configured 9Router combo or autonomous coding agent. Stable Smart-coding V2 is unchanged. The initial product is a static historical Agent Office, not a live gateway controller.
+Status: architecture proposal, not a configured 9Router combo or autonomous coding agent. Stable Smart-coding V2 is unchanged. The product now includes historical replay, local observation and a browser-local planning board, not a live gateway controller.
 
 ## Candidate policy
 
@@ -25,6 +25,10 @@ Use authorized free access only. Never assume zero billing from dashboard estima
 ## Observability and Office
 
 The prototype uses a small, curated sequence of archived research checkpoints, not individual request events. It has no API or provider access, no credentials and no model execution. The future local event adapter will validate/redact request records, distinguish observation from simulation, and record unknown metrics without inventing them. Public replay receives sanitized data only. Agent roles and automation remain planned.
+
+## Director planning checkpoint
+
+V0.4 records a human-reviewed task plan and proposed limits locally. Approval does not dispatch an agent and cannot enforce budgets. No route availability or model selection has been automated. See [Director Command Center](director-command-center.md).
 
 ## Roadmap gates
 

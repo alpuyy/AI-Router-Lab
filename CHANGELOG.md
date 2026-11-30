@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Agent Office v0.4 Director Command Center
+
+- Add local task board, candidate assignment, priority, proposed request/time limits, explicit plan approval and cancellation, persistent browser history.
+- Keep execution locked and all director data local to the browser origin. No HTTP mutation endpoints or public Pages assets added.
+- Add automated state, validation, persistence and interaction checks, plus local HTTP allowlist checks. Browser verification pending.
+- Record operator-confirmed actual console import checkpoint: 20 recognized lines, not continuous live capture.
+
 ## Unreleased — Agent Office v0.3.1 source connection assistant
 
 - Add bounded, opt-in current-user application log discovery and interactive source selection.

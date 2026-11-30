@@ -32,6 +32,8 @@ FILES = {
     "/": ("office/local.html", "text/html; charset=utf-8"),
     "/office.css": ("office/office.css", "text/css; charset=utf-8"),
     "/local.js": ("office/local.js", "text/javascript; charset=utf-8"),
+    "/director": ("office/director.html", "text/html; charset=utf-8"),
+    "/director.js": ("office/director.js", "text/javascript; charset=utf-8"),
     "/logo.svg": ("assets/logo.svg", "image/svg+xml"),
 }
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")

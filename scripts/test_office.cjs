@@ -57,3 +57,5 @@ console.log("PASS: Pixel campus coordinates, persistent avatar nodes, director c
 
 require("node:child_process").execFileSync("python3",[path.join(__dirname,"test_office_live.py")],{stdio:"inherit"});
 require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/local.js")],{stdio:"inherit"});
+
+require("./test_director.cjs");
