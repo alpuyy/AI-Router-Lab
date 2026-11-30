@@ -384,7 +384,11 @@ def main():
     runner=parser.add_mutually_exclusive_group()
     runner.add_argument("--runner-demo",action="store_true",help="Create and verify an offline package using a synthetic brief")
     runner.add_argument("--run-plan",type=Path,help="Prepare an exported approved plan offline after terminal confirmation")
+    runner.add_argument("--provider-plan",type=Path,help="Send one authorized text-draft request to an eligible local gateway route")
+    parser.add_argument("--gateway",help="Explicit local 9Router HTTP IPv4 URL on port 20128; required with --provider-plan")
     args=parser.parse_args()
+    if bool(args.gateway)!=bool(args.provider_plan):
+        parser.error("--gateway and --provider-plan must be used together")
     if args.root and not args.discover:
         parser.error("--root requires --discover")
     if args.from_start and not (args.log or args.discover):
@@ -442,9 +446,31 @@ def main():
         except (OSError,ValueError,TypeError,EOFError,KeyboardInterrupt):
             print("Run cancelled or invalid job/storage. No provider calls.",file=sys.stderr)
             return
+    if args.provider_plan:
+        import getpass
+        from office_runner import load_job
+        from provider_worker import eligible, endpoint, run as provider_run
+        try:
+            job=load_job(args.provider_plan)
+            task,route=eligible(job)
+            endpoint(args.gateway)
+            print("Task: "+repr(task["title"]))
+            print("Requested route: "+route)
+            print("One gateway attempt; upstream retries/fallback and actual billing cannot be guaranteed. Verify this exact route is free and available, and gateway fallback to paid routes is disabled. The selected brief will be sent to the provider. Output is untrusted text only.")
+            if input("Confirm current approval, free-route policy and one request. Type SEND ONE: ").strip()!="SEND ONE":
+                print("Cancelled; no gateway request.")
+                return
+            key=os.environ.get("ROUTER_API_KEY") or getpass.getpass("Local 9Router gateway key (hidden): ")
+            runner_report,folder=provider_run(job,args.gateway,key)
+            del key
+            print("Local package: "+str(folder),flush=True)
+            print("Runner: "+runner_report.get("decision","UNAVAILABLE"),flush=True)
+        except (OSError,ValueError,TypeError,EOFError,KeyboardInterrupt):
+            print("Provider run stopped. If an attempt began, upstream usage may have occurred. Check gateway locally; no automatic retry.",file=sys.stderr)
+            return
     server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(observer,quality_report,runner_report))
     print(f"Agent Office local monitor: http://127.0.0.1:{server.server_port}/",flush=True)
-    print("Read-only observer. Ctrl+C to stop. No API keys or provider calls.",flush=True)
+    print("Read-only browser observer. Ctrl+C to stop. No browser-triggered provider calls.",flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -45,3 +45,7 @@ V0.7 [Execution Desk](execution-desk.md) prepares an offline artifact package fr
 ## Roadmap gates
 
 First: verify the static replay and basic automated checks. Next: local trace adapter and reusable acceptance runner. Then: a bounded local orchestrator with route selection, separate tester/reviewer steps, safe checkpoint recovery and approval. No live workflow claims until verified.
+
+## V0.8 gateway text worker
+
+[Provider-backed execution](provider-execution.md) adds one explicitly authorized client attempt for selected :free routes. Actual upstream retries, route, billing and live compatibility remain unverified. Output remains untrusted text; no autonomous execution.

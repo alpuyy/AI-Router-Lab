@@ -38,14 +38,19 @@ async function load(){
   $("run-message").textContent=report.message;
   $("run-decision").textContent=report.status==="evaluated"?report.decision:"No evaluated run";
   if(report.status!=="evaluated")return;
-  $("run-requests").textContent=String(report.provider_requests);
+  const gateway=report.executor==="single_gateway_text_worker";
+  $("request-label").textContent=gateway?"Gateway attempts (upstream unknown)":"Provider requests";
+  $("run-requests").textContent=String(gateway?report.gateway_attempts:report.provider_requests??"Unknown");
+  $("run-route").textContent=gateway?(report.requested_route+" / "+(report.http_status??"Unknown")):"Not applicable";
+  $("run-usage").textContent=gateway?((report.usage?.input_tokens??"Unknown")+" / "+(report.usage?.output_tokens??"Unknown")):"Not applicable";
+  $("run-billing").textContent=gateway?"Unknown":"No provider calls";
   $("run-duration").textContent=String(report.elapsed_ms);
   $("run-id").textContent=report.run_id;
   $("run-kind").textContent=report.evidence_kind+" · "+report.executor;
   $("run-acceptance").textContent=report.task_acceptance;
   for(const c of report.checks){const li=el("li");li.append(el("span",c.name),el("strong",c.status.toUpperCase()));$("run-checks").append(li);}
   for(const name of [...report.artifacts,"report.json"]){$("run-files").append(el("li",name));}
- }catch{$("run-decision").textContent="Unavailable";$("run-message").textContent="Start the local observer with --runner-demo or --run-plan.";}
+ }catch{$("run-decision").textContent="Unavailable";$("run-message").textContent="Start with --runner-demo, --run-plan or an explicitly authorized --provider-plan.";}
 }
 options();load();
 })(typeof globalThis!=="undefined"?globalThis:this);

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Agent Office v0.8 single-gateway draft worker
+
+- Add CLI-authorized, single-attempt request for Particle-1 or Flint :free routes to a specified local gateway. No client retries, redirects, tools or fallback; upstream billing and routing unverified.
+- Store unexecuted text and integrity receipt privately. Extend Execution Desk receipt, retain offline worker, and mock transport for CI. Actual gateway call not tested; no coding-agent execution or orchestration claim.
+
 ## Unreleased — NV-03 archive closure
 
 - Preserve rejected NV-03 source, diff, review, three evidence screenshots and two checksum manifests.

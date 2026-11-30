@@ -15,3 +15,7 @@ Each run creates a new private directory under ~/.local/state/ai-router-lab/runs
 PACKAGE_VERIFIED means the preparation artifacts satisfy the package contract only; software acceptance remains unknown. Historical Quality Lab remains separate. Browser server exposes only the startup receipt, not the private path, task content or artifact downloads; no write endpoints. Task plans and workflow records are unchanged. No automated model dispatch, retry, merge, rollback or live agent communication. Do not enter or export secrets. Downloaded files remain in the chosen download directory; remove them when no longer needed. Public Pages allowlist unchanged.
 
 Tests: python3 scripts/test_office_runner.py. CI verifies real offline file creation, repeat-run isolation, tamper detection, input validation and no execution of task text; HTTP tests cover allowlist. Actual WSL browser flow is pending.
+
+## V0.8 extension
+
+The offline workflow above remains unchanged. A separate explicit CLI path can request a single text draft for an eligible free-route plan; see [Provider-backed execution](provider-execution.md). No browser dispatch, coding-agent shell or task-specific acceptance.

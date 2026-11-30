@@ -100,7 +100,8 @@ Gate: accurate state transitions and no implied multi-agent autonomy before orch
 - [x] V0.4 browser-local task plans, candidate assignments, priority, proposed budgets, explicit approval/cancellation history
 - [x] V0.4 director page rendered in operator browser (interaction coverage incomplete)
 - [x] V0.7 deterministic offline preparation worker, approved-plan export, terminal confirmation, separate run artifacts and integrity report
-- [ ] Actual provider-backed task dispatch, hard isolation, enforced budgets, task-specific independent acceptance and shared workspace
+- [x] V0.8 opt-in single gateway text-draft worker, explicit route eligibility and local receipt; mocked transport checks
+- [ ] Verify actual gateway compatibility and free-route policy; actual coding-agent dispatch, hard isolation, enforced upstream budgets, task-specific independent acceptance and shared workspace
 - [ ] Human approval for sensitive actions; tool permissions, budgets and audit trail
 - [ ] Compare single-agent and multi-agent workflows using repeated controlled tasks
 
