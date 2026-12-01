@@ -3,6 +3,105 @@
 <main id="main"><div class="hq-hero"><div><p class="eyebrow">HEADQUARTERS / HUMAN-LED OPERATIONS</p><h1>Intelligent Agent Office<span>_</span></h1><p>Direct the work. Inspect the evidence. Keep control of every dispatch.</p></div><div class="hq-actions"><a class="hq-primary" href="/director">New assignment ↗</a><a class="hq-secondary" href="/mission">Mission board ↗</a></div></div>
 <div class="notice" id="hq-notice" role="status">Reading local evidence…</div>
 <div class="hq-kpis" aria-label="Office overview"><div><small>Director plans</small><strong id="hq-total">—</strong><span id="hq-approved">—</span></div><div><small>Held missions</small><strong id="hq-held">—</strong><span>Needs attention</span></div><div><small>Recorded attempt slots</small><strong id="hq-attempts">—</strong><span id="hq-budget">Local ledger only</span></div><div><small>Route cooldowns</small><strong id="hq-cooldowns">—</strong><span>Not provider health</span></div><div><small>Review required</small><strong id="hq-review">—</strong><span>Not automatic acceptance</span></div></div>
+
+<section id="telemetry-center" class="floor telemetry-center"
+         aria-labelledby="telemetry-title">
+
+  <div class="floorhead">
+    <div>
+      <p class="eyebrow">LIVE INFRASTRUCTURE / 9ROUTER</p>
+      <h2 id="telemetry-title">Telemetry Command Center</h2>
+    </div>
+    <span id="telemetry-health"
+          class="telemetry-health">Connecting</span>
+  </div>
+
+  <div class="telemetry-grid">
+
+    <div class="telemetry-kpi">
+      <small>Collected records</small>
+      <strong id="telemetry-records">—</strong>
+      <span>Local usage history</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Recorded success rate</small>
+      <strong id="telemetry-success">—</strong>
+      <span id="telemetry-outcomes">Unknown</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Input tokens</small>
+      <strong id="telemetry-input">—</strong>
+      <span>Reported input</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Output tokens</small>
+      <strong id="telemetry-output">—</strong>
+      <span>Reported output</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Total tokens</small>
+      <strong id="telemetry-total">—</strong>
+      <span>Collected records</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Reported cost</small>
+      <strong id="telemetry-cost">—</strong>
+      <span>Actual billing unverified</span>
+    </div>
+
+  </div>
+
+  <div class="telemetry-distribution">
+    <small>Token distribution</small>
+
+    <div class="telemetry-bar">
+      <span id="telemetry-input-bar"></span>
+      <span id="telemetry-output-bar"></span>
+    </div>
+
+    <p id="telemetry-ratio" class="map-note">
+      Token distribution unavailable
+    </p>
+  </div>
+
+  <div class="telemetry-sources">
+
+    <div>
+      <small>Collector synchronization</small>
+      <strong id="telemetry-collector">Unknown</strong>
+    </div>
+
+    <div>
+      <small>Console observer</small>
+      <strong id="telemetry-console">Unknown</strong>
+    </div>
+
+    <div>
+      <small>Dispatch ledger</small>
+      <strong id="telemetry-ledger">Unknown</strong>
+    </div>
+
+    <div>
+      <small>Latest cursor</small>
+      <strong id="telemetry-cursor">—</strong>
+    </div>
+
+  </div>
+
+  <p id="telemetry-sync" class="map-note">
+    Waiting for local telemetry.
+  </p>
+
+  <p class="map-note">
+    Usage records do not establish current execution,
+    upstream availability or actual provider billing.
+  </p>
+</section>
 <div class="hq-main"><section class="floor hq-campus" aria-labelledby="campus-title"><div class="floorhead"><div><p class="eyebrow">FLOOR 01 / VIRTUAL WORKSPACE</p><h2 id="campus-title">Office campus</h2></div><span class="floor-tag">Select a room to enter</span></div>
 <div class="hq-scroll" tabindex="0" aria-label="Scrollable interactive office map"><div class="hq-map"><a class="hq-room director-room" href="/director"><span class="room-number">01 / COMMAND</span><strong>Director</strong><small id="room-director">Approval records</small><span class="hq-furniture director-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room development-room" href="/runner"><span class="room-number">02 / BUILD</span><strong>Development studio</strong><small id="room-development">Draft worker · no tool execution</small><span class="hq-furniture dev-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room meeting-room" href="/meeting"><span class="room-number">03 / COLLABORATE</span><strong>Meeting room</strong><small id="room-meeting">Recorded handoffs</small><span class="hq-furniture meeting-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room mission-room" href="/mission"><span class="room-number">04 / CONTROL TOWER</span><strong>Mission Control</strong><small id="room-mission">Integrated mission evidence</small><span class="hq-furniture mission-furniture" aria-hidden="true"><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room qa-room" href="/quality"><span class="room-number">05 / VERIFY</span><strong>Quality lab</strong><small id="room-qa">Historical archive checks</small><span class="hq-furniture qa-furniture" aria-hidden="true"><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room cooldown-room" href="/dispatch"><span class="room-number">06 / RECOVERY</span><strong>Gym &amp; cooldown</strong><small id="room-cooldown">Local route policy</small><span class="hq-furniture gym-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room server-room" href="/operations"><span class="room-number">07 / INFRASTRUCTURE</span><strong>Server room</strong><small id="room-server">Console source unknown</small><span class="hq-furniture server-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room archive-room" href="/runner"><span class="room-number">08 / EVIDENCE</span><strong>Execution &amp; archive</strong><small id="room-archive">Private receipts</small><span class="hq-furniture archive-furniture" aria-hidden="true"><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><div id="hq-actors" class="hq-actors" aria-label="Agent evidence markers"></div></div></div>
 <p class="map-note">Sprites are evidence markers, not live autonomous employees. Positions indicate local evidence categories. Select a sprite to inspect its evidence.</p></section>
