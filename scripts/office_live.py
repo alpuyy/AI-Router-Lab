@@ -80,11 +80,18 @@ class Observer:
         self.latest = {}
         self.source_status = "Waiting for source"
         self.last_read = None
+        self.last_poll_mono = None
+        self.last_event_mono = None
+        self.last_event_read_at = None
+        self.last_growth_mono = None
+        self.source_online = False
+        self.source_generation = 0
 
     def reset_source(self):
         # A file replacement breaks any possible correlation.
         with self.lock:
             self.pending.clear()
+            self.source_generation += 1
 
     def status(self, value):
         with self.lock:
@@ -92,9 +99,11 @@ class Observer:
 
     def emit(self, clock, kind, station, label, **extra):
         self.seq += 1
+        self.last_event_mono = time.monotonic()
+        self.last_event_read_at = time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
         event = {"schema_version":"0.1", "event_id":f"local-{self.seq}", "sequence":self.seq,
                  "clock":clock, "timestamp_utc":None, "trace_id":None,
-                 "source":"9router_console_import" if self.mode=="imported" else "9router_console_file", "evidence_kind":{"file":"observed","imported":"operator_reported","sample":"simulated"}.get(self.mode,"unknown"),
+                 "source":{"imported":"9router_console_import","file":"9router_console_file","stream":"operator_selected_stdin","sample":"synthetic_example"}.get(self.mode,"unknown"), "evidence_kind":{"file":"observed","stream":"operator_streamed","imported":"operator_reported","sample":"simulated"}.get(self.mode,"unknown"),
                  "event_type":kind, "station":station, "route":label, **extra}
         self.events.append(event)
         self.counts[kind] += 1
@@ -151,9 +160,23 @@ class Observer:
                                  correlation="notice_only")
         return None
 
+    def health(self):
+        clock=time.monotonic()
+        age=lambda mark: None if mark is None else max(0,int(clock-mark))
+        if self.mode=="file":
+            state="file_unavailable" if not self.source_online else "poll_stale" if age(self.last_poll_mono) is None or age(self.last_poll_mono)>5 else "file_growth_observed" if age(self.last_growth_mono) is not None and age(self.last_growth_mono)<=30 else "file_readable"
+        elif self.mode=="stream":
+            state="stream_open" if self.source_online else "stream_ended"
+        else:
+            state={"sample":"simulated","imported":"static_snapshot","disconnected":"not_connected"}.get(self.mode,"unknown")
+        return {"state":state,"generation":self.source_generation,"last_read_age_seconds":age(self.last_poll_mono),
+                "last_event_ingest_age_seconds":age(self.last_event_mono),"last_event_ingest_at":self.last_event_read_at,
+                "last_growth_age_seconds":age(self.last_growth_mono),"recognized_lines":self.seq,
+                "meaning":"Source/read freshness only; never provider availability or current execution."}
+
     def snapshot(self):
         with self.lock:
-            return {"mode":self.mode,"source_status":self.source_status,
+            return {"mode":self.mode,"source_status":self.source_status,"health":self.health(),
                     "last_read":self.last_read,"counts":dict(self.counts),
                     "events":list(self.events),"latest":dict(self.latest),
                     "limitations":"Console clock has no date or timezone. Completion pairing by color is tentative, not a trace ID."}
@@ -168,19 +191,30 @@ class FileFollower:
         self.offset=0
         self.buffer=b""
         self.discard=False
+        self.observed_size=None
 
     def poll(self):
         try:
-            with self.path.open("rb") as f:
-                stat=__import__("os").fstat(f.fileno())
-                identity=(stat.st_dev,stat.st_ino)
-                if self.identity != identity or stat.st_size < self.offset:
+            flags=os.O_RDONLY|getattr(os,"O_NONBLOCK",0)|getattr(os,"O_NOFOLLOW",0)
+            if self.path.is_symlink() or not stat.S_ISREG(self.path.stat().st_mode):
+                raise OSError("Not a regular log file")
+            fd=os.open(self.path,flags)
+            with os.fdopen(fd,"rb") as f:
+                info=os.fstat(f.fileno())
+                if not stat.S_ISREG(info.st_mode):
+                    raise OSError("Not a regular log file")
+                identity=(info.st_dev,info.st_ino)
+                grew=self.identity==identity and self.observed_size is not None and info.st_size>self.observed_size
+                self.observed_size=info.st_size
+                if self.identity != identity or info.st_size < self.offset:
                     first=self.identity is None
                     self.identity=identity
-                    self.offset=stat.st_size if first and not self.from_start else 0
+                    self.offset=info.st_size if first and not self.from_start else 0
                     self.buffer=b""
                     self.discard=False
                     self.observer.reset_source()
+                    with self.observer.lock:
+                        self.observer.last_growth_mono=None
                     if self.offset:
                         f.seek(self.offset-1)
                         self.discard=f.read(1)!=b"\n"
@@ -189,7 +223,11 @@ class FileFollower:
                 self.offset+=len(data)
             with self.observer.lock:
                 self.observer.last_read=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
-                self.observer.source_status="File readable · waiting for new lines"
+                self.observer.last_poll_mono=time.monotonic()
+                self.observer.source_online=True
+                if grew:
+                    self.observer.last_growth_mono=time.monotonic()
+                self.observer.source_status="File readable · source activity is not provider health"
             if not data:
                 return
             if self.discard:
@@ -207,7 +245,45 @@ class FileFollower:
                 self.buffer=b""
                 self.discard=True
         except OSError:
-            self.observer.status("Log file unavailable · check selected path or permissions")
+            with self.observer.lock:
+                if self.observer.source_online:
+                    self.observer.reset_source()
+                self.observer.source_online=False
+                self.observer.last_growth_mono=None
+                self.observer.source_status="Log file unavailable · automatically checking again"
+
+def stream_console(stream,observer,stop):
+    """Read explicitly supplied stdin incrementally; never persist raw text."""
+    with observer.lock:
+        observer.source_online=True
+        observer.source_status="Operator-selected stdin stream open · waiting for lines"
+        observer.reset_source()
+    discard=False
+    try:
+        while not stop.is_set():
+            line=stream.readline(MAX_LINE+1)
+            if not line:
+                break
+            with observer.lock:
+                observer.last_read=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
+                observer.last_poll_mono=time.monotonic()
+                observer.last_growth_mono=observer.last_poll_mono
+            if discard:
+                discard=not line.endswith("\n")
+                continue
+            if len(line)>MAX_LINE:
+                discard=not line.endswith("\n")
+                continue
+            if line.endswith("\n"):
+                observer.ingest(line)
+    except (OSError,UnicodeError,ValueError):
+        pass
+    finally:
+        with observer.lock:
+            observer.source_online=False
+            observer.reset_source()
+            observer.source_status="Stdin stream ended · retained observations only; restart to reconnect"
+
 
 def make_handler(observer,quality_report=None,runner_report=None,ledger=None):
     receipt=runner_report or {"status":"unavailable","message":"Start with --runner-demo or --run-plan to prepare a local package."}
@@ -391,6 +467,7 @@ def main():
     group.add_argument("--sample",action="store_true",help="Clearly labeled synthetic demonstration")
     group.add_argument("--discover",action="store_true",help="Find compatible console logs and choose a source interactively")
     group.add_argument("--paste",action="store_true",help="Import copied console text into memory only")
+    group.add_argument("--stream",action="store_true",help="Read an explicitly supplied console text stream from stdin")
     parser.add_argument("--root",type=Path,action="append",help="Override discovery directories (repeatable)")
     parser.add_argument("--from-start",action="store_true",help="Read existing complete lines before following new ones")
     parser.add_argument("--port",type=int,default=8765)
@@ -403,6 +480,8 @@ def main():
     parser.add_argument("--recover-run",help="Import an existing local provider receipt without making a request")
     parser.add_argument("--observed-cooldown",type=int,help="Operator-reported upstream cooldown seconds for --recover-run")
     args=parser.parse_args()
+    if args.stream and (args.provider_plan or args.run_plan or args.runner_demo or args.recover_run):
+        parser.error("--stream is observer-only; no other stdin confirmation or recovery modes")
     if args.observed_cooldown is not None and not args.recover_run:
         parser.error("--observed-cooldown requires --recover-run")
     if args.recover_run and (args.provider_plan or args.run_plan or args.runner_demo):
@@ -434,7 +513,7 @@ def main():
         # User explicitly chose this log; include existing lines by default.
         if args.log:
             args.from_start=True
-    observer=Observer("sample" if args.sample else "file" if args.log else "imported" if args.paste else "disconnected")
+    observer=Observer("sample" if args.sample else "file" if args.log else "imported" if args.paste else "stream" if args.stream else "disconnected")
     stop=threading.Event()
     if args.sample:
         observer.status("Synthetic demonstration · no provider requests")
@@ -449,6 +528,8 @@ def main():
             return
         if not count:
             print("No recognized events. Copy timestamped POST / DONE / ERROR lines from the console.",file=sys.stderr)
+    elif args.stream:
+        threading.Thread(target=stream_console,args=(sys.stdin,observer,stop),daemon=True).start()
     elif args.log:
         follower=FileFollower(args.log,observer,args.from_start)
         def follow():
@@ -457,7 +538,7 @@ def main():
                 stop.wait(.5)
         threading.Thread(target=follow,daemon=True).start()
     else:
-        observer.status("No log selected · restart with --discover, --paste, --log PATH or --sample")
+        observer.status("No log selected · restart with --discover, --paste, --log PATH, --stream or --sample")
     quality_report=None
     if args.quality:
         from quality_gate import archive_report

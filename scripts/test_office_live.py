@@ -8,7 +8,7 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 from http.server import ThreadingHTTPServer
-from office_live import Observer, FileFollower, SAMPLE, make_handler, discover, import_console, MAX_LINE
+from office_live import Observer, FileFollower, SAMPLE, make_handler, discover, import_console, stream_console, MAX_LINE
 
 class TestObserver(unittest.TestCase):
     def test_sample(self):
@@ -104,6 +104,42 @@ class TestObserver(unittest.TestCase):
         self.assertTrue(all(e["evidence_kind"]=="operator_reported" for e in o.events))
         self.assertIn("not a live file",o.source_status)
         self.assertRaises(ValueError,import_console,io.StringIO("x"*(MAX_LINE+1)),Observer("imported"))
+
+    def test_source_health_and_recovery(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"console.log"
+            p.write_text(SAMPLE[0]+"\n")
+            o=Observer()
+            f=FileFollower(p,o,True)
+            f.poll()
+            self.assertEqual(o.snapshot()["health"]["state"],"file_readable")
+            self.assertIsNone(o.snapshot()["health"]["last_growth_age_seconds"])
+            with p.open("a") as w:w.write(SAMPLE[1]+"\n")
+            f.poll()
+            self.assertEqual(o.snapshot()["health"]["state"],"file_growth_observed")
+            self.assertEqual(o.snapshot()["health"]["recognized_lines"],2)
+            p.unlink()
+            f.poll()
+            self.assertEqual(o.snapshot()["health"]["state"],"file_unavailable")
+            p.write_text(SAMPLE[0]+"\n")
+            f.poll()
+            self.assertEqual(o.snapshot()["health"]["state"],"file_readable")
+            self.assertEqual(o.seq,3)
+            link=Path(d)/"linked.log"
+            link.symlink_to(p)
+            bad=Observer()
+            FileFollower(link,bad,True).poll()
+            self.assertEqual(bad.snapshot()["health"]["state"],"file_unavailable")
+
+    def test_stream_bounded_and_eof(self):
+        o=Observer("stream")
+        data=SAMPLE[0]+"\n"+"x"*(MAX_LINE+20)+SAMPLE[0]+"\n"+SAMPLE[1]+"\n"+SAMPLE[0]
+        stream_console(io.StringIO(data),o,threading.Event())
+        snap=o.snapshot()
+        self.assertEqual(snap["health"]["state"],"stream_ended")
+        self.assertEqual(o.seq,2)
+        self.assertTrue(all(e["evidence_kind"]=="operator_streamed" for e in snap["events"]))
+        self.assertIsNone(snap["events"][-1]["timestamp_utc"])
 
     def test_http_boundary(self):
         o=Observer("sample")
