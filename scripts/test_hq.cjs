@@ -300,6 +300,154 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
   );
 
   console.log("PASS: Telemetry HTTP failure");
+
+  // Restore fresh telemetry after the HTTP failure test.
+  telemetryResponse=telemetryFixture;
+  tick();
+  await settle();
+
+  const avatar=nodes["hq-actors"].children[3];
+
+  assert.equal(avatar.attrs["data-activity"],"none");
+
+  console.log("PASS: Avatar startup baseline");
+
+  // New synthetic completion event.
+  const completion={
+    ...telemetryFixture.events[0],
+    id:720,
+    timestamp_utc:new Date().toISOString(),
+    status:"success"
+  };
+
+  telemetryResponse={
+    ...telemetryFixture,
+    cursor:720,
+    events:[completion,...telemetryFixture.events]
+  };
+
+  tick();
+  await settle();
+
+  assert.equal(avatar.attrs["data-activity"],"success");
+  assert.equal(avatar.style["--x"],"85%");
+  assert.equal(avatar.style["--y"],"86%");
+
+  console.log("PASS: Avatar completion projection");
+
+  // New synthetic error event.
+  const failure={
+    ...completion,
+    id:721,
+    timestamp_utc:new Date().toISOString(),
+    status:"error"
+  };
+
+  telemetryResponse={
+    ...telemetryFixture,
+    cursor:721,
+    events:[failure,completion]
+  };
+
+  tick();
+  await settle();
+
+  assert.equal(avatar.attrs["data-activity"],"error");
+  assert.equal(avatar.style["--x"],"87%");
+  assert.equal(avatar.style["--y"],"52%");
+
+  console.log("PASS: Avatar error projection");
+
+  // Rate limit is an observation, not policy cooldown.
+  const limited={
+    ...completion,
+    id:722,
+    timestamp_utc:new Date().toISOString(),
+    status:"rate_limited"
+  };
+
+  telemetryResponse={
+    ...telemetryFixture,
+    cursor:722,
+    events:[limited,failure]
+  };
+
+  tick();
+  await settle();
+
+  assert.equal(
+    avatar.attrs["data-activity"],
+    "rate_limited"
+  );
+
+  assert.ok(
+    avatar.attrs["aria-label"].includes("rate limit")
+  );
+
+  console.log("PASS: Avatar rate limit projection");
+
+  // A stale source must clear the activity signal.
+  telemetryResponse={
+    ...telemetryResponse,
+    connection:"stale",
+    sync_age_seconds:90
+  };
+
+  tick();
+  await settle();
+
+  assert.equal(avatar.attrs["data-activity"],"none");
+
+  console.log("PASS: Stale source clears activity");
+
+  // Recovery establishes a new baseline.
+  telemetryResponse={
+    ...telemetryResponse,
+    connection:"fresh"
+  };
+
+  tick();
+  await settle();
+
+  assert.equal(avatar.attrs["data-activity"],"none");
+
+  console.log("PASS: Recovery does not replay events");
+
+  // A recently collected but old usage record
+  // must not produce a new activity animation.
+  telemetryResponse={
+    ...telemetryResponse,
+    cursor:723,
+    events:[{
+      ...completion,
+      id:723,
+      timestamp_utc:new Date(
+        Date.now()-3600000
+      ).toISOString()
+    }]
+  };
+
+  tick();
+  await settle();
+
+  assert.equal(avatar.attrs["data-activity"],"none");
+
+  console.log("PASS: Historical import does not animate");
+
+  // Existing dispatch-policy position stays intact.
+  const particle=nodes["hq-actors"].children[0];
+
+  assert.ok(
+    particle.attrs["aria-label"].includes(
+      "REVIEW REQUIRED"
+    )
+  );
+
+  assert.equal(particle.style["--x"],"82%");
+  assert.equal(particle.style["--y"],"91%");
+
+  console.log("PASS: Dispatch policy preserved");
+
   console.log("PASS: HQ V1.1 regression suite");
 
 })().catch(error=>{
