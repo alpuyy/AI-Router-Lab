@@ -1,6 +1,6 @@
 # Agent Office Foundation 1.0
 
-Run `python3 scripts/start_office.py` from the repository and open http://127.0.0.1:8765/ in the same browser origin as previous plans. Stop the old server first. The launcher starts local historical QA with no provider calls. Node.js is needed for pinned historical diagnostics. Advanced observer, recovery and explicitly authorized worker options remain in office_live.py. Original console monitor moved to /operations; all other existing departmental URLs remain. Public historical replay remains unchanged.
+Run `python3 scripts/start_office.py` from the repository and open the printed URL (V1.1 default `http://localhost:8766/`). Director plans and Meeting handoffs live in browser storage, which is scoped per origin (scheme + host + port). Data created at `http://127.0.0.1:8765/` does not appear at `http://localhost:8766/`; to keep seeing earlier plans, start with `--port 8765` and open `http://127.0.0.1:8765/`. Stop the old server first. The launcher starts local historical QA with no provider calls. Node.js is needed for pinned historical diagnostics. Advanced observer, recovery and explicitly authorized worker options remain in office_live.py. Original console monitor moved to /operations; all other existing departmental URLs remain. Public historical replay remains unchanged.
 
 ## Product features
 

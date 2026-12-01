@@ -1,5 +1,13 @@
 # Changelog
 
+## Agent Office 1.1 — live telemetry (merged with source connectivity) — 2026-12-01
+
+- Add read-only Windows 9Router usage-history bridge (`router_bridge.cjs`), persistent local SQLite collector (`router_sqlite.py`), read-only telemetry API and Telemetry Command Center in headquarters. Evidence-based avatar states; fresh / stale / unavailable connection states.
+- Unified launcher: telemetry collector + office server in one process group, single-instance lock, private 0700/0600 state. Launcher now also accepts the observer-only source options from the source-connectivity work (`--connect`, `--log`, `--stream`, `--paste`, `--sample`, `--from-start`, `--root`); interactive modes inherit the terminal and wait up to 300 s for the operator.
+- Reconcile `feat/agent-office-v1.1` with `main` (source connectivity); both feature sets present and all suites pass.
+- Operator-reported browser checkpoint: Fresh synchronization, 20 collected records, 100 % recorded success rate over those records, 680,678 input / 12,899 output / 693,577 total tokens, cursor 719, ledger available, no automatic dispatch, Agent Inspector working. `Console observer: disconnected` is independent of telemetry. Figures cover the initial 20-record collection window, not total gateway usage.
+- Not established: provider availability, current execution, verified billing, continuous installed-log integration, cold-restart behaviour, full browser E2E.
+
 ## Agent Office 1.1 — source connectivity
 
 - Add observer-only launcher options, source health with separate ingestion timestamps, file growth/read status, and operator-selected stdin streaming. Reject linked/special files in file follower; retry reads on missing sources.

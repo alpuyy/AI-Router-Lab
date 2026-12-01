@@ -1,12 +1,111 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Office 1.1 | AI-Router-Lab</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/office.css"><link rel="stylesheet" href="/hq.css"><script defer src="/director.js"></script><script defer src="/meeting.js"></script><script defer src="/mission.js"></script><script defer src="/hq.js"></script></head>
-<body class="hq"><a class="skip" href="#main">Skip to headquarters</a><header class="top"><a class="brand" href="/"><img src="/logo.svg" width="40" height="40" alt=""><span>AI-Router-Lab <small>AGENT OFFICE / CONNECTIVITY 1.1</small></span></a><nav aria-label="Departments"><a href="/mission">Missions</a><a href="/director">Director</a><a href="/meeting">Meeting</a><a href="/runner">Execution</a><a href="/quality">Quality</a><a href="/dispatch">Dispatch</a><a href="/operations">Console monitor</a></nav><span class="hq-local"><span class="dot" id="hq-dot"></span><span id="hq-connection">Connecting</span></span></header>
+<body class="hq"><a class="skip" href="#main">Skip to headquarters</a><header class="top"><a class="brand" href="/"><img src="/logo.svg" width="40" height="40" alt=""><span>AI-Router-Lab <small>AGENT OFFICE / LIVE CONNECTIVITY 1.1</small></span></a><nav aria-label="Departments"><a href="/mission">Missions</a><a href="/director">Director</a><a href="/meeting">Meeting</a><a href="/runner">Execution</a><a href="/quality">Quality</a><a href="/dispatch">Dispatch</a><a href="/operations">Console monitor</a></nav><span class="hq-local"><span class="dot" id="hq-dot"></span><span id="hq-connection">Connecting</span></span></header>
 <main id="main"><div class="hq-hero"><div><p class="eyebrow">HEADQUARTERS / HUMAN-LED OPERATIONS</p><h1>Intelligent Agent Office<span>_</span></h1><p>Direct the work. Inspect the evidence. Keep control of every dispatch.</p></div><div class="hq-actions"><a class="hq-primary" href="/director">New assignment ↗</a><a class="hq-secondary" href="/mission">Mission board ↗</a></div></div>
 <div class="notice" id="hq-notice" role="status">Reading local evidence…</div>
 <div class="hq-kpis" aria-label="Office overview"><div><small>Director plans</small><strong id="hq-total">—</strong><span id="hq-approved">—</span></div><div><small>Held missions</small><strong id="hq-held">—</strong><span>Needs attention</span></div><div><small>Recorded attempt slots</small><strong id="hq-attempts">—</strong><span id="hq-budget">Local ledger only</span></div><div><small>Route cooldowns</small><strong id="hq-cooldowns">—</strong><span>Not provider health</span></div><div><small>Review required</small><strong id="hq-review">—</strong><span>Not automatic acceptance</span></div></div>
+
+<section id="telemetry-center" class="floor telemetry-center"
+         aria-labelledby="telemetry-title">
+
+  <div class="floorhead">
+    <div>
+      <p class="eyebrow">LIVE INFRASTRUCTURE / 9ROUTER</p>
+      <h2 id="telemetry-title">Telemetry Command Center</h2>
+    </div>
+    <span id="telemetry-health"
+          class="telemetry-health">Connecting</span>
+  </div>
+
+  <div class="telemetry-grid">
+
+    <div class="telemetry-kpi">
+      <small>Collected records</small>
+      <strong id="telemetry-records">—</strong>
+      <span>Local usage history</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Recorded success rate</small>
+      <strong id="telemetry-success">—</strong>
+      <span id="telemetry-outcomes">Unknown</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Input tokens</small>
+      <strong id="telemetry-input">—</strong>
+      <span>Reported input</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Output tokens</small>
+      <strong id="telemetry-output">—</strong>
+      <span>Reported output</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Total tokens</small>
+      <strong id="telemetry-total">—</strong>
+      <span>Collected records</span>
+    </div>
+
+    <div class="telemetry-kpi">
+      <small>Reported cost</small>
+      <strong id="telemetry-cost">—</strong>
+      <span>Actual billing unverified</span>
+    </div>
+
+  </div>
+
+  <div class="telemetry-distribution">
+    <small>Token distribution</small>
+
+    <div class="telemetry-bar">
+      <span id="telemetry-input-bar"></span>
+      <span id="telemetry-output-bar"></span>
+    </div>
+
+    <p id="telemetry-ratio" class="map-note">
+      Token distribution unavailable
+    </p>
+  </div>
+
+  <div class="telemetry-sources">
+
+    <div>
+      <small>Collector synchronization</small>
+      <strong id="telemetry-collector">Unknown</strong>
+    </div>
+
+    <div>
+      <small>Console observer</small>
+      <strong id="telemetry-console">Unknown</strong>
+    </div>
+
+    <div>
+      <small>Dispatch ledger</small>
+      <strong id="telemetry-ledger">Unknown</strong>
+    </div>
+
+    <div>
+      <small>Latest cursor</small>
+      <strong id="telemetry-cursor">—</strong>
+    </div>
+
+  </div>
+
+  <p id="telemetry-sync" class="map-note">
+    Waiting for local telemetry.
+  </p>
+
+  <p class="map-note">
+    Usage records do not establish current execution,
+    upstream availability or actual provider billing.
+  </p>
+</section>
 <div class="hq-main"><section class="floor hq-campus" aria-labelledby="campus-title"><div class="floorhead"><div><p class="eyebrow">FLOOR 01 / VIRTUAL WORKSPACE</p><h2 id="campus-title">Office campus</h2></div><span class="floor-tag">Select a room to enter</span></div>
 <div class="hq-scroll" tabindex="0" aria-label="Scrollable interactive office map"><div class="hq-map"><a class="hq-room director-room" href="/director"><span class="room-number">01 / COMMAND</span><strong>Director</strong><small id="room-director">Approval records</small><span class="hq-furniture director-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room development-room" href="/runner"><span class="room-number">02 / BUILD</span><strong>Development studio</strong><small id="room-development">Draft worker · no tool execution</small><span class="hq-furniture dev-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room meeting-room" href="/meeting"><span class="room-number">03 / COLLABORATE</span><strong>Meeting room</strong><small id="room-meeting">Recorded handoffs</small><span class="hq-furniture meeting-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room mission-room" href="/mission"><span class="room-number">04 / CONTROL TOWER</span><strong>Mission Control</strong><small id="room-mission">Integrated mission evidence</small><span class="hq-furniture mission-furniture" aria-hidden="true"><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room qa-room" href="/quality"><span class="room-number">05 / VERIFY</span><strong>Quality lab</strong><small id="room-qa">Historical archive checks</small><span class="hq-furniture qa-furniture" aria-hidden="true"><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room cooldown-room" href="/dispatch"><span class="room-number">06 / RECOVERY</span><strong>Gym &amp; cooldown</strong><small id="room-cooldown">Local route policy</small><span class="hq-furniture gym-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room server-room" href="/operations"><span class="room-number">07 / INFRASTRUCTURE</span><strong>Server room</strong><small id="room-server">Console source unknown</small><span class="hq-furniture server-furniture" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><a class="hq-room archive-room" href="/runner"><span class="room-number">08 / EVIDENCE</span><strong>Execution &amp; archive</strong><small id="room-archive">Private receipts</small><span class="hq-furniture archive-furniture" aria-hidden="true"><i></i><i></i></span><span class="hq-enter">Enter ↗</span></a><div id="hq-actors" class="hq-actors" aria-label="Agent evidence markers"></div></div></div>
 <p class="map-note">Sprites are evidence markers, not live autonomous employees. Positions indicate local evidence categories. Select a sprite to inspect its evidence.</p></section>
 <aside class="inspector hq-inspector" aria-labelledby="inspector-title"><p class="eyebrow">EMPLOYEE INSPECTOR</p><h2 id="inspector-title">Agent evidence</h2><div id="hq-agent-roster" class="hq-roster"></div><div id="hq-agent-detail" class="hq-detail"></div><hr><p class="eyebrow">RESOURCE GUARD</p><h3>Gateway attempt budget</h3><div id="hq-budget-detail"></div><p class="map-note">Upstream requests, actual provider charges and current free quota remain unknown.</p><a class="link" href="/dispatch">Open Dispatch Control ↗</a><hr><p class="eyebrow">OBSERVATION SOURCE</p><p id="hq-source" class="map-note">No source read yet.</p><dl class="hq-source-health" id="hq-source-health"></dl><p class="map-note">Connect from terminal: <code>python3 scripts/start_office.py --connect</code></p><a class="link" href="/operations">Open console monitor ↗</a></aside></div>
 <div class="hq-lower"><section class="floor"><div class="floorhead"><div><p class="eyebrow">MISSION PRIORITIES</p><h2>Director briefing</h2></div><a href="/mission">All missions ↗</a></div><label class="hq-filter" for="hq-filter">Show<select id="hq-filter"><option value="active">Active / queued</option><option value="all">All plans</option><option value="cancelled">Cancelled</option></select></label><div id="hq-missions"></div></section>
 <section class="floor"><div class="floorhead"><div><p class="eyebrow">AUDIT TIMELINE</p><h2>Activity log</h2></div><button type="button" id="hq-pause" class="hq-secondary">Pause updates</button></div><div class="hq-tabs"><button type="button" id="hq-tasks-tab" aria-pressed="true">Task evidence</button><button type="button" id="hq-console-tab" aria-pressed="false">Console events</button></div><p id="hq-timeline-note" class="map-note"></p><ol id="hq-timeline" class="hq-log"></ol></section></div>
-<section class="replay hq-checkpoint"><div><p class="eyebrow">RELEASE / CONNECTIVITY 1.1</p><h2>Research integrity &amp; operating limits</h2><p class="map-note">Historical quality evaluation is not current-task acceptance. Browser actions navigate, filter or inspect only. Provider dispatch still requires explicit terminal authorization.</p></div><div><strong id="hq-quality">Historical QA: unknown</strong><p class="map-note">V1.0 headquarters rendering verified by operator. Autonomous multi-agent work, successful live draft and independent task acceptance remain pending.</p></div></section></main><footer>AI-Router-Lab · Agent Office 1.1 · Local-only workspace · No browser-triggered provider requests</footer></body></html>
+<section class="replay hq-checkpoint"><div><p class="eyebrow">RELEASE / LIVE CONNECTIVITY 1.1</p><h2>Research integrity &amp; operating limits</h2><p class="map-note">Historical quality evaluation is not current-task acceptance. Browser actions navigate, filter or inspect only. Provider dispatch still requires explicit terminal authorization.</p></div><div><strong id="hq-quality">Historical QA: unknown</strong><p class="map-note">V1.0 headquarters rendering and V1.1 telemetry display reported by operator (screenshot checkpoint). Autonomous multi-agent work, successful live draft and independent task acceptance remain pending.</p></div></section></main><footer>AI-Router-Lab · Agent Office V1.1 · Local-only workspace · No browser-triggered provider requests</footer></body></html>

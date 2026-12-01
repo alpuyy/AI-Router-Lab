@@ -307,6 +307,14 @@ def make_handler(observer,quality_report=None,runner_report=None,ledger=None):
             elif path=="/api/runner":
                 body=json.dumps(receipt,ensure_ascii=False).encode()
                 mime="application/json; charset=utf-8"
+            elif path=="/api/telemetry":
+                from telemetry_api import read_telemetry
+                body=json.dumps(
+                    read_telemetry(),
+                    ensure_ascii=False,
+                    allow_nan=False
+                ).encode()
+                mime="application/json; charset=utf-8"
             elif path=="/api/dispatch":
                 try:
                     data=ledger.snapshot() if ledger else {"status":"unavailable","message":"Local ledger unavailable"}

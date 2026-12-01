@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-11-30. This is an evolving independent research project, not a promise of completed features. Checkmarks record implemented or operator-reported milestones; validation gaps remain explicit.
+Updated 2026-12-01. This is an evolving independent research project, not a promise of completed features. Checkmarks record implemented or operator-reported milestones; validation gaps remain explicit.
 
 ## Phase 1 — Research Foundation (baseline established)
 
@@ -74,7 +74,9 @@ Updated 2026-11-30. This is an evolving independent research project, not a prom
 - [x] V0.3 local console-file observer, minimal versioned events, bounded memory, known-route allowlist, synthetic preview and automated parser/HTTP tests
 - [x] Add restricted 9Router log candidate discovery and explicit in-memory console import fallback
 - [ ] Confirm actual 9Router log-file source and format; validate lossless ingestion, stronger correlation and complete event schema
-- [ ] Monitor request latency, token usage, fallback and rate limits
+- [x] V1.1 read-only 9Router usage-history telemetry: Windows bridge, persistent local collector, read-only API, fresh/stale/unavailable states (operator-reported browser checkpoint: 20 collected records, cursor 719; initial window only)
+- [ ] Monitor request latency, token usage, fallback and rate limits (telemetry records tokens and status; latency, fallback and rate-limit analysis pending)
+- [ ] Verify telemetry after cold restart, collector growth beyond the first 20 records, and upstream database replacement
 - [ ] Export sanitized historical traces for replay; verify against source logs
 
 Gate: reliable trace capture and replay with observed versus simulated events clearly labeled.

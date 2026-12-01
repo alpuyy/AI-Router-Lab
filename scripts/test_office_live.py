@@ -166,10 +166,16 @@ class TestObserver(unittest.TestCase):
                 self.assertEqual(json.load(r)["status"],"unavailable")
             for path in ["/README.md","/../README.md","/api/raw"]:
                 with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(base+path,timeout=3)
-                self.assertEqual(e.exception.code,404)
+                try:
+                    self.assertEqual(e.exception.code,404)
+                finally:
+                    e.exception.close()
             request=urllib.request.Request(base+"/api/events",headers={"Host":"untrusted.example"})
             with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(request,timeout=3)
-            self.assertEqual(e.exception.code,403)
+            try:
+                self.assertEqual(e.exception.code,403)
+            finally:
+                e.exception.close()
         finally:
             server.shutdown()
             server.server_close()
