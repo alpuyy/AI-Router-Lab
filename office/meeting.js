@@ -58,6 +58,8 @@ function demo(index){
 }
 const api={KEY,STAGES,empty,validate,phase,prepare,record,demo};
 if(typeof module==="object"&&module.exports){module.exports=api;return;}
+root.MeetingData=api;
+if(!document.getElementById("meeting-notice"))return;
 const D=root.DirectorData;
 const $=x=>document.getElementById(x);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};

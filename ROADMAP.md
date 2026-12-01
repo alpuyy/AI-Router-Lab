@@ -103,6 +103,7 @@ Gate: accurate state transitions and no implied multi-agent autonomy before orch
 - [x] V0.8 opt-in single gateway text-draft worker, explicit route eligibility and local receipt; mocked transport checks
 - [x] Operator-reported actual gateway attempt: Particle-1 503, upstream shared-capacity 429; no draft
 - [x] V0.9 persistent local attempt ledger, cooldown registry and deferred-work view; explicit historical receipt recovery
+- [x] V0.9.1 Mission Control: read-only joined approvals, handoffs, dispatch policy and receipt evidence, separate historical QA
 - [ ] Verify successful actual gateway draft and free-route policy; actual coding-agent dispatch, hard isolation, enforced upstream budgets, task-specific independent acceptance and shared workspace
 - [ ] Human approval for sensitive actions; tool permissions, budgets and audit trail
 - [ ] Compare single-agent and multi-agent workflows using repeated controlled tasks

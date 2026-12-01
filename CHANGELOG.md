@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office v0.9.1 Mission Control
+
+- Join browser-local director plans and operator-recorded handoffs with dispatch ledger evidence in a read-only mission projection.
+- Distinguish cooldown, consumed budget, held receipts, draft review and unknown acceptance; show unlinked receipts without inventing plans.
+- Add projection and HTTP allowlist checks. No automatic model execution, retry or actual autonomous collaboration.
+
 ## Unreleased — Agent Office v0.9 dispatch resilience
 
 - Record sanitized operator-reported first live attempt: gateway 503, upstream shared-capacity 429, no draft.

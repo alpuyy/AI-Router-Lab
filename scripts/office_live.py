@@ -42,6 +42,8 @@ FILES = {
     "/runner.js": ("office/runner.js", "text/javascript; charset=utf-8"),
     "/dispatch": ("office/dispatch.html", "text/html; charset=utf-8"),
     "/dispatch.js": ("office/dispatch.js", "text/javascript; charset=utf-8"),
+    "/mission": ("office/mission.html", "text/html; charset=utf-8"),
+    "/mission.js": ("office/mission.js", "text/javascript; charset=utf-8"),
     "/logo.svg": ("assets/logo.svg", "image/svg+xml"),
 }
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")

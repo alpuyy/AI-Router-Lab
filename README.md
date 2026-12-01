@@ -127,3 +127,7 @@ Initial research scaffold, November 2026. Eight original benchmark applications 
 ## Dispatch resilience (V0.9)
 
 [Dispatch Control](docs/dispatch-control.md) adds persistent task attempt budgets, explicit recovery of prior receipts and local cooldown policy. First actual gateway attempt returned 503 (upstream 429 according to operator log), no draft. Actual model success and multi-agent orchestration remain pending.
+
+## Mission Control (V0.9.1)
+
+[Mission Control](docs/mission-control.md) joins existing local director plans, operator handoffs and dispatch receipts into a read-only mission view. Open `http://127.0.0.1:8765/mission`. Human-led coordination only; no automated model orchestration.

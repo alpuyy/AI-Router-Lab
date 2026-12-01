@@ -77,3 +77,6 @@ require("node:child_process").execFileSync("python3",[path.join(__dirname,"test_
 
 require("node:child_process").execFileSync("python3",[path.join(__dirname,"test_dispatch_ledger.py")],{stdio:"inherit"});
 require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/dispatch.js")],{stdio:"inherit"});
+
+require("./test_mission.cjs");
+require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/mission.js")],{stdio:"inherit"});
