@@ -116,8 +116,12 @@ class TestObserver(unittest.TestCase):
             with urllib.request.urlopen(base+"/api/events",timeout=3) as r:
                 self.assertEqual(json.load(r)["mode"],"sample")
                 self.assertEqual(r.headers["Cache-Control"],"no-store")
-            for path in ["/","/local.js","/office.css","/logo.svg","/director","/director.js","/quality","/quality.js","/meeting","/meeting.js","/runner","/runner.js","/dispatch","/dispatch.js","/mission","/mission.js"]:
+            for path in ["/","/operations","/hq.js","/hq.css","/local.js","/office.css","/logo.svg","/director","/director.js","/quality","/quality.js","/meeting","/meeting.js","/runner","/runner.js","/dispatch","/dispatch.js","/mission","/mission.js"]:
                 with urllib.request.urlopen(base+path,timeout=3) as r:self.assertEqual(r.status,200)
+            with urllib.request.urlopen(base+"/",timeout=3) as r:
+                self.assertIn(b"Intelligent Agent Office",r.read())
+            with urllib.request.urlopen(base+"/operations",timeout=3) as r:
+                self.assertIn(b"Read-only console event monitor",r.read())
             with urllib.request.urlopen(base+"/api/quality",timeout=3) as r:
                 self.assertEqual(json.load(r)["status"],"unavailable")
             with urllib.request.urlopen(base+"/api/runner",timeout=3) as r:

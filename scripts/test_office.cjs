@@ -80,3 +80,6 @@ require("node:child_process").execFileSync(process.execPath,["--check",path.join
 
 require("./test_mission.cjs");
 require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/mission.js")],{stdio:"inherit"});
+
+require("./test_hq.cjs");
+require("node:child_process").execFileSync(process.execPath,["--check",path.join(__dirname,"../office/hq.js")],{stdio:"inherit"});

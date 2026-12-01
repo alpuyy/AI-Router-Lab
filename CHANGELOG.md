@@ -1,5 +1,11 @@
 # Changelog
 
+## Agent Office Foundation 1.0 — 2026-12-01
+
+- Unified local headquarters with eight furnished clickable rooms, seven evidence avatars, director briefing, resource overview and separate task/console timelines.
+- No-dispatch launcher, read-only degraded startup and HTTP/DOM/projection tests. Preserve existing stores, department routes, research archives and Smart-coding V2.
+- Record operator-verified V0.9.1 display. V1.0 actual browser verification, successful model draft and autonomous orchestration remain pending.
+
 ## Unreleased — Agent Office v0.9.1 Mission Control
 
 - Join browser-local director plans and operator-recorded handoffs with dispatch ledger evidence in a read-only mission projection.

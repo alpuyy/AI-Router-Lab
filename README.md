@@ -131,3 +131,7 @@ Initial research scaffold, November 2026. Eight original benchmark applications 
 ## Mission Control (V0.9.1)
 
 [Mission Control](docs/mission-control.md) joins existing local director plans, operator handoffs and dispatch receipts into a read-only mission view. Open `http://127.0.0.1:8765/mission`. Human-led coordination only; no automated model orchestration.
+
+## Agent Office Foundation 1.0
+
+Start with `python3 scripts/start_office.py` and open `http://127.0.0.1:8765/`. Console monitor moved to `/operations`; other departments and browser data retained. [Release guide](docs/agent-office-v1.md). Human-led virtual office, no automatic dispatch or successful model collaboration claim.

@@ -110,7 +110,9 @@ Gate: accurate state transitions and no implied multi-agent autonomy before orch
 
 ## Phase 6 — Intelligent Virtual Office
 
-- [ ] Evaluate real-time local visualization and optional interactive 3D office
+- [x] V0.9.1 operator browser screenshot verified joined mission/ledger display
+- [x] V1.0 foundation: local headquarters, interactive rooms, agent evidence markers, resource overview, separate timelines and launcher
+- [ ] Verify V1.0 browser interaction and evaluate real-time visualization / optional 3D office
 - [ ] Meeting room, resource monitoring and gym/cooldown visualization
 - [ ] Scoped memory and knowledge management with access controls
 - [ ] Evaluate usability, reliability, cost and collaboration effectiveness

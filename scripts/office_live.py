@@ -29,7 +29,10 @@ ROUTES = {
     "smart-coding": ("gateway", "Smart-coding"),
 }
 FILES = {
-    "/": ("office/local.html", "text/html; charset=utf-8"),
+    "/": ("office/hq.html", "text/html; charset=utf-8"),
+    "/operations": ("office/local.html", "text/html; charset=utf-8"),
+    "/hq.js": ("office/hq.js", "text/javascript; charset=utf-8"),
+    "/hq.css": ("office/hq.css", "text/css; charset=utf-8"),
     "/office.css": ("office/office.css", "text/css; charset=utf-8"),
     "/local.js": ("office/local.js", "text/javascript; charset=utf-8"),
     "/director": ("office/director.html", "text/html; charset=utf-8"),
