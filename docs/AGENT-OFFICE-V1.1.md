@@ -32,6 +32,18 @@ Open:
 
 Press Ctrl+C to stop the launcher.
 
+Director plans and Meeting handoffs live in browser storage, which is scoped per origin (scheme + host + port). Data created at `http://127.0.0.1:8765/` does not appear at `http://localhost:8766/`; to keep seeing earlier plans, start with `--port 8765` and open `http://127.0.0.1:8765/`.
+
+### Console source options (observer-only)
+
+The launcher forwards the V1.1 source-connectivity options to the office server. They never dispatch to a provider.
+
+    --connect | --log FILE | --stream | --paste | --sample
+    --from-start   (needs --log or --connect)
+    --root DIR     (repeatable, needs --connect)
+
+`--connect`, `--paste` and `--stream` are interactive: the server inherits your terminal and the launcher waits up to 300 s for it to become ready. All other modes run detached from stdin and time out after 20 s.
+
 ## Optional Arguments
 
     --port 8767
@@ -40,16 +52,20 @@ Press Ctrl+C to stop the launcher.
 
 ## Validation Evidence
 
-Reported development validation:
+Operator-reported browser checkpoint (screenshot, 2026-12-01):
 
-- 52 Python unit tests passed.
-- 16 collector unit tests passed.
-- 12 telemetry API unit tests passed.
-- 47 dashboard checks passed.
-- HQ avatar and telemetry regression tests passed.
-- No ResourceWarning observed in final test run.
-- Local browser integration verified.
-- Launcher startup and shutdown observed.
+- Header `AGENT OFFICE / LIVE CONNECTIVITY 1.1`; Telemetry Command Center shown.
+- Connection Fresh; 20 collected records; 100 % recorded success rate (over those 20 records only).
+- 680,678 input, 12,899 output, 693,577 total tokens; cursor 719.
+- Dispatch ledger available; no automatic dispatch; Agent Inspector working.
+- `Console observer: disconnected` (independent of telemetry). The browser "To exit full screen" message is a browser overlay, not application output.
+
+Independent re-run on branch `feat/agent-office-v1.1` merged with `main` (2026-12-01, Linux, Python 3.13, Node 22; run with `PYTHONPATH=scripts` and `-W error::ResourceWarning`):
+
+- 65 Python unit tests passed: 3 dispatch ledger, 10 office live (includes source connectivity), 4 office runner, 5 provider worker, 4 quality gate, 19 collector (`router_sqlite`), 12 telemetry API, 8 launcher (`test_start_office`, new: option validation and forwarding, no dispatch flags). No ResourceWarning.
+- 6 Node suites passed (`test_dashboard`, `test_director`, `test_hq`, `test_meeting`, `test_mission`, `test_office`); DOM-double tests, not full browser E2E.
+- Launcher smoke test (`--sample --no-telemetry`): server ready, HQ header served, `/api/telemetry` returned `unavailable` as expected without a collector, a request with a foreign `Host` header was rejected with HTTP 403, SIGINT shut everything down cleanly.
+- Not exercised here: `router_bridge.cjs` (requires Windows `win32` and a real 9Router database).
 
 ## Security Boundaries
 
@@ -66,7 +82,8 @@ Reported development validation:
 - Fresh telemetry does not establish provider availability.
 - Usage history does not establish current execution.
 - Reported cost is not verified billing.
-- Initial collection covers a limited historical window.
+- Initial collection covers a limited historical window: the first bridge call without a cursor reads only the latest 20 usage rows, so token totals describe those records (cursor 719 is the newest row id), not total gateway usage.
+- Browser storage is per origin; moving between `localhost:8766` and `127.0.0.1:8765` hides earlier Director/Meeting data.
 - Upstream database replacement detection is partial.
 - Avatar signals represent observed usage metadata.
 - Bounded event history can omit activity during large bursts.
@@ -74,6 +91,7 @@ Reported development validation:
 - Console observer connectivity is independent of telemetry.
 - Autonomous multi-agent execution is not implemented.
 - The initial launcher lock conflict has not been fully diagnosed.
+- CI (`pages.yml`) runs only the dashboard test and the Pages build; the Python and office test suites are not run automatically.
 
 ## Roadmap
 

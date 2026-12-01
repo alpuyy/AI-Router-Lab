@@ -142,3 +142,5 @@
         transition: none;
     }
 }
+
+.hq-source-health{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;font-size:11px}.hq-source-health dt{color:var(--muted)}.hq-source-health dd{margin:0;text-align:right;overflow-wrap:anywhere}.hq-inspector code{overflow-wrap:anywhere}

@@ -10,6 +10,8 @@ assert.deepEqual(H.agentView("particle",dispatch,null).position,[82,91]);
 assert.equal(H.agentView("particle",{...dispatch,routes:[{...dispatch.routes[0],state:"cooldown",remaining_seconds:10}]},null).state,"COOLDOWN");
 assert.equal(H.resources(dispatch).used,1);
 assert.equal(H.resources(null).used,null);
+assert.equal(H.sourceView(null).state,"Unknown");
+assert.equal(H.sourceView({health:{state:"file_growth_observed",recognized_lines:2,last_read_age_seconds:0}}).state,"File growth observed");
 assert.equal(H.timeline(d.tasks,d.history,[],dispatch).length,2);
 assert.ok(H.timeline(d.tasks,d.history,[],dispatch).some(r=>r.title.includes("HTTP 503")));
 assert.equal(P.compose(d.tasks,[],dispatch).missions[0].state,"BUDGET_EXHAUSTED");

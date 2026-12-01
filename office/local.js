@@ -22,9 +22,9 @@ const val=(v,unit="")=>v===null||v===undefined?"Unknown":String(v)+unit;
 function render(){
  if(!snapshot)return;
  const {latest,counts,events,mode,source_status,last_read}=snapshot;
- $("mode").textContent=mode==="sample"?"SIMULATED EXAMPLE":mode==="file"?"LOCAL FILE MONITOR":mode==="imported"?"IMPORTED SNAPSHOT · NOT LIVE":"DISCONNECTED";
- $("source").textContent=(connected?"":"Connection lost · last snapshot only · ")+(paused?"Display paused · ":"")+source_status;
- $("read-time").textContent="Last successful file read: "+(last_read||"Not available");
+ $("mode").textContent=mode==="sample"?"SIMULATED EXAMPLE":mode==="file"?"LOCAL FILE MONITOR":mode==="imported"?"IMPORTED SNAPSHOT · NOT LIVE":mode==="stream"?"OPERATOR STDIN STREAM":"DISCONNECTED";
+ $("source").textContent=(connected?"":"Connection lost · last snapshot only · ")+(paused?"Display paused · ":"")+source_status+(snapshot.health?" · "+snapshot.health.state.replaceAll("_"," ").toUpperCase():"");
+ $("read-time").textContent="Last successful source read: "+(last_read||"Not available");
  for(const [id,a] of actors){
   const event=latest[id],kind=event?.event_type;
   const tone=tones[kind]||"idle";

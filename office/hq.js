@@ -25,7 +25,14 @@ function resources(dispatch){
  if(dispatch?.status!=="available")return {used:null,budget:null,cooldowns:null};
  return {used:Number.isInteger(dispatch.total_attempts)?dispatch.total_attempts:null,budget:Number.isInteger(dispatch.total_budget)?dispatch.total_budget:null,cooldowns:dispatch.routes.filter(r=>r.state==="cooldown").length};
 }
-const api={AGENTS,agentView,timeline,resources};if(typeof module==="object"&&module.exports){module.exports=api;return;}
+function sourceView(events){
+ const h=events?.health;
+ if(!h)return {state:"Unknown",detail:"No source health available",read:"Unknown",ingest:"Unknown",growth:"Unknown",lines:"Unknown"};
+ const names={file_unavailable:"File unavailable",poll_stale:"Poll stale",file_growth_observed:"File growth observed",file_readable:"File readable",stream_open:"Stream open",stream_ended:"Stream ended",simulated:"Synthetic sample",static_snapshot:"Static snapshot",not_connected:"Not connected"};
+ const age=n=>Number.isInteger(n)&&n>=0?n+" s ago":"Unknown";
+ return {state:names[h.state]||"Unknown",detail:events.source_status,read:age(h.last_read_age_seconds),ingest:age(h.last_event_ingest_age_seconds),growth:age(h.last_growth_age_seconds),lines:String(h.recognized_lines??"Unknown")};
+}
+const api={AGENTS,agentView,timeline,resources,sourceView};if(typeof module==="object"&&module.exports){module.exports=api;return;}
 const D=root.DirectorData,M=root.MeetingData,P=root.MissionData,$=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;};
 let selected="particle",tab="tasks",paused=false,busy=false,dispatch=null,quality=null,events=null,telemetry=null,store=null;
@@ -311,7 +318,9 @@ function renderTelemetry(){
 function render(){
  const connected=!!(dispatch||quality||events);$("hq-connection").textContent=connected?(paused?"Display paused":"Local response received"):"Local API unavailable";$("hq-dot").className="dot "+(connected?"ok":"warn");
  $("hq-notice").textContent=(paused?"Display paused · last snapshot only. ":"")+(dispatch?.status==="available"?"Local dispatch ledger available. ":"Dispatch evidence unavailable. ")+"No automatic dispatch. Provider availability and billing are not verified.";
- $("hq-source").textContent=events?events.mode+" · "+events.source_status:"Console observer unavailable.";$("room-server").textContent=events?events.mode:"Source unavailable";
+ const source=sourceView(events);$("hq-source").textContent=source.state+" · "+source.detail;$("room-server").textContent=source.state;
+ const health=$("hq-source-health");health.replaceChildren();
+ for(const [key,value] of [["Last source read",source.read],["Last event ingested",source.ingest],["Last file growth / input",source.growth],["Recognized lines",source.lines]])health.append(el("dt",key),el("dd",value));
  const q=quality?.status==="evaluated"?quality.decision+" · historical only":"Not evaluated";$("hq-quality").textContent="Historical QA: "+q;$("room-qa").textContent=q;
  renderAgents();renderResources();renderTelemetry();
  try{if(!paused)store=read();if(!store)throw Error("No browser snapshot");const view=P.compose(store.d.tasks,store.m.workflows,dispatch);

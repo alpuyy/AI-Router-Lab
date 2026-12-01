@@ -51,3 +51,11 @@ Automated tests: python3 scripts/test_office_live.py. They exercise synthetic pa
 ## V1.0 navigation
 
 The root URL now opens headquarters; original console monitor is at `/operations`. Existing observer flags and evidence semantics remain. `python3 scripts/start_office.py` launches headquarters without dispatch.
+
+## V1.1 source connectivity
+
+Start with `python3 scripts/start_office.py --connect` to discover compatible files, then select a listed number. Discovery is bounded and may find none; choose P to import a static snapshot, Q to exit. No request or 9Router configuration change. For a known regular source use `python3 scripts/start_office.py --log "/actual/path.log" --from-start`. Without --from-start the initial file backlog is skipped. A readable file alone is not live activity; recent observed file growth is distinguished from initial backlog. File absence is retried locally. File replacement/truncation is best effort, not lossless. Only regular files, no symlinks or special input files.
+
+For an operator-selected external console text producer, pipe its stdout into `python3 scripts/start_office.py --stream`. This is a generic adapter; no assumption of a specific 9Router CLI or producer command. It parses complete bounded lines, does not persist raw logs, and marks EOF as ended. Restart to reconnect. Stream evidence is operator-streamed, not authenticated provider traces. A static copy piped in is not a continuous source. Never pipe credential dumps or start model requests for monitoring.
+
+Headquarters displays last successful source read age, last event ingestion age, recent source growth/input age, recognized line count and source state. These are observer times, not provider event times. File-growth state expires after 30 seconds; quiet files are not necessarily offline. No active health probes, no source path or raw text served. Source polling/streaming uses no API key. Existing ledger and explicit dispatch policy unchanged. V1.0 rendered in operator browser on 1 December 2026, with 3 plans, 1/1 gateway slots and actual receipt timeline; console source was disconnected. V1.1 continuous installed 9Router connection is pending operator verification. Automated file/stream tests use fixtures, not live model calls.
