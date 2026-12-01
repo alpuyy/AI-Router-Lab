@@ -20,3 +20,7 @@ Run artifacts are written to a fresh private run directory outside repo. draft.t
 This worker does not run Codex/OpenCode or execute generated code. No arbitrary command execution, browser mutation endpoint, paid fallback from client, or automatic model selection. Smart-coding V2 unchanged. Future multi-agent orchestration needs isolation, actual route and billing safeguards, task-specific tests and authorization. Public Pages unchanged.
 
 Tests: python3 scripts/test_provider_worker.py (mocked transport, not a live gateway test).
+
+## V0.9 dispatch guard
+
+See [Dispatch Control](dispatch-control.md). A local persistent reservation now consumes an attempt before dispatch. Import prior V0.8 receipts explicitly before attempting the same task. No automatic retries or budget resets.

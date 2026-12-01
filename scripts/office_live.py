@@ -40,6 +40,8 @@ FILES = {
     "/meeting.js": ("office/meeting.js", "text/javascript; charset=utf-8"),
     "/runner": ("office/runner.html", "text/html; charset=utf-8"),
     "/runner.js": ("office/runner.js", "text/javascript; charset=utf-8"),
+    "/dispatch": ("office/dispatch.html", "text/html; charset=utf-8"),
+    "/dispatch.js": ("office/dispatch.js", "text/javascript; charset=utf-8"),
     "/logo.svg": ("assets/logo.svg", "image/svg+xml"),
 }
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
@@ -202,7 +204,7 @@ class FileFollower:
         except OSError:
             self.observer.status("Log file unavailable · check selected path or permissions")
 
-def make_handler(observer,quality_report=None,runner_report=None):
+def make_handler(observer,quality_report=None,runner_report=None,ledger=None):
     receipt=runner_report or {"status":"unavailable","message":"Start with --runner-demo or --run-plan to prepare a local package."}
     report=quality_report or {"status":"unavailable","message":"Start the local observer with --quality to evaluate the pinned archive pair."}
     class Handler(BaseHTTPRequestHandler):
@@ -223,6 +225,13 @@ def make_handler(observer,quality_report=None,runner_report=None):
                 mime="application/json; charset=utf-8"
             elif path=="/api/runner":
                 body=json.dumps(receipt,ensure_ascii=False).encode()
+                mime="application/json; charset=utf-8"
+            elif path=="/api/dispatch":
+                try:
+                    data=ledger.snapshot() if ledger else {"status":"unavailable","message":"Local ledger unavailable"}
+                except Exception:
+                    data={"status":"unavailable","message":"Local ledger could not be read"}
+                body=json.dumps(data,ensure_ascii=False).encode()
                 mime="application/json; charset=utf-8"
             elif path in FILES:
                 name,mime=FILES[path]
@@ -386,7 +395,23 @@ def main():
     runner.add_argument("--run-plan",type=Path,help="Prepare an exported approved plan offline after terminal confirmation")
     runner.add_argument("--provider-plan",type=Path,help="Send one authorized text-draft request to an eligible local gateway route")
     parser.add_argument("--gateway",help="Explicit local 9Router HTTP IPv4 URL on port 20128; required with --provider-plan")
+    parser.add_argument("--recover-run",help="Import an existing local provider receipt without making a request")
+    parser.add_argument("--observed-cooldown",type=int,help="Operator-reported upstream cooldown seconds for --recover-run")
     args=parser.parse_args()
+    if args.observed_cooldown is not None and not args.recover_run:
+        parser.error("--observed-cooldown requires --recover-run")
+    if args.recover_run and (args.provider_plan or args.run_plan or args.runner_demo):
+        parser.error("Recover prior receipt separately from execution")
+    import sqlite3
+    from dispatch_ledger import Ledger
+    try:
+        ledger=Ledger()
+        if args.recover_run:
+            imported=ledger.recover(args.recover_run,args.observed_cooldown)
+            print("Prior receipt imported." if imported else "Prior receipt already recorded.",flush=True)
+    except (OSError,ValueError,TypeError,KeyError,sqlite3.Error):
+        print("Local dispatch ledger unavailable or invalid receipt. No provider call.",file=sys.stderr)
+        return
     if bool(args.gateway)!=bool(args.provider_plan):
         parser.error("--gateway and --provider-plan must be used together")
     if args.root and not args.discover:
@@ -461,14 +486,20 @@ def main():
                 print("Cancelled; no gateway request.")
                 return
             key=os.environ.get("ROUTER_API_KEY") or getpass.getpass("Local 9Router gateway key (hidden): ")
+            try:
+                reservation=ledger.reserve(job)
+            except (ValueError,sqlite3.Error) as exc:
+                print("Dispatch refused: "+str(exc),file=sys.stderr)
+                return
             runner_report,folder=provider_run(job,args.gateway,key)
+            ledger.finish(reservation,runner_report)
             del key
             print("Local package: "+str(folder),flush=True)
             print("Runner: "+runner_report.get("decision","UNAVAILABLE"),flush=True)
-        except (OSError,ValueError,TypeError,EOFError,KeyboardInterrupt):
+        except (OSError,ValueError,TypeError,EOFError,KeyboardInterrupt,sqlite3.Error):
             print("Provider run stopped. If an attempt began, upstream usage may have occurred. Check gateway locally; no automatic retry.",file=sys.stderr)
             return
-    server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(observer,quality_report,runner_report))
+    server=ThreadingHTTPServer(("127.0.0.1",args.port),make_handler(observer,quality_report,runner_report,ledger))
     print(f"Agent Office local monitor: http://127.0.0.1:{server.server_port}/",flush=True)
     print("Read-only browser observer. Ctrl+C to stop. No browser-triggered provider calls.",flush=True)
     try:

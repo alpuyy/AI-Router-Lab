@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Agent Office v0.9 dispatch resilience
+
+- Record sanitized operator-reported first live attempt: gateway 503, upstream shared-capacity 429, no draft.
+- Persist per-task attempt reservations, conservative cooldowns and explicit idempotent prior receipt recovery. Expose read-only registry; no automatic retry or upstream billing guarantee.
+- Add offline ledger tests. Actual multi-agent orchestration and successful live draft remain pending.
+
 ## Unreleased — Agent Office v0.8 single-gateway draft worker
 
 - Add CLI-authorized, single-attempt request for Particle-1 or Flint :free routes to a specified local gateway. No client retries, redirects, tools or fallback; upstream billing and routing unverified.

@@ -123,3 +123,7 @@ python3 scripts/summarize_tokens.py
 ## Status
 
 Initial research scaffold, November 2026. Eight original benchmark applications (14 source files) are archived in [benchmarks/](benchmarks/) with a SHA-256 manifest. BP-03, OR-01, OR-02 and NV-01 add four applications (twelve source files) and eleven evidence screenshots with separate manifests: 12 archived applications, 26 source files, and 19 generation-related evidence screenshots. NV-02 and NV-03 add two separate remediation versions (six source files, six screenshots): 12 generation applications, two remediation versions, 32 source files and 25 evidence screenshots overall. A static research dashboard is implemented and the operator reports successful GitHub Pages access. Independent HTTPS and full online interaction checks remain pending. Experimental observations are operator-reported; repeated controlled trials remain pending. No software license has been selected yet.
+
+## Dispatch resilience (V0.9)
+
+[Dispatch Control](docs/dispatch-control.md) adds persistent task attempt budgets, explicit recovery of prior receipts and local cooldown policy. First actual gateway attempt returned 503 (upstream 429 according to operator log), no draft. Actual model success and multi-agent orchestration remain pending.
