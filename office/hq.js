@@ -59,7 +59,7 @@ function render(){
  const connected=!!(dispatch||quality||events);$("hq-connection").textContent=connected?(paused?"Display paused":"Local response received"):"Local API unavailable";$("hq-dot").className="dot "+(connected?"ok":"warn");
  $("hq-notice").textContent=(paused?"Display paused · last snapshot only. ":"")+(dispatch?.status==="available"?"Local dispatch ledger available. ":"Dispatch evidence unavailable. ")+"No automatic dispatch. Provider availability and billing are not verified.";
  $("hq-source").textContent=events?events.mode+" · "+events.source_status:"Console observer unavailable.";$("room-server").textContent=events?events.mode:"Source unavailable";
- const q=quality?.status==="evaluated"?quality.decision+" · historical only":"Not evaluated";$("hq-quality").textContent="Historical QA: "+q;$("room-quality").textContent=q;
+ const q=quality?.status==="evaluated"?quality.decision+" · historical only":"Not evaluated";$("hq-quality").textContent="Historical QA: "+q;$("room-qa").textContent=q;
  renderAgents();renderResources();
  try{if(!paused)store=read();if(!store)throw Error("No browser snapshot");const view=P.compose(store.d.tasks,store.m.workflows,dispatch);
   $("hq-total").textContent=val(view.counts.total);$("hq-approved").textContent=view.counts.approved+" approved";$("hq-held").textContent=val(view.counts.blocked);$("hq-review").textContent=val(view.counts.review);$("room-director").textContent=view.counts.approved+" approved / "+view.counts.total+" plans";$("room-meeting").textContent=store.m.workflows.length+" recorded workflow(s)";$("room-mission").textContent=view.counts.blocked+" held · "+view.counts.review+" review";
