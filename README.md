@@ -135,3 +135,7 @@ Initial research scaffold, November 2026. Eight original benchmark applications 
 ## Agent Office Foundation 1.0
 
 Start with `python3 scripts/start_office.py` and open `http://127.0.0.1:8765/`. Console monitor moved to `/operations`; other departments and browser data retained. [Release guide](docs/agent-office-v1.md). Human-led virtual office, no automatic dispatch or successful model collaboration claim.
+
+## Agent Office V1.1 — source connectivity
+
+Connect an existing console source with `python3 scripts/start_office.py --connect`. The source selector never sends a provider request; file-readable, observed file growth, stream EOF and imported snapshot are distinct. See [source setup](docs/local-observability.md#v11-source-connectivity). Installed 9Router continuous logging still requires operator verification.

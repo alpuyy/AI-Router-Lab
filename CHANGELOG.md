@@ -1,5 +1,11 @@
 # Changelog
 
+## Agent Office 1.1 — source connectivity
+
+- Add observer-only launcher options, source health with separate ingestion timestamps, file growth/read status, and operator-selected stdin streaming. Reject linked/special files in file follower; retry reads on missing sources.
+- Show source health in headquarters and distinguish static imports, synthetic preview and ended streams from ongoing sources. No provider health claims.
+- Record operator V1.0 browser display checkpoint; continuous installed gateway source pending.
+
 ## Agent Office Foundation 1.0 — 2026-12-01
 
 - Unified local headquarters with eight furnished clickable rooms, seven evidence avatars, director briefing, resource overview and separate task/console timelines.

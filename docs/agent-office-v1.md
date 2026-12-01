@@ -14,3 +14,5 @@ Run `python3 scripts/start_office.py` from the repository and open http://127.0.
 ## Verification boundary
 
 On 1 December 2026, the operator demonstrated V0.9.1 browser rendering: 3 plans, 2 cancelled, 1 approved, one held mission with 1/1 gateway attempts, HOLD, Particle-1 review required, Flint unknown, historical REJECT, no unlinked receipts. Private state parent mode was corrected to 0700; import succeeded. This is a screenshot checkpoint, not full browser E2E. V1.0 adds automated projection, DOM-double and HTTP tests; actual browser verification pending. Prior research archives and Smart-coding V2 unchanged. No paid dependency or model call required to open the office. Foundation release, not autonomous-agent certification.
+
+Operator V1.0 screenshot received 1 December 2026: headquarters, eight rooms, seven avatars, three plans, held mission, 1/1 budget, timeline and historical QA rendered. Console disconnected; full interaction coverage not independently established. For V1.1 source setup see local-observability.md.
