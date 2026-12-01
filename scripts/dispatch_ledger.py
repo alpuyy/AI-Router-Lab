@@ -1,6 +1,7 @@
 """Local persistent dispatch budget, route cooldown and deferred-work registry.
 No network calls. A reservation counts against budget even if a process crashes.
 """
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -34,7 +35,7 @@ class Ledger:
         os.close(fd)
         if os.name=="posix" and (self.path.stat().st_uid!=os.getuid() or self.path.stat().st_mode&0o077):
             raise ValueError("Ledger file must be private (0600)")
-        with self.connect() as db:
+        with closing(self.connect()) as db, db:
             db.executescript("""
             CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, budget INTEGER NOT NULL, route TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS attempts(id TEXT PRIMARY KEY, task TEXT NOT NULL, route TEXT NOT NULL, started REAL NOT NULL, finished REAL, outcome TEXT NOT NULL, http INTEGER, run_id TEXT UNIQUE, evidence TEXT NOT NULL);
@@ -55,7 +56,7 @@ class Ledger:
     def reserve(self,job,clock=None):
         t,route,fingerprint=self.identity(job)
         clock=time.time() if clock is None else clock
-        with self.connect() as db:
+        with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             self._job(db,t,route,fingerprint)
             used=db.execute("SELECT count(*) FROM attempts WHERE task=?",(t["id"],)).fetchone()[0]
@@ -99,7 +100,7 @@ class Ledger:
         until=finished+(DEFAULT_COOLDOWN if seconds is None else seconds)
         db.execute("INSERT INTO cooldown VALUES(?,?,?) ON CONFLICT(route) DO UPDATE SET until=excluded.until,reason=excluded.reason WHERE excluded.until>cooldown.until",(route,until,reason))
     def finish(self,attempt,report):
-        with self.connect() as db:
+        with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             old=db.execute("SELECT route,outcome FROM attempts WHERE id=?",(attempt,)).fetchone()
             if not old or old[1]!="reserved":
@@ -132,7 +133,7 @@ class Ledger:
         intent=json.loads(read("request-intent.json"))
         if intent.get("route")!=route or intent.get("max_gateway_attempts")!=1:
             raise ValueError("Request intent mismatch")
-        with self.connect() as db:
+        with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             self._job(db,t,route,fingerprint)
             old=db.execute("SELECT task,route FROM attempts WHERE run_id=?",(rid,)).fetchone()
@@ -147,7 +148,7 @@ class Ledger:
         return True
     def snapshot(self,clock=None):
         clock=time.time() if clock is None else clock
-        with self.connect() as db:
+        with closing(self.connect()) as db, db:
             db.execute("BEGIN")
             routes=[]
             for candidate,route in ROUTES.items():
