@@ -4,11 +4,11 @@ const AGENTS=[["particle","Particle-1","#b5a1ff",43,25],["flint","Flint","#f9c76
 const EVENTS={request_started:"Start observed",request_succeeded:"Completion observed",request_failed:"Error observed",rate_limited:"Rate limit observed",fallback_notice:"Fallback notice"};
 function agentView(id,dispatch,events){
  const a=AGENTS.find(x=>x[0]===id);if(!a)throw Error("Unknown agent");
- const route=dispatch?.status==="available"?dispatch.routes.find(r=>r.candidate===id):null;
+ const route=dispatch?.status==="available"?dispatch.routes.find(r=>r.candidate===id&&r.state!=="unknown"):null;
  const e=events?.latest?.[id];
  let state="No policy or console evidence",position=[a[3],a[4]],note="No current availability claim.";
  if(e){state=(EVENTS[e.event_type]||"Console event")+(e.status_code?" · HTTP "+e.status_code:"");note="Console "+events.mode+" · "+e.evidence_kind+" · "+e.correlation+". Not current activity.";}
- if(route){state=route.state.replaceAll("_"," ").toUpperCase();note="Local dispatch policy. Last HTTP: "+(route.last_http??"Unknown")+". Upstream availability unverified.";
+ if(route&&route.state!=="unknown"){state=route.state.replaceAll("_"," ").toUpperCase();note="Local dispatch policy. Last HTTP: "+(route.last_http??"Unknown")+". Upstream availability unverified.";
   if(route.state==="cooldown"){position=id==="particle"?[12,91]:[23,91];note+=" Cooldown "+route.remaining_seconds+" s.";}
   else if(route.state==="unresolved"||route.state==="review_required")position=id==="particle"?[82,91]:[92,91];}
  return {id,name:a[1],color:a[2],state,position,note,console:e?((EVENTS[e.event_type]||"Event")+" · "+(events.mode||"unknown")):"No observation"};
@@ -84,7 +84,7 @@ function projectedAgent(id){
  const a=agentView(id,dispatch,events);
 
  const policy=dispatch?.status==="available"
-   ?dispatch.routes.find(r=>r.candidate===id):null;
+   ?dispatch.routes.find(r=>r.candidate===id&&r.state!=="unknown"):null;
 
  const station=telemetry?.status==="available"
    ?(telemetry.stations||[]).find(s=>s.station===id)

@@ -58,6 +58,28 @@ const telemetryFixture={
 let telemetryResponse=telemetryFixture;
 let tick=null;
 
+
+let clockOffset=0;
+
+class TestClock extends Date {
+  constructor(...args){
+    super(...(args.length
+      ?args:[Date.now()+clockOffset]));
+  }
+
+  static now(){
+    return Date.now()+clockOffset;
+  }
+}
+
+dispatch.routes.push({
+  candidate:"nemotron",
+  route:"synthetic-test-route",
+  state:"unknown",
+  remaining_seconds:0,
+  last_http:null
+});
+
 const responses={
   "/api/dispatch":dispatch,
   "/api/quality":{
@@ -73,6 +95,7 @@ const responses={
 };
 
 const ctx={
+  Date:TestClock,
   document:{
     getElementById:id=>nodes[id]||null,
     createElement:()=>new Node()
@@ -335,6 +358,37 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
   console.log("PASS: Avatar completion projection");
 
+  // Repeated polling must not extend a completion signal.
+  clockOffset=3000;
+  tick();
+  await settle();
+
+  assert.equal(
+    avatar.attrs["data-activity"],
+    "success"
+  );
+
+  clockOffset=7000;
+  tick();
+  await settle();
+
+  assert.equal(
+    avatar.attrs["data-activity"],
+    "none"
+  );
+
+  assert.ok(
+    avatar.attrs["aria-label"].includes(
+      "Historical usage observed"
+    )
+  );
+
+  clockOffset=0;
+
+  console.log("PASS: Avatar completion signal expires");
+  console.log("PASS: Unknown policy preserves telemetry");
+
+
   // New synthetic error event.
   const failure={
     ...completion,
@@ -357,6 +411,20 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
   assert.equal(avatar.style["--y"],"52%");
 
   console.log("PASS: Avatar error projection");
+
+  clockOffset=11000;
+  tick();
+  await settle();
+
+  assert.equal(
+    avatar.attrs["data-activity"],
+    "none"
+  );
+
+  clockOffset=0;
+
+  console.log("PASS: Avatar error signal expires");
+
 
   // Rate limit is an observation, not policy cooldown.
   const limited={

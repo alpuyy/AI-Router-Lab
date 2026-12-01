@@ -181,5 +181,69 @@ class TestRouterSQLite(unittest.TestCase):
             )
 
 
+
+    def test_concurrent_sync_blocked(self):
+        import fcntl
+
+        lock_path = self.state / "telemetry-sync.lock"
+        lock_path.touch(mode=0o600)
+
+        with lock_path.open("r+") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+
+            with closing(R.open_store()) as db:
+                with patch.object(R, "fetch") as fetch:
+                    with self.assertRaisesRegex(
+                        RuntimeError,
+                        "already running"
+                    ):
+                        R.sync(db)
+
+                    fetch.assert_not_called()
+
+    def test_lock_released_after_failure(self):
+        with closing(R.open_store()) as db:
+            with patch.object(
+                R, "fetch",
+                side_effect=RuntimeError("Bridge failed")
+            ):
+                with self.assertRaises(RuntimeError):
+                    R.sync(db)
+
+            with patch.object(
+                R, "fetch",
+                return_value=[event()]
+            ):
+                self.assertEqual(R.sync(db), 1)
+
+    def test_insecure_sync_lock_rejected(self):
+        import os
+
+        lock_path = self.state / "telemetry-sync.lock"
+        lock_path.touch(mode=0o600)
+        os.chmod(lock_path, 0o644)
+
+        with closing(R.open_store()) as db:
+            with patch.object(R, "fetch") as fetch:
+                with self.assertRaises(PermissionError):
+                    R.sync(db)
+
+                fetch.assert_not_called()
+
+    def test_linked_sync_lock_rejected(self):
+        original = self.state / "original.lock"
+        original.touch(mode=0o600)
+
+        lock_path = self.state / "telemetry-sync.lock"
+        lock_path.symlink_to(original)
+
+        with closing(R.open_store()) as db:
+            with patch.object(R, "fetch") as fetch:
+                with self.assertRaises(OSError):
+                    R.sync(db)
+
+                fetch.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
