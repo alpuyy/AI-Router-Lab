@@ -28,16 +28,38 @@ function resources(dispatch){
 const api={AGENTS,agentView,timeline,resources};if(typeof module==="object"&&module.exports){module.exports=api;return;}
 const D=root.DirectorData,M=root.MeetingData,P=root.MissionData,$=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;};
-let selected="particle",tab="tasks",paused=false,busy=false,dispatch=null,quality=null,events=null,store=null;
+let selected="particle",tab="tasks",paused=false,busy=false,dispatch=null,quality=null,events=null,telemetry=null,store=null;
 const actorNodes=new Map(),rosterNodes=new Map();
 for(const [id,name,color] of AGENTS){
  const actor=el("button",undefined,"hq-actor");actor.type="button";actor.style.setProperty("--agent",color);actor.append(el("span",undefined,"hq-sprite"),el("span",name,"hq-actor-name"));actor.addEventListener("click",()=>{selected=id;renderAgents();});$("hq-actors").append(actor);actorNodes.set(id,actor);
  const button=el("button",name);button.type="button";button.addEventListener("click",()=>{selected=id;renderAgents();});$("hq-agent-roster").append(button);rosterNodes.set(id,button);
 }
 function read(){const d=localStorage.getItem(D.KEY),m=localStorage.getItem(M.KEY);return {d:D.validate(d===null?D.empty():JSON.parse(d)),m:M.validate(m===null?M.empty():JSON.parse(m))};}
+function telemetryNote(id){
+ if(telemetry?.status!=="available"){
+   return "Usage telemetry unavailable.";
+ }
+
+ const station=(telemetry.stations||[])
+   .find(s=>s.station===id);
+
+ if(!station){
+   return "No collected usage records for this station.";
+ }
+
+ const time=station.last_activity
+   ?new Date(station.last_activity).toLocaleString()
+   :"Unknown";
+
+ return station.records+
+   " collected records | Last activity: "+
+   time+
+   " | Current execution unverified";
+}
+
 function renderAgents(){
  for(const [id] of AGENTS){const a=agentView(id,dispatch,events),actor=actorNodes.get(id),button=rosterNodes.get(id);actor.style.setProperty("--x",a.position[0]+"%");actor.style.setProperty("--y",a.position[1]+"%");actor.setAttribute("aria-label",a.name+": "+a.state);actor.setAttribute("aria-pressed",String(selected===id));button.setAttribute("aria-pressed",String(selected===id));}
- const a=agentView(selected,dispatch,events);$("hq-agent-detail").replaceChildren(el("h3",a.name),el("p",a.state,"hq-tone"),el("p",a.note,"map-note"),el("p","Console evidence: "+a.console,"map-note"));
+ const a=agentView(selected,dispatch,events);$("hq-agent-detail").replaceChildren(el("h3",a.name),el("p",a.state,"hq-tone"),el("p",a.note,"map-note"),el("p","Console evidence: "+a.console,"map-note"),el("p",telemetryNote(selected),"map-note"));
 }
 const val=v=>v===null||v===undefined?"—":String(v);
 function renderResources(){
@@ -53,14 +75,71 @@ function renderTimeline(){
   for(const r of timeline(store?.d.tasks||[],store?.d.history||[],store?.m.workflows||[],dispatch)){const li=el("li"),body=el("div"),t=el("time",new Date(r.at).toLocaleString());t.dateTime=r.at;body.append(el("strong",r.title),t,el("span",r.source,"map-note"));li.append(el("span",undefined,"dot"),body);target.append(li);}
  }else{$("hq-timeline-note").textContent="Console events in observer order. Time-of-day strings lack reliable task date correlation. Counts are recognized lines, not unique requests.";
   for(const e of [...(events?.events||[])].reverse().slice(0,40)){const li=el("li"),body=el("div");body.append(el("strong",e.route+" · "+(EVENTS[e.event_type]||"Event")+(e.status_code?" · HTTP "+e.status_code:"")),el("span",e.clock+" · "+e.evidence_kind+" · "+e.correlation,"map-note"));li.append(el("span",undefined,"dot"),body);target.append(li);}}
- if(!target.children.length)target.append(el("li","No records available for this source."));
+ if(tab==="console" && telemetry?.status==="available"){
+   for(const e of (telemetry.events||[]).slice(0,20)){
+     const li=el("li"),body=el("div");
+
+     body.append(
+       el("strong",
+         e.model+" | "+e.status+" | #"+e.id),
+       el("span",
+         e.timestamp_utc
+           ?new Date(e.timestamp_utc).toLocaleString()
+           :"Timestamp unknown",
+         "map-note"),
+       el("span",
+         "Input: "+val(e.input_tokens)+
+         " | Output: "+val(e.output_tokens),
+         "map-note"),
+       el("span",
+         "Observed usage record | Not live execution",
+         "map-note")
+     );
+
+     li.append(el("span",undefined,"dot"),body);
+     target.append(li);
+   }
+ }
+
+ if(!target.children.length)
+   target.append(el("li","No records available for this source."));
 }
+function renderTelemetry(){
+ const target=$("hq-source");
+ if(!target)return;
+
+ if(telemetry?.status!=="available"){
+   target.textContent+=" | Usage telemetry unavailable";
+   return;
+ }
+
+ const s=telemetry.stats||{};
+ const fmt=v=>typeof v==="number"
+   ?v.toLocaleString()
+   :"Unknown";
+
+ target.textContent+=" | Telemetry: "+
+   telemetry.connection+
+   " | Records: "+fmt(s.records)+
+   " | Input: "+fmt(s.input_tokens)+
+   " | Output: "+fmt(s.output_tokens)+
+   " | Reported cost: "+fmt(s.reported_cost);
+
+ const server=$("room-server");
+
+ if(server){
+   server.textContent="Telemetry: "+
+     telemetry.connection+
+     " | "+fmt(s.records)+" records";
+ }
+}
+
 function render(){
  const connected=!!(dispatch||quality||events);$("hq-connection").textContent=connected?(paused?"Display paused":"Local response received"):"Local API unavailable";$("hq-dot").className="dot "+(connected?"ok":"warn");
  $("hq-notice").textContent=(paused?"Display paused · last snapshot only. ":"")+(dispatch?.status==="available"?"Local dispatch ledger available. ":"Dispatch evidence unavailable. ")+"No automatic dispatch. Provider availability and billing are not verified.";
  $("hq-source").textContent=events?events.mode+" · "+events.source_status:"Console observer unavailable.";$("room-server").textContent=events?events.mode:"Source unavailable";
  const q=quality?.status==="evaluated"?quality.decision+" · historical only":"Not evaluated";$("hq-quality").textContent="Historical QA: "+q;$("room-qa").textContent=q;
- renderAgents();renderResources();
+ renderAgents();renderResources();renderTelemetry();
  try{if(!paused)store=read();if(!store)throw Error("No browser snapshot");const view=P.compose(store.d.tasks,store.m.workflows,dispatch);
   $("hq-total").textContent=val(view.counts.total);$("hq-approved").textContent=view.counts.approved+" approved";$("hq-held").textContent=val(view.counts.blocked);$("hq-review").textContent=val(view.counts.review);$("room-director").textContent=view.counts.approved+" approved / "+view.counts.total+" plans";$("room-meeting").textContent=store.m.workflows.length+" recorded workflow(s)";$("room-mission").textContent=view.counts.blocked+" held · "+view.counts.review+" review";
   const target=$("hq-missions");target.replaceChildren();const filter=$("hq-filter").value;
@@ -71,7 +150,7 @@ function render(){
  renderTimeline();
 }
 async function get(path){try{const r=await fetch(path,{cache:"no-store"});return r.ok?await r.json():null;}catch{return null;}}
-async function refresh(){if(paused||busy)return;busy=true;try{const snapshot=await Promise.all([get("/api/dispatch"),get("/api/quality"),get("/api/events")]);if(!paused){[dispatch,quality,events]=snapshot;render();}}finally{busy=false;}}
+async function refresh(){if(paused||busy)return;busy=true;try{const snapshot=await Promise.all([get("/api/dispatch"),get("/api/quality"),get("/api/events"),get("/api/telemetry")]);if(!paused){[dispatch,quality,events,telemetry]=snapshot;render();}}finally{busy=false;}}
 $("hq-filter").addEventListener("change",render);
 $("hq-pause").addEventListener("click",()=>{paused=!paused;$("hq-pause").textContent=paused?"Resume updates":"Pause updates";render();if(!paused)refresh();});
 for(const [id,value] of [["hq-tasks-tab","tasks"],["hq-console-tab","console"]])$(id).addEventListener("click",()=>{tab=value;$("hq-tasks-tab").setAttribute("aria-pressed",String(tab==="tasks"));$("hq-console-tab").setAttribute("aria-pressed",String(tab==="console"));renderTimeline();});

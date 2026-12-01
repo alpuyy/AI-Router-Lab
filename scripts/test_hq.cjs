@@ -22,14 +22,287 @@ for(const m of js.matchAll(/\$\("([^"]+)"\)/g))assert.ok(nodes[m[1]],m[1]);
 for(const url of ["/director","/meeting","/mission","/quality","/dispatch","/runner","/operations"])assert.ok(html.includes('href="'+url+'"'));
 assert.ok(!/localStorage\.setItem|\.innerHTML\s*=|method\s*:\s*["']POST/.test(js));
 const calls=[],store={[D.KEY]:JSON.stringify(d),[M.KEY]:JSON.stringify(M.empty())};
-const ctx={document:{getElementById:id=>nodes[id]||null,createElement:()=>new Node()},localStorage:{getItem:k=>store[k]??null},fetch:async url=>{calls.push(url);return {ok:true,json:async()=>url==="/api/dispatch"?dispatch:url==="/api/quality"?{status:"evaluated",decision:"REJECT"}:{mode:"disconnected",source_status:"No log",events:[],latest:{}}}},setInterval:()=>1,addEventListener:()=>{},console};
+
+const telemetryFixture={
+  schema_version:"1.1",
+  source:"9router_usage_history",
+  status:"available",
+  connection:"fresh",
+  cursor:719,
+  sync_age_seconds:0.2,
+  stats:{
+    records:20,
+    input_tokens:680678,
+    output_tokens:12899,
+    reported_cost:0
+  },
+  stations:[{
+    station:"nemotron",
+    records:20,
+    last_activity:at
+  }],
+  outcomes:{success:20},
+  events:[{
+    id:719,
+    timestamp_utc:at,
+    provider:"nvidia",
+    model:"nvidia/nemotron-3.5-lightning-30b-a3b",
+    station:"nemotron",
+    status:"success",
+    input_tokens:46328,
+    output_tokens:132,
+    reported_cost:0
+  }]
+};
+
+let telemetryResponse=telemetryFixture;
+let tick=null;
+
+const responses={
+  "/api/dispatch":dispatch,
+  "/api/quality":{
+    status:"evaluated",
+    decision:"REJECT"
+  },
+  "/api/events":{
+    mode:"disconnected",
+    source_status:"No log",
+    events:[],
+    latest:{}
+  }
+};
+
+const ctx={
+  document:{
+    getElementById:id=>nodes[id]||null,
+    createElement:()=>new Node()
+  },
+  localStorage:{
+    getItem:k=>store[k]??null
+  },
+  fetch:async url=>{
+    calls.push(url);
+
+    if(url==="/api/telemetry"){
+      return {
+        ok:telemetryResponse!==null,
+        json:async()=>telemetryResponse
+      };
+    }
+
+    assert.ok(
+      Object.hasOwn(responses,url),
+      "Unexpected API: "+url
+    );
+
+    return {
+      ok:true,
+      json:async()=>responses[url]
+    };
+  },
+  setInterval:fn=>{
+    tick=fn;
+    return 1;
+  },
+  addEventListener:()=>{},
+  console
+};
+
 vm.createContext(ctx);
 for(const n of ["director.js","meeting.js","mission.js","hq.js"])vm.runInContext(read(n),ctx);
-setImmediate(()=>{
- assert.equal(nodes["hq-total"].textContent,"1");assert.equal(nodes["hq-attempts"].textContent,"1");assert.equal(nodes["hq-held"].textContent,"1");assert.equal(nodes["hq-actors"].children.length,7);assert.equal(nodes["hq-quality"].textContent,"Historical QA: REJECT · historical only");
- nodes["hq-agent-roster"].children[1].handlers.click();assert.equal(nodes["hq-agent-detail"].children[0].textContent,"Flint");
- nodes["hq-console-tab"].handlers.click();assert.equal(nodes["hq-console-tab"].attrs["aria-pressed"],"true");
- nodes["hq-pause"].handlers.click();assert.equal(nodes["hq-pause"].textContent,"Resume updates");assert.equal(calls.length,3);
- assert.ok(calls.every(p=>["/api/dispatch","/api/events","/api/quality"].includes(p)));
- console.log("PASS: HQ evidence projection, navigation, local API boundaries, DOM rendering, agent selection, timeline tabs and pause (DOM double).");
+
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+
+(async()=>{
+  await settle();
+
+  // Preserve foundation assertions.
+  assert.equal(nodes["hq-total"].textContent,"1");
+  assert.equal(nodes["hq-attempts"].textContent,"1");
+  assert.equal(nodes["hq-held"].textContent,"1");
+  assert.equal(nodes["hq-actors"].children.length,7);
+  assert.equal(
+    nodes["hq-quality"].textContent,
+    "Historical QA: REJECT · historical only"
+  );
+
+  // Validate exact local API boundary.
+  assert.deepEqual(calls,[
+    "/api/dispatch",
+    "/api/quality",
+    "/api/events",
+    "/api/telemetry"
+  ]);
+
+  console.log("PASS: Four local API endpoints");
+
+  // Fresh telemetry.
+  assert.ok(
+    nodes["hq-source"].textContent.includes("Telemetry: fresh")
+  );
+
+  assert.ok(
+    nodes["room-server"].textContent.includes("20 records")
+  );
+
+  console.log("PASS: Fresh telemetry projection");
+
+  // Agent selection.
+  nodes["hq-agent-roster"].children[1].handlers.click();
+
+  assert.equal(
+    nodes["hq-agent-detail"].children[0].textContent,
+    "Flint"
+  );
+
+  nodes["hq-agent-roster"].children[3].handlers.click();
+
+  assert.equal(
+    nodes["hq-agent-detail"].children[0].textContent,
+    "Nemotron"
+  );
+
+  assert.ok(
+    nodes["hq-agent-detail"].children.some(
+      n=>String(n.textContent).includes("20 collected records")
+    )
+  );
+
+  assert.ok(
+    nodes["hq-agent-detail"].children.some(
+      n=>String(n.textContent).includes(
+        "Current execution unverified"
+      )
+    )
+  );
+
+  console.log("PASS: Historical agent evidence");
+
+  // Console timeline.
+  nodes["hq-console-tab"].handlers.click();
+
+  assert.equal(
+    nodes["hq-console-tab"].attrs["aria-pressed"],
+    "true"
+  );
+
+  assert.ok(
+    nodes["hq-timeline"].children.length>0
+  );
+
+  assert.ok(
+    nodes["hq-timeline"].children.some(
+      li=>li.children.some(
+        body=>body.children.some(
+          n=>String(n.textContent).includes("#719")
+        )
+      )
+    )
+  );
+
+  console.log("PASS: Usage timeline");
+
+  // Pause must prevent polling.
+  nodes["hq-pause"].handlers.click();
+
+  assert.equal(
+    nodes["hq-pause"].textContent,
+    "Resume updates"
+  );
+
+  const beforePause=calls.length;
+  tick();
+  await settle();
+
+  assert.equal(calls.length,beforePause);
+
+  console.log("PASS: Pause blocks polling");
+
+  // Resume with stale telemetry.
+  telemetryResponse={
+    ...telemetryFixture,
+    connection:"stale",
+    sync_age_seconds:90
+  };
+
+  nodes["hq-pause"].handlers.click();
+  await settle();
+
+  assert.equal(
+    nodes["hq-pause"].textContent,
+    "Pause updates"
+  );
+
+  assert.equal(calls.length,beforePause+4);
+
+  assert.ok(
+    nodes["hq-source"].textContent.includes(
+      "Telemetry: stale"
+    )
+  );
+
+  console.log("PASS: Resume and stale telemetry");
+
+  // Fresh recovery.
+  telemetryResponse=telemetryFixture;
+  tick();
+  await settle();
+
+  assert.ok(
+    nodes["hq-source"].textContent.includes(
+      "Telemetry: fresh"
+    )
+  );
+
+  console.log("PASS: Stale-to-fresh recovery");
+
+  // Unavailable telemetry response.
+  telemetryResponse={
+    status:"unavailable",
+    connection:"unknown",
+    events:[]
+  };
+
+  tick();
+  await settle();
+
+  assert.ok(
+    nodes["hq-source"].textContent.includes(
+      "Usage telemetry unavailable"
+    )
+  );
+
+  console.log("PASS: Unavailable telemetry");
+
+  // HTTP failure must not break HQ.
+  telemetryResponse=null;
+  tick();
+  await settle();
+
+  assert.equal(
+    nodes["hq-actors"].children.length,
+    7
+  );
+
+  assert.ok(
+    nodes["hq-source"].textContent.includes(
+      "Usage telemetry unavailable"
+    )
+  );
+
+  assert.ok(
+    calls.every(p=>[
+      "/api/dispatch",
+      "/api/events",
+      "/api/quality",
+      "/api/telemetry"
+    ].includes(p))
+  );
+
+  console.log("PASS: Telemetry HTTP failure");
+  console.log("PASS: HQ V1.1 regression suite");
+
+})().catch(error=>{
+  console.error(error);
+  process.exitCode=1;
 });
