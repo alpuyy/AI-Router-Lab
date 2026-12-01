@@ -134,7 +134,7 @@ Initial research scaffold, November 2026. Eight original benchmark applications 
 
 ## Agent Office Foundation 1.0
 
-Start with `python3 scripts/start_office.py` and open `http://localhost:8766/` (see the V1.1 section below for ports and browser-storage origins). Console monitor moved to `/operations`; other departments and browser data retained. [Release guide](docs/agent-office-v1.md). Human-led virtual office, no automatic dispatch or successful model collaboration claim.
+Start with `python3 scripts/start_office.py` and open `http://127.0.0.1:8766/` (see the V1.1 section below for ports and browser-storage origins). Console monitor moved to `/operations`; other departments and browser data retained. [Release guide](docs/agent-office-v1.md). Human-led virtual office, no automatic dispatch or successful model collaboration claim.
 
 ## Agent Office V1.1 — source connectivity
 

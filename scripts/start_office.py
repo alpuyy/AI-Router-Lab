@@ -277,7 +277,7 @@ def main():
             return 1
 
         log("Office HTTP server ready")
-        log(f"Open http://localhost:{args.port}/")
+        log(f"Open http://127.0.0.1:{args.port}/")
         log("Telemetry freshness is shown in HQ.")
         log("Press Ctrl+C to stop.")
 

@@ -76,7 +76,8 @@ Updated 2026-12-01. This is an evolving independent research project, not a prom
 - [ ] Confirm actual 9Router log-file source and format; validate lossless ingestion, stronger correlation and complete event schema
 - [x] V1.1 read-only 9Router usage-history telemetry: Windows bridge, persistent local collector, read-only API, fresh/stale/unavailable states (operator-reported browser checkpoint: 20 collected records, cursor 719; initial window only)
 - [ ] Monitor request latency, token usage, fallback and rate limits (telemetry records tokens and status; latency, fallback and rate-limit analysis pending)
-- [ ] Verify telemetry after cold restart, collector growth beyond the first 20 records, and upstream database replacement
+- [x] Telemetry survives launcher cold restart: header, Fresh status and collected records shown again (operator-reported, 2026-12-01; used `127.0.0.1` because `localhost` failed)
+- [ ] Verify collector growth beyond the first 20 records and upstream database replacement
 - [ ] Export sanitized historical traces for replay; verify against source logs
 
 Gate: reliable trace capture and replay with observed versus simulated events clearly labeled.

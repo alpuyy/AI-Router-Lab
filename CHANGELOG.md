@@ -6,7 +6,8 @@
 - Unified launcher: telemetry collector + office server in one process group, single-instance lock, private 0700/0600 state. Launcher now also accepts the observer-only source options from the source-connectivity work (`--connect`, `--log`, `--stream`, `--paste`, `--sample`, `--from-start`, `--root`); interactive modes inherit the terminal and wait up to 300 s for the operator.
 - Reconcile `feat/agent-office-v1.1` with `main` (source connectivity); both feature sets present and all suites pass.
 - Operator-reported browser checkpoint: Fresh synchronization, 20 collected records, 100 % recorded success rate over those records, 680,678 input / 12,899 output / 693,577 total tokens, cursor 719, ledger available, no automatic dispatch, Agent Inspector working. `Console observer: disconnected` is independent of telemetry. Figures cover the initial 20-record collection window, not total gateway usage.
-- Not established: provider availability, current execution, verified billing, continuous installed-log integration, cold-restart behaviour, full browser E2E.
+- Operator-reported cold restart: header, Fresh telemetry and collected records returned after stopping and restarting the launcher. Launcher now prints `http://127.0.0.1:{port}/` (IPv4 loopback it binds) because `localhost` can resolve to IPv6 on Windows and fail to load.
+- Not established: provider availability, current execution, verified billing, continuous installed-log integration, collection beyond the first 20 records, full browser E2E.
 
 ## Agent Office 1.1 — source connectivity
 

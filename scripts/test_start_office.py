@@ -1,5 +1,7 @@
 """Launcher tests: source-option validation and forwarding. No network, no provider calls."""
 
+import contextlib
+import io
 import subprocess
 import sys
 import unittest
@@ -108,6 +110,14 @@ class Forwarding(unittest.TestCase):
         self.assertIn("--from-start", args)
         self.assertNotIn("--quality", args)
         self.assertFalse(calls[0][2])
+
+    def test_printed_url_uses_ipv4_loopback_the_server_binds(self):
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            self.forwarded([])
+        output = buffer.getvalue()
+        self.assertIn("http://127.0.0.1:8766/", output)
+        self.assertNotIn("localhost", output)
 
     def test_no_provider_dispatch_flags_are_ever_forwarded(self):
         code, calls, _ = self.forwarded(["--sample"])
