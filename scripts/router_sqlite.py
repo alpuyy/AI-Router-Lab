@@ -194,7 +194,7 @@ def fetch(cursor):
     ):
         raise ValueError("Invalid event batch")
 
-    previous = cursor or 0
+    previous = cursor - 1 if cursor is not None else 0
 
     for event in events:
         validate(event)
@@ -257,42 +257,44 @@ def sync(conn):
 
 
 def sync_unlocked(conn):
+
     cursor = cursor_value(conn)
     events = fetch(cursor)
 
     if cursor is not None:
-        # Check the current upstream high-water mark.
-        latest = fetch(None)
-
-        if not latest or latest[-1]["id"] < cursor:
+        # The incremental batch must include the exact anchor.
+        if not events or events[0]["id"] != cursor:
             raise RuntimeError(
-                "Possible upstream reset; manual review required"
+                "Possible upstream reset; "
+                "cursor anchor missing; manual review required"
             )
 
-        # Check the cursor anchor if it is still visible.
-        anchor = next(
-            (e for e in latest if e["id"] == cursor),
-            None
+        anchor = events[0]
+
+        old = conn.execute(
+            "SELECT * FROM events WHERE id=?",
+            (cursor,)
+        ).fetchone()
+
+        if old is None:
+            raise RuntimeError(
+                "Local cursor anchor missing"
+            )
+
+        keys = (
+            "timestamp_utc", "provider",
+            "model", "station", "status",
+            "input_tokens", "output_tokens",
+            "reported_cost"
         )
 
-        if anchor is not None:
-            old = conn.execute(
-                "SELECT * FROM events WHERE id=?",
-                (cursor,)
-            ).fetchone()
+        if any(old[key] != anchor[key] for key in keys):
+            raise RuntimeError(
+                "Upstream cursor anchor changed"
+            )
 
-            if old and any(
-                old[key] != anchor[key]
-                for key in (
-                    "timestamp_utc", "provider",
-                    "model", "station", "status",
-                    "input_tokens", "output_tokens",
-                    "reported_cost"
-                )
-            ):
-                raise RuntimeError(
-                    "Upstream cursor anchor changed"
-                )
+        # The anchor has already been stored.
+        events = events[1:]
 
     inserted = 0
 

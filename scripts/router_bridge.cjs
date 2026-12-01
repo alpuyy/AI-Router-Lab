@@ -150,7 +150,7 @@ try {
     : db.prepare(`
         SELECT ${columns}
         FROM usageHistory
-        WHERE id > ?
+        WHERE id >= ?
         ORDER BY id ASC
         LIMIT 100
       `).all(cursor);

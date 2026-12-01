@@ -85,7 +85,7 @@ class TestRouterSQLite(unittest.TestCase):
 
             with patch.object(
                 R, "fetch",
-                side_effect=[[], [event()]]
+                return_value=[event()]
             ):
                 self.assertEqual(R.sync(db), 0)
 
@@ -100,9 +100,8 @@ class TestRouterSQLite(unittest.TestCase):
 
             with patch.object(
                 R, "fetch",
-                side_effect=[
-                    [event(720)],
-                    [event(), event(720)]
+                return_value=[
+                    event(), event(720)
                 ]
             ):
                 self.assertEqual(R.sync(db), 1)
@@ -130,7 +129,7 @@ class TestRouterSQLite(unittest.TestCase):
 
             with patch.object(
                 R, "fetch",
-                side_effect=[[], [event(10)]]
+                return_value=[event(10)]
             ):
                 with self.assertRaisesRegex(
                     RuntimeError,
@@ -147,9 +146,8 @@ class TestRouterSQLite(unittest.TestCase):
 
             with patch.object(
                 R, "fetch",
-                side_effect=[
-                    [],
-                    [event(input_tokens=9999)]
+                return_value=[
+                    event(input_tokens=9999)
                 ]
             ):
                 with self.assertRaisesRegex(
@@ -243,6 +241,78 @@ class TestRouterSQLite(unittest.TestCase):
                     R.sync(db)
 
                 fetch.assert_not_called()
+
+
+
+    def test_missing_anchor_with_higher_ids(self):
+        with closing(R.open_store()) as db:
+            with patch.object(
+                R, "fetch", return_value=[event()]
+            ):
+                R.sync(db)
+
+            with patch.object(
+                R, "fetch",
+                return_value=[
+                    event(800), event(801)
+                ]
+            ):
+                with self.assertRaisesRegex(
+                    RuntimeError, "anchor missing"
+                ):
+                    R.sync(db)
+
+            self.assertEqual(R.cursor_value(db), 719)
+            self.assertEqual(
+                R.snapshot(db)["stats"]["records"], 1
+            )
+
+    def test_exact_anchor_with_large_batch(self):
+        with closing(R.open_store()) as db:
+            with patch.object(
+                R, "fetch", return_value=[event()]
+            ):
+                R.sync(db)
+
+            batch = [
+                event(i) for i in range(719, 819)
+            ]
+
+            with patch.object(
+                R, "fetch", return_value=batch
+            ) as fetch:
+                self.assertEqual(R.sync(db), 99)
+                fetch.assert_called_once_with(719)
+
+            self.assertEqual(R.cursor_value(db), 818)
+
+            self.assertEqual(
+                R.snapshot(db)["stats"]["records"],
+                100
+            )
+
+    def test_missing_local_anchor(self):
+        with closing(R.open_store()) as db:
+            with patch.object(
+                R, "fetch", return_value=[event()]
+            ):
+                R.sync(db)
+
+            with db:
+                db.execute(
+                    "DELETE FROM events WHERE id=719"
+                )
+
+            with patch.object(
+                R, "fetch",
+                return_value=[event(), event(720)]
+            ):
+                with self.assertRaisesRegex(
+                    RuntimeError, "Local cursor anchor missing"
+                ):
+                    R.sync(db)
+
+            self.assertEqual(R.cursor_value(db), 719)
 
 
 if __name__ == "__main__":
