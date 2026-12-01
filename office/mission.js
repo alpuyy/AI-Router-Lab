@@ -29,13 +29,19 @@ function compose(plans,workflows,dispatch){
  const available=dispatch?.status==="available";
  const jobs=available&&Array.isArray(dispatch.jobs)?dispatch.jobs:[];
  const routes=available&&Array.isArray(dispatch.routes)?dispatch.routes:[];
- const mapped=plans.map(t=>mission(t,workflows.find(w=>w.taskId===t.id),jobs.find(j=>j.task_id===t.id),routes.find(r=>r.route===ROUTES[t.agent])));
+ const truncated=available&&dispatch.total_jobs>jobs.length;
+ const mapped=plans.map(t=>{
+  const j=jobs.find(j=>j.task_id===t.id);
+  return mission(t,workflows.find(w=>w.taskId===t.id),j,truncated&&!j?null:routes.find(r=>r.route===ROUTES[t.agent]));
+ });
  return {missions:mapped,routes,unlinked:jobs.filter(j=>!plans.some(t=>t.id===j.task_id)),available,
   counts:{total:plans.length,approved:plans.filter(t=>t.status==="approved").length,blocked:mapped.filter(m=>HELD.has(m.state)).length,
   review:mapped.filter(m=>["DRAFT_REVIEW_REQUIRED","HUMAN_REVIEW_REQUIRED"].includes(m.state)).length}};
 }
 const api={mission,compose};
 if(typeof module==="object"&&module.exports){module.exports=api;return;}
+root.MissionData=api;
+if(!document.getElementById("mission-notice"))return;
 const D=root.DirectorData,M=root.MeetingData,$=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text||"";if(cls)n.className=cls;return n;};
 let dispatch=null,quality=null,busy=false;

@@ -413,7 +413,11 @@ def main():
             print("Prior receipt imported." if imported else "Prior receipt already recorded.",flush=True)
     except (OSError,ValueError,TypeError,KeyError,sqlite3.Error):
         print("Local dispatch ledger unavailable or invalid receipt. No provider call.",file=sys.stderr)
-        return
+        print("Check private state directory ownership/mode 0700 and SQLite file mode 0600. Do not delete the ledger.",file=sys.stderr)
+        if args.recover_run or args.provider_plan:
+            return
+        ledger=None
+        print("Starting read-only office with dispatch evidence unavailable.",file=sys.stderr)
     if bool(args.gateway)!=bool(args.provider_plan):
         parser.error("--gateway and --provider-plan must be used together")
     if args.root and not args.discover:

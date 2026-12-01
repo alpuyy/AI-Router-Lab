@@ -25,6 +25,10 @@ class TestLedger(unittest.TestCase):
             self.assertRaisesRegex(ValueError,"cooling down",l.reserve,job("task-2"))
             s=l.snapshot();self.assertEqual(s["routes"][0]["state"],"cooldown")
             self.assertEqual(s["jobs"][0]["state"],"budget_exhausted")
+            self.assertEqual((s["total_attempts"],s["total_budget"]),(1,1))
+            self.assertEqual(s["timeline"][0]["http_status"],503)
+            self.assertEqual(s["timeline"][0]["outcome"],"HOLD")
+            self.assertNotIn("brief",s["timeline"][0])
             future=time.time()+400
             self.assertEqual(l.snapshot(future)["routes"][0]["state"],"review_required")
             self.assertRaisesRegex(ValueError,"budget exhausted",l.reserve,job(),future)

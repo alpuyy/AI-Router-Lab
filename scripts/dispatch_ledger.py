@@ -8,7 +8,7 @@ import re
 import sqlite3
 import time
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from office_runner import ROOT, encode
 from provider_worker import ROUTES, eligible
@@ -148,6 +148,7 @@ class Ledger:
     def snapshot(self,clock=None):
         clock=time.time() if clock is None else clock
         with self.connect() as db:
+            db.execute("BEGIN")
             routes=[]
             for candidate,route in ROUTES.items():
                 cd=db.execute("SELECT until,reason FROM cooldown WHERE route=?",(route,)).fetchone()
@@ -159,4 +160,8 @@ class Ledger:
             (SELECT outcome FROM attempts WHERE task=j.id ORDER BY started DESC LIMIT 1)
             FROM jobs j LEFT JOIN attempts a ON a.task=j.id GROUP BY j.id ORDER BY max(a.started) DESC LIMIT 100""").fetchall()
             jobs=[{"task_id":i,"route":r,"budget":b,"used":u,"last_outcome":o,"state":"budget_exhausted" if u>=b else "review_required"} for i,r,b,u,o in rows]
-            return {"status":"available","routes":routes,"jobs":jobs,"total_jobs":db.execute("SELECT count(*) FROM jobs").fetchone()[0],"message":"Local ledger only. Cooldown expiry is not availability. No scheduled retry, automatic dispatch or upstream billing guarantee."}
+            totals=db.execute("SELECT count(*),coalesce(sum(budget),0) FROM jobs").fetchone()
+            used=db.execute("SELECT count(*) FROM attempts").fetchone()[0]
+            timeline=[{"task_id":task,"route":route,"at":datetime.fromtimestamp(at,timezone.utc).isoformat(),"outcome":outcome,"http_status":http,"evidence":evidence}
+                for task,route,at,outcome,http,evidence in db.execute("SELECT task,route,coalesce(finished,started),outcome,http,evidence FROM attempts ORDER BY coalesce(finished,started) DESC,id DESC LIMIT 40")]
+            return {"status":"available","routes":routes,"jobs":jobs,"total_jobs":totals[0],"total_budget":totals[1],"total_attempts":used,"timeline":timeline,"message":"Local ledger only. Cooldown expiry is not availability. No scheduled retry, automatic dispatch or upstream billing guarantee."}

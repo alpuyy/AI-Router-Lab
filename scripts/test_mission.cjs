@@ -28,3 +28,5 @@ const js=fs.readFileSync(path.join(__dirname,"../office/mission.js"),"utf8");
 for(const m of js.matchAll(/\$\("([^"]+)"\)/g))assert.ok(html.includes('id="'+m[1]+'"'),m[1]);
 assert.ok(!/localStorage\.setItem|\.innerHTML\s*=|method\s*:\s*["']POST/.test(js));
 console.log("PASS: Mission projection, precedence, unlinked receipts, unknown acceptance and read-only boundary.");
+
+assert.equal(compose([t],[],{status:"available",routes:[r],jobs:[],total_jobs:101}).missions[0].state,"EVIDENCE_UNAVAILABLE");
